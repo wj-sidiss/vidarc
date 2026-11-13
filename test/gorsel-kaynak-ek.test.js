@@ -219,7 +219,7 @@ test("vs: kapak gorseli aramasinda muze kaynaklari (Met/AIC/Cleveland/Rijks) hic
   const r = await vs.tarafGorseliSec({ taraf: { ad: "WOLF", renk: "FFB020", ara: "gray wolf", zorunlu: ["wolf"] }, getir, yonetici, bekle: bos });
   assert.ok(r.buf, "gorsel secilmeli: " + JSON.stringify(r.reddedilen || r.elenme));
   assert.deepEqual(muzeCagri, [], "muze/NASA cagrilmamali");
-  assert.deepEqual(vs.VS_HARIC.slice().sort(), ["aic", "cleveland", "europeana", "met", "nasa", "rijks", "smithsonian"]);
+  assert.deepEqual(vs.VS_HARIC.slice().sort(), ["aic", "cleveland", "europeana", "met", "nasa", "rijks", "smithsonian", "wellcome"]);
   assert.equal(getir.kayit.gorsel[0].o.basliklar["X-Deneme"], "1");
   assert.equal(bildirim, 1);
 });

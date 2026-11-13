@@ -13,7 +13,7 @@ Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanı
 | [three.js](https://github.com/mrdoob/three.js) | MIT | 3B sahneler (`sahne3d/`) ve cinecode filmleri çizilirken CDN'den ya da npm'den yüklenir | |
 | [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript), [msedge-tts](https://github.com/Migushthe2nd/MsEdgeTTS), [ws](https://github.com/websockets/ws) | MIT | npm bağımlılıkları (`package.json`) | |
 | Poly Haven, NASA 3D Resources, Smithsonian Open Access, Sketchfab (CC0 / CC BY) | CC0, kamu malı, CC BY | `model-bul.js` ile indirilen 3B modeller; her indirmede `KAYNAK.txt` ve atıf metni yazılır, depoya girmez | `model-bul.js` |
-| Wikimedia Commons, Openverse, NASA, The Met, Art Institute of Chicago, Cleveland, Rijksmuseum | CC0, CC BY, kamu malı (NC/ND elenir) | `gorsel-bul.js`; atıflar işin `ATIF.txt` ve `YAYIN-PAKETI.md` dosyalarına yazılır | [`docs/demo-credits.txt`](docs/demo-credits.txt) |
+| Wikimedia Commons, Openverse, NASA, The Met, Art Institute of Chicago, Cleveland, Rijksmuseum, Wellcome Collection | CC0, CC BY, kamu malı (NC/ND elenir) | `gorsel-bul.js`; atıflar işin `ATIF.txt` ve `YAYIN-PAKETI.md` dosyalarına yazılır | [`docs/demo-credits.txt`](docs/demo-credits.txt) |
 
 ## Fikir ve yaklaşım olarak esinlenilen (kod kopyalanmadı)
 

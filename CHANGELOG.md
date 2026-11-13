@@ -2,6 +2,10 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [SemVer](https://semver.org/lang/tr/).
 
+## [Yayınlanmamış]
+
+### Eklenenler
+- **Yeni ücretsiz görsel kaynağı: Wellcome Collection** (`lib/gorsel-kaynak.js` → `wellcome`, #7). Anahtarsız katalog API'si; tıp, bilim ve toplum tarihi gravürleri, fotoğrafları. Yalnız CC0 ve kamu malı (PDM) görseller alınır: süzgeç hem sorguda (`locations.license=cc-0,pdm`) hem istemcide çalışır, CC BY ve NC konumlu görsel elenir. Görsel IIIF'ten (uzun kenar ≤ 2048 px, yedek 1000 px), atıf birincil yazar + "Wellcome Collection". Müze grubundadır (yalnız sanat/tarih sahnelerinde sorgulanır); panelin Kaynaklar listesinde açılıp kapatılır. `node kaynak-dene.js "windmill engraving"` ile canlı denendi (1420×2048 kamu malı gravür indi); testler `test/gorsel-wellcome.test.js`.
 ## [1.28.0] — 2026-12-05 — Hook kütüphanesi
 
 ### Eklenenler
