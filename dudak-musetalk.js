@@ -14,10 +14,12 @@ const ortak = require("./lib/ortak.js");
 
 const hata = (m, c) => Object.assign(new Error(m), { cikis: 2, cozum: c });
 
-function pythonBul(kok, env) {
-  const aday = [env("MUSETALK_PYTHON"), path.join(kok, ".venv", "Scripts", "python.exe"), path.join(kok, ".venv", "bin", "python"), path.join(kok, "venv", "Scripts", "python.exe")]
+// Mac/Linux'ta PATH'teki ad cogunlukla "python3" ("python" yok ya da Python 2)
+function pythonBul(kok, env, platform) {
+  const aday = [env("MUSETALK_PYTHON"), path.join(kok, ".venv", "Scripts", "python.exe"), path.join(kok, ".venv", "bin", "python"),
+    path.join(kok, "venv", "Scripts", "python.exe"), path.join(kok, "venv", "bin", "python")]
     .filter(Boolean).find(p => fs.existsSync(p));
-  return aday || "python";
+  return aday || ((platform || process.platform) === "win32" ? "python" : "python3");
 }
 
 // torch + CUDA mimarisi: RTX 50 (Blackwell, sm_120) icin torch >= 2.7 + cu128 gerekir; MuseTalk'in sabit torch 2.0.1 / cu118'i orada CALISMAZ

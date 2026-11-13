@@ -24,9 +24,15 @@ const CANDIDATES = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser',
+  '/snap/bin/chromium',
+  '/usr/bin/microsoft-edge',
+  '/usr/bin/microsoft-edge-stable',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
 ];
 
 let cached;
@@ -419,4 +425,4 @@ function svgToPng(svg, width, height, options = {}) {
   });
 }
 
-module.exports = { svgToPng, svgToPdf, available, findBrowser, setPngDpi, crc32, measureGlyphs };
+module.exports = { CANDIDATES, svgToPng, svgToPdf, available, findBrowser, setPngDpi, crc32, measureGlyphs };
