@@ -41,6 +41,9 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [Se
 ### Düzeltmeler
 - **Windows dışı uyum (#5, Linux'ta denenmedi):** ffmpeg bulunamayınca verilen çözüm artık işletim sistemine göre (Windows: winget + PANEL.bat, Mac: brew + "Mac notu", Linux: apt; eskiden Mac/Linux'ta da winget ve PANEL.bat yazıyordu; `ortak.ffmpegKurCozumu`). MuseTalk Python ortamı bulunamazsa Mac/Linux'ta `python` yerine `python3` denenir, `venv/bin/python` da aranır. Chrome/Edge aramasına (3B sahne ve Ai Infapp PNG/PDF) `google-chrome-stable`, snap Chromium, Linux Edge, Mac Edge ve Chromium yolları eklendi. Testler `test/platform-uyum.test.js`.
 
+### Bağımlılıklar
+- `@anthropic-ai/sdk` 0.115.0 → 0.137.0 (yeni alt bağımlılık `@opentelemetry/api`, Apache-2.0), `msedge-tts` 2.1.0 → 2.1.1, `ws` 8.22.0 → 8.22.1 (Dependabot #15; `claudeIste`, Edge sesi ve WebSocket testleri geçti).
+
 ### Belgeler
 - **Mac notu (#6):** README ve `AGENTS.md`'ye Homebrew'un çekirdek `ffmpeg` paketinde `drawtext` filtresi olmayabileceği (yazı basan adımlar ve ~46 test düşer), kontrol komutu ve çözümü eklendi: `brew uninstall ffmpeg`, `brew tap homebrew-ffmpeg/ffmpeg`, `brew install homebrew-ffmpeg/ffmpeg/ffmpeg` (bu depo formülü freetype ile derler; komutlar deponun README'si ve formülünden doğrulandı).
 
