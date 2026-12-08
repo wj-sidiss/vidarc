@@ -6,7 +6,7 @@
 //   node araclar/dokuman.js --ara <kutuphane> ["<soru>"]          aday kutuphaneler (kimlik, yildiz, guven puani)
 //   node araclar/dokuman.js /sahip/depo "<soru>"                   kimlik biliniyorsa aramayi atlar
 // Cikis: 0 tamam, 1 ag/servis hatasi, 2 girdi yok / kutuphane bulunamadi.
-// Bu dosya Otopilot ve AgentRoom'da ayni; birinde degistirirsen digerine de kopyala.
+// Ayni dosya Otopilot'ta araclar/, AgentRoom'da kaynaklar/ altinda; birinde degistirirsen digerine de kopyala (yalniz yol adlari farkli).
 "use strict";
 
 const KOK = "https://context7.com/api/v2";

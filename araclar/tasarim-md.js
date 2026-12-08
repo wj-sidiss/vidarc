@@ -5,7 +5,7 @@
 //   node araclar/tasarim-md.js <marka> [hedef-klasor]   <hedef>/DESIGN.md yazar (varsayilan: bulunulan klasor)
 //   node araclar/tasarim-md.js <marka> --yazdir         dosya yazmadan ekrana basar
 // Kurulum yok; yalniz internet (GitHub). Cikis: 0 tamam, 1 ag hatasi, 2 girdi/marka bulunamadi.
-// Bu dosya Otopilot ve AgentRoom'da ayni; birinde degistirirsen digerine de kopyala.
+// Ayni dosya Otopilot'ta araclar/, AgentRoom'da kaynaklar/ altinda; birinde degistirirsen digerine de kopyala (yalniz yol adlari farkli).
 "use strict";
 const fs = require("fs");
 const path = require("path");

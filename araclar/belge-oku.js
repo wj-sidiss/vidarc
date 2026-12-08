@@ -4,7 +4,7 @@
 //   1) `markitdown` komutu varsa onu, 2) yoksa `uvx markitdown` (uv'nin gecici ortami), 3) ikisi de yoksa kurulum komutunu yazar.
 //   node araclar/belge-oku.js <dosya> [--cikti cikti.md]   cikti verilmezse ekrana basar
 // .md/.txt dosyalari dogrudan okunur. Cikis: 0 tamam, 1 donusturme hatasi, 2 girdi yok / motor yok.
-// Bu dosya Otopilot ve AgentRoom'da ayni; birinde degistirirsen digerine de kopyala.
+// Ayni dosya Otopilot'ta araclar/, AgentRoom'da kaynaklar/ altinda; birinde degistirirsen digerine de kopyala (yalniz yol adlari farkli).
 "use strict";
 const fs = require("fs");
 const path = require("path");
