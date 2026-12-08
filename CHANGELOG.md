@@ -2,6 +2,15 @@
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [SemVer](https://semver.org/lang/tr/).
 
+## [Yayınlanmamış]
+
+### Eklenenler
+- **Humanizer yeteneği (`.claude/skills/humanizer/`):** [blader/humanizer](https://github.com/blader/humanizer) (MIT) değiştirilmeden eklendi. Senaryo, açıklama, paylaşım metni ve mail taslağındaki yapay zekâ kalıplarını ("X değil Y", tek satırlık kapanış, zorlama üçlü, her yere tire, şişirme) gerçekleri değiştirmeden yeniden yazdırır. `AGENTS.md` senaryo adımına bağlandı; ek kontrol listesi olarak Wikipedia "Signs of AI writing" bağlantısı.
+- **Marka tasarım dili (`node araclar/tasarim-md.js <marka> [klasör]`):** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (VoltAgent, MIT) içinden 130+ markanın DESIGN.md dosyasını indirir (`--liste`, `--yazdir`, belirsiz adda aday önerir, var olan dosyanın üzerine yazmaz). Kapak, reklam ve arayüz stilini gerçek bir tasarım sistemine dayandırmak için; marka taklidi değil.
+- **Belge okuma (`node araclar/belge-oku.js <dosya> [--cikti x.md]`):** PDF, Word, Excel, PowerPoint, HTML, CSV, EPUB… → Markdown ([MarkItDown](https://github.com/microsoft/markitdown), Microsoft, MIT). Depoya paketlenmez: `markitdown` ya da `uvx` varsa kullanılır, yoksa kurulum komutu yazılır (çıkış 2).
+- **Güncel kütüphane dokümanı (`node araclar/dokuman.js <kütüphane> "<soru>"`):** [Context7](https://github.com/upstash/context7) (Upstash, MIT) REST API'sinden soruya uyan doküman parçaları; anahtarsız, `CONTEXT7_API_KEY` isteğe bağlı. `--ara` adayları, `/sahip/depo` kimliği aramayı atlar.
+- Testler: `test/kaynak-araclari.test.js` (9 test, ağsız). Canlı denendi: `tasarim-md linear` (24 KB DESIGN.md), `dokuman remotion "…renderMedia…"`. `belge-oku`'nun MarkItDown yolu bu makinede kurulu olmadığı için canlı denenmedi (sahte çalıştırıcıyla test edildi).
+
 ## [1.28.0] — 2026-12-05 — Hook kütüphanesi
 
 ### Eklenenler

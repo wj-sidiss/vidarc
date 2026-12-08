@@ -7,6 +7,10 @@ Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanı
 | Parça | Lisans | Nasıl kullanılır | Ayrıntı |
 |---|---|---|---|
 | [cinecode](https://github.com/sarpstar/cinecode) (Sarp Yıldız) | MIT (stil kütüphanesinin bir kısmı LemoLab, MIT) | `.claude/skills/cinecode/` içinde değiştirilmeden; `npm run cinecode-guncelle` ile güncellenir | [`docs/ATIF-cinecode.md`](docs/ATIF-cinecode.md) |
+| [humanizer](https://github.com/blader/humanizer) (Siqi Chen) | MIT | `.claude/skills/humanizer/` içinde değiştirilmeden (SKILL.md + LICENSE); yapay zekâ yazı kalıplarını temizleme yeteneği | `.claude/skills/humanizer/KAYNAK.txt` |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (VoltAgent) | MIT | Depoya girmez; `araclar/tasarim-md.js` istenen markanın DESIGN.md dosyasını çalışma anında indirir, başına kaynak/lisans notu ekler | |
+| [MarkItDown](https://github.com/microsoft/markitdown) (Microsoft) | MIT | Depoya girmez; `araclar/belge-oku.js` kullanıcıda kuruluysa `markitdown`, yoksa `uvx` ile çağırır | |
+| [Context7](https://github.com/upstash/context7) (Upstash) | MIT | Depoya girmez; `araclar/dokuman.js` açık REST API'sini çağırır (anahtar isteğe bağlı) | |
 | [motionforge](https://github.com/aykutucesai/motionforge) (Aykut Üçeş) | MIT | Yasak kalıp/kanca listeleri ve 3B sahne fikri; kod yeniden yazıldı | [`docs/ATIF-motionforge.md`](docs/ATIF-motionforge.md) |
 | [hook-kutuphanesi](https://github.com/avenoxai/hook-kutuphanesi) (avenoxai) | CC BY 4.0 | Hook mekanizmaları, TikTok/Reels/Shorts/YouTube/X kalıpları ve kontrol listesi `data/hooklar.json` içinde (JSON'a çevrildi, Türkçe metin değişmedi); `hook.js` ve senaryo istemi kullanır | [`docs/ATIF-hook-kutuphanesi.md`](docs/ATIF-hook-kutuphanesi.md) |
 | [Lensfun](https://github.com/lensfun/lensfun) | Veritabanı CC BY-SA 3.0, kütüphane LGPL-3.0 | Depoya girmez; `lens-kur` kullanıcının makinesine indirir, ffmpeg `lensfun` filtresiyle uygulanır | [`docs/ATIF-lensfun.md`](docs/ATIF-lensfun.md) |

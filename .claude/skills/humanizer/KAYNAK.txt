@@ -1,0 +1,5 @@
+Kaynak: https://github.com/blader/humanizer (Siqi Chen ve katkicilar)
+Lisans: MIT (LICENSE dosyasi bu klasorde)
+Commit: a32f24407364c74c812b43c15926d638bee1e072
+Alinma: 2026-12-08
+Dosyalar degistirilmeden kopyalandi (SKILL.md, LICENSE). Guncellemek icin ayni iki dosyayi yeni committen al.

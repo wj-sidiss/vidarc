@@ -12,6 +12,16 @@ Kural: Otopilot MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** k
 | `node araclar/medya.js sahneler` | [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) (BSD-3, 5,4 bin ★): plan değişimi bulma | ffmpeg `scene` skoru; zaman damgaları ya da `--kes` ile klip klip dosya |
 | `node araclar/medya.js yukselt` | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3, 37 bin ★) ve [ncnn-vulkan sürümü](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Varsayılan: lanczos + hafif keskinleştirme (ücretsiz, anında). `REALESRGAN_KOK` kendi kurduğun ncnn-vulkan klasörünü gösterirse resimde yapay zekâ kullanılır. **Yapay zekâ yolu bu depoda denenmedi**; Otopilot ikili dosya indirmez |
 
+### 8 Aralık 2026: yazım, tasarım, belge ve doküman kaynakları
+
+| Ne | Kaynak / lisans | Nasıl çalışır |
+|---|---|---|
+| `.claude/skills/humanizer/` | [humanizer](https://github.com/blader/humanizer) (MIT, ~78 bin ★) | Değiştirilmeden kopyalandı; senaryo ve metindeki yapay zekâ kalıplarını yeniden yazdırır. `ai-kalip-kontrol.js` kalıp *bulur*, humanizer *yeniden yazar* |
+| Kontrol listesi | [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA 4.0) | Yalnız bağlantı (AGENTS.md); share-alike metin depoya kopyalanmaz |
+| `node araclar/tasarim-md.js` | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT, ~137 bin ★) | 130+ markanın DESIGN.md'sini çalışma anında indirir; stil referansı, marka taklidi değil |
+| `node araclar/belge-oku.js` | [MarkItDown](https://github.com/microsoft/markitdown) (MIT, ~200 bin ★) | Python aracı depoya girmez; kuruluysa `markitdown`, yoksa `uvx` ile çağrılır, ikisi de yoksa kurulum komutu yazılır |
+| `node araclar/dokuman.js` | [Context7](https://github.com/upstash/context7) (MIT, ~66 bin ★) | Açık REST API (`context7.com/api/v2`), anahtarsız; `CONTEXT7_API_KEY` isteğe bağlı |
+
 ## 2. Güçlü adaylar (bu makinede: RTX 5060 Laptop, 8 GB VRAM)
 
 | Aday | Lisans (kod) | Ne kazandırır | Not |
