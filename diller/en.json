@@ -1215,6 +1215,7 @@
  "kelime · ~{} dk": "words · ~{} min",
  "kelime (": "words (",
  "kelime ({} için dakikada ~{})": "words (for {}, ~{} per minute)",
+ "Kelime kelime vurgula (okunan kelime vurgu renginde yanar; Shorts/Reels için)": "Highlight word by word (the spoken word lights up in the accent color; for Shorts/Reels)",
  "Kendi 3B modelin (.glb)": "Your own 3D model (.glb)",
  "Kendi basligini yaz": "Write your own title",
  "Kendi gerçek videondaki lens bozulmasını giderir. Kapalıyken profil, AI klibe lens karakteri ekler.": "Removes the lens distortion in your own real video. When off, the profile adds a lens character to the AI clip.",

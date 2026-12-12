@@ -1215,6 +1215,7 @@
  "kelime · ~{} dk": "語 · 約{}分",
  "kelime (": "語 (",
  "kelime ({} için dakikada ~{})": "語（{}の場合、1分あたり約{}語）",
+ "Kelime kelime vurgula (okunan kelime vurgu renginde yanar; Shorts/Reels için)": "単語ごとに強調(読み上げ中の単語がアクセントカラーで光ります。Shorts/Reels向け)",
  "Kendi 3B modelin (.glb)": "自分の3Dモデル(.glb)",
  "Kendi basligini yaz": "自分でタイトルを書く",
  "Kendi gerçek videondaki lens bozulmasını giderir. Kapalıyken profil, AI klibe lens karakteri ekler.": "自分の実際の動画のレンズ歪みを補正します。オフの場合、プロファイルはAIクリップにレンズ特性を加えます。",

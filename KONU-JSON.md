@@ -40,6 +40,7 @@ Panel her yazmadan önce `konu.json.bak` yedeği alır. Bilinmeyen alanlar korun
 | `outroMetni` | `{baslik, alt, altSlogan}` her biri ≤80 | dile göre | Kapanış kartı metni. Varsayılan en: `SUBSCRIBE` / `TURN ON NOTIFICATIONS` / `New videos every week`; tr: `ABONE OL` / `BİLDİRİMLERİ AÇ` / `Her hafta yeni videolar`; diğer diller en. |
 | `altyazi` | true/false | true | `false` → videoya gömülmez (SRT yine yazılır). |
 | `altyaziStil` | `cumle` · `kelime` | yatay `cumle`, dikey `kelime` | Cümle cümle ya da 2–4 kelimelik parçalar. |
+| `altyaziVurgu` | true/false | false | `true` → videoya gömülen altyazıda okunan kelime `vurguRenk` renginde yanar (kelime kelime). Kullanıcıya giden SRT düz kalır. |
 | `cesitlilik` | true/false | true | `gecis`/`efekt`/`renk`/`muzikRuhu` **verilmemişse** iş adından türetilen bir rotasyonla çeşitlendirir (tekrarlayan şablon izlenimini azaltır). Seçimler `render-sonuc.json`'a yazılır. |
 
 **Geçişler (29):** `fade` `dissolve` `fadeblack` `fadewhite` `slideleft` `slideright` `slideup` `slidedown` `smoothleft` `smoothright`

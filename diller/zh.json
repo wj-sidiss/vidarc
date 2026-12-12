@@ -1215,6 +1215,7 @@
  "kelime · ~{} dk": "词 · 约 {} 分钟",
  "kelime (": "字 (",
  "kelime ({} için dakikada ~{})": "词（{}，每分钟约 {} 词）",
+ "Kelime kelime vurgula (okunan kelime vurgu renginde yanar; Shorts/Reels için)": "逐词高亮(正在朗读的词以强调色亮起;适用于 Shorts/Reels)",
  "Kendi 3B modelin (.glb)": "自己的 3D 模型(.glb)",
  "Kendi basligini yaz": "自己写标题",
  "Kendi gerçek videondaki lens bozulmasını giderir. Kapalıyken profil, AI klibe lens karakteri ekler.": "校正你自己拍摄的真实视频中的镜头畸变。关闭时,配置文件会为 AI 片段添加镜头特性。",

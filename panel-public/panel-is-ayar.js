@@ -38,6 +38,11 @@
       doldur: function (r) { onay.girdi.checked = r !== false; },
       degisim: function (r) { var yeni = onay.girdi.checked; return yeni === (r !== false) ? null : { v: yeni }; } };
   }
+  function sKutuKapali(ad, onay) {               // varsayilan false (yalniz true yazilir; kapatinca alan silinir)
+    return { ad: ad, kontrol: onay.girdi,
+      doldur: function (r) { onay.girdi.checked = r === true; },
+      degisim: function (r) { var yeni = onay.girdi.checked; return yeni === (r === true) ? null : { v: yeni ? true : null }; } };
+  }
   // acik/kapali + sure (0 = kapali). varsFn(format) varsayilan sure, onDeger: kutu acilinca onerilen sure
   function sAcKapa(ad, onay, sayi, idx, onDeger) {
     var fmt = function (ctx) { var oz = ctx.ozet() || {}; return oz.format || "long"; };
@@ -142,6 +147,7 @@
     k.geriOn = P.onayKutusu("Film geri sayımı (5 sn)", false, { "data-alan": "geriSayim" });
     k.markaKose = P.girdi({ type: "number", step: "0.5", min: "0", max: "10", placeholder: "0", "data-alan": "markaKose", inputmode: "decimal" });
     k.altyazi = P.onayKutusu("Altyazıyı videoya göm (SRT dosyası yine de yazılır)", true, { "data-alan": "altyazi" });
+    k.altyaziVurgu = P.onayKutusu("Kelime kelime vurgula (okunan kelime vurgu renginde yanar; Shorts/Reels için)", false, { "data-alan": "altyaziVurgu" });
     k.altyaziStil = P.secim([["", "Varsayılan (yatay: cümle, dikey: kelime)"], ["cumle", "Cümle cümle"], ["kelime", "2–4 kelimelik parçalar"]], "", { id: P.yeniId("g"), "data-alan": "altyaziStil" });
     k.kanal = P.girdi({ placeholder: (P.ayar && P.ayar.kanal) || "KANALIM", "data-alan": "kanal", maxlength: "60" });
     k.slogan = P.girdi({ placeholder: (P.ayar && P.ayar.slogan) || "(boş)", "data-alan": "slogan", maxlength: "120" });
@@ -166,7 +172,7 @@
     var specler = [sSec("gecis", k.gecis), sSayi("gecisSure", k.gecisSure), sSec("efekt", k.efekt), sSec("renk", k.renk), sSayi("muzikSeviyesi", k.muzikSeviyesi),
       sSec("muzikRuhu", k.muzikRuhu), sMetin("muzikDosyasi", k.muzikDosyasi), sKutu("muzikDucking", k.muzikDucking),
       sAcKapa("intro", k.introOn, k.introSn, 1, 1.5), sAcKapa("konuKarti", k.kartOn, k.kartSn, 2, 2.5), sAcKapa("outro", k.outroOn, k.outroSn, 3, 3),
-      sGeriSayim("geriSayim", k.geriOn), sSayi("markaKose", k.markaKose), sKutu("altyazi", k.altyazi), sSec("altyaziStil", k.altyaziStil),
+      sGeriSayim("geriSayim", k.geriOn), sSayi("markaKose", k.markaKose), sKutu("altyazi", k.altyazi), sKutuKapali("altyaziVurgu", k.altyaziVurgu), sSec("altyaziStil", k.altyaziStil),
       sMetin("kanal", k.kanal), sMetin("slogan", k.slogan),
       sMetin("vurguRenk", k.vurgu, function (v) { v = v.replace("#", "").toUpperCase(); return v; }),
       sOutroMetni({ baslik: k.oBaslik, alt: k.oAlt, altSlogan: k.oAltSlogan })];
@@ -218,7 +224,7 @@
         P.h("div", { class: "alan-izgara" }, P.alan("Müzik seviyesi (0–1)", k.muzikSeviyesi, { ipucu: "0,40: müzik anlatımın yaklaşık 6,5 dB altında kalır." }), P.alan("Müzik ruhu", k.muzikRuhu),
           P.alan("Kendi müzik dosyan", k.muzikDosyasi, { ipucu: "Proje klasörüne göre ya da tam yol; döngülenir. Dosya yoksa video kurulumu durur." })),
         k.muzikDucking),
-      P.bolum("Altyazı", null, P.h("div", { class: "alan-izgara" }, P.h("div", { class: "alan" }, k.altyazi), P.alan("Altyazı stili", k.altyaziStil))),
+      P.bolum("Altyazı", null, P.h("div", { class: "alan-izgara" }, P.h("div", { class: "alan" }, k.altyazi), P.alan("Altyazı stili", k.altyaziStil), P.h("div", { class: "alan" }, k.altyaziVurgu))),
       P.bolum("Marka", "Kanal adı ve slogan intro ile kapanışta görünür; boş bırakırsan Kanal ekranındaki ayar kullanılır.",
         P.h("div", { class: "alan-izgara" }, P.alan("Kanal adı", k.kanal), P.alan("Slogan", k.slogan),
           P.h("div", { class: "alan" }, P.h("label", { for: k.vurgu.id || (k.vurgu.id = P.yeniId("g")) }, "Vurgu rengi"), P.h("div", { class: "satir" }, k.vurgu, k.vurguSec))),
