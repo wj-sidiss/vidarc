@@ -122,3 +122,25 @@ test("node --test altinda METIN_SIRA yoksa gercek Ollama'ya kendiliginden gidilm
   process.env.METIN_SIRA = "ollama";
   assert.deepEqual(M.durum({}).map(d => d.ad), ["ollama"]);
 });
+
+test("Ollama: OLLAMA_MODEL bossa onerilen Turkce model (qwen3:8b) secilir, kodlama modeli atlanir", () => {
+  const M = require("../lib/metin-saglayici");
+  assert.equal(M.ollamaModelSec([{ name: "qwen2.5-coder:7b" }, { name: "llama3.2:3b" }, { name: "qwen3:8b" }], "").model, "qwen3:8b");
+  assert.equal(M.ollamaModelSec([{ name: "qwen2.5-coder:7b" }, { name: "llama3.2:3b" }], "").model, "llama3.2:3b");
+});
+
+test("dusunceAyikla: <think> bloklari ve kesik dusunce metinden atilir", () => {
+  const M = require("../lib/metin-saglayici");
+  assert.equal(M.dusunceAyikla("<think>\nplan\n</think>\n\nMerhaba dünya."), "Merhaba dünya.");
+  assert.equal(M.dusunceAyikla("<think>yarim kalan"), "");
+  assert.equal(M.dusunceAyikla("Düz metin"), "Düz metin");
+});
+
+test("openaiIste: qwen3 modelinde /no_think eklenir, yanit <think> icermez", async () => {
+  const M = require("../lib/metin-saglayici");
+  let govde = null;
+  const fetch = async (url, o) => { govde = JSON.parse(o.body); return { ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: "<think></think>\n\nÇeviri" }, finish_reason: "stop" }], usage: {} }) }; };
+  const r = await M.openaiIste("ollama", { model: "qwen3:8b", url: "http://127.0.0.1:11434/v1/chat/completions", kok: "http://127.0.0.1:11434", yerel: true }, { fetch, sistem: "Çevir.", istek: "Hello" });
+  assert.equal(r.metin, "Çeviri");
+  assert.match(govde.messages[0].content, /\/no_think$/);
+});
