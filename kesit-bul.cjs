@@ -7,7 +7,9 @@
  *   Yontem: SRT kelime akisi ile senaryo kelime akisini hizalar.
  *
  * OTOMATIK MOD (panel "Bu videodan Shorts cikar"):
- *   node kesit-bul.cjs <is-slug> --otomatik <cikti-kesitler.json> [--adet 3] [--min 30] [--max 55]
+ *   node kesit-bul.cjs <is-slug> --otomatik <cikti-kesitler.json> [--adet 3] [--min 30] [--max 55] [--ilgi [--ai]]
+ *   --ilgi: videoya esit yaymak yerine EN ILGI CEKICI paragraf gruplarini secer (lib/kesit-ilgi.js: sayi, soru, merak,
+ *   karsitlik sezgisi); --ai ek olarak metin saglayicisina (Claude ya da ucretsiz Ollama/Groq...) paragraf puanlatir.
  *   Voice/zamanlama.json'daki paragraf araliklarindan (SRT hizalamasi GEREKMEZ) paragraf gruplari secer:
  *   videoya yayilmis, ust uste binmeyen, her biri min-max sn arasi kesitler. Cikti:
  *   [{ ad, bas, sure, paragraflar:[a,b] }]
@@ -43,7 +45,7 @@ function paragraflariOku(BASE) {
 }
 
 // ----------------------------------------------------------------------------------- OTOMATIK
-function otomatik(IS, BASE, cikti, adet, min, max) {
+async function otomatik(IS, BASE, cikti, adet, min, max, ilgi) {
   const z = ortak.jsonOku(path.join(BASE, 'Voice', 'zamanlama.json'), null);
   if (!z || !Array.isArray(z.paragraflar) || !z.paragraflar.length)
     throw new ortak.OrtakHata('zamanlama_yok', 'Voice/zamanlama.json yok: paragraf zamanları bilinmiyor.', { cikis: ortak.CIKIS.YETERSIZ,
@@ -62,8 +64,23 @@ function otomatik(IS, BASE, cikti, adet, min, max) {
   const bitis = i => bas[i] + sure[i];
 
   const kesitler = [];
+  if (ilgi) {
+    const KI = require('./lib/kesit-ilgi');
+    let ai = null;
+    if (ilgi.ai) {
+      const M = require('./lib/metin-saglayici');
+      ai = await KI.aiPuanlari(kanon.slice(0, P), M.metinIste, { is: IS, betik: 'kesit-bul' });
+      console.log(ai ? 'İLGİ: yapay zekâ puanları alındı (' + ai.length + ' paragraf)' : 'İLGİ: yapay zekâ puanı alınamadı; yalnız yerel puan kullanılıyor');
+    }
+    const sec = KI.kesitSec(bas.map((b, i) => ({ bas: b, sure: sure[i], metin: kanon[i] || '' })), { adet, min, max, videoSn, ai });
+    sec.forEach((k, n) => {
+      const ilkKelimeler = String(kanon[k.a] || '').split(/\s+/).slice(0, 4).join(' ');
+      kesitler.push({ ad: 'kesit-' + String(n + 1).padStart(2, '0') + '-' + (ortak.slugla(ilkKelimeler, { maks: 28 }) || 'bolum'),
+        bas: k.bas, sure: k.sure, paragraflar: [k.a, k.e], puan: k.puan, neden: k.nedenler.join(', ') });
+    });
+  }
   let sonPar = -1;
-  for (let n = 0; n < adet; n++) {
+  for (let n = 0; !ilgi && n < adet; n++) {
     let a = Math.max(Math.round(n * P / adet), sonPar + 1);
     if (a >= P) break;
     let e = a;
@@ -83,8 +100,9 @@ function otomatik(IS, BASE, cikti, adet, min, max) {
   if (kesitler.length < adet) ortak.uyari('İstenen ' + adet + ' kesitten ' + kesitler.length + ' tanesi çıkarılabildi.');
   ortak.atomikJsonYaz(cikti, kesitler);
   for (const k of kesitler)
-    console.log(k.ad.padEnd(34) + ' par ' + k.paragraflar[0] + '-' + k.paragraflar[1] + '  ' + k.bas.toFixed(1) + ' sn +' + k.sure.toFixed(1) + ' sn');
-  console.log('kesitler yazıldı (paragraf zamanlamasından): ' + cikti);
+    console.log(k.ad.padEnd(34) + ' par ' + k.paragraflar[0] + '-' + k.paragraflar[1] + '  ' + k.bas.toFixed(1) + ' sn +' + k.sure.toFixed(1) + ' sn' +
+      (k.puan !== undefined ? '  puan ' + k.puan + (k.neden ? ' (' + k.neden + ')' : '') : ''));
+  console.log('kesitler yazıldı (' + (ilgi ? 'en ilgi çekici anlar' : 'paragraf zamanlamasından, videoya yayılmış') + '): ' + cikti);
   ortak.sonuc({ kesit: kesitler.length, dosya: cikti });
 }
 
@@ -172,7 +190,8 @@ async function main() {
   if (bayrak.otomatik !== undefined) {
     const cikti = bayrak.otomatik === true ? path.join(BASE, 'kesitler.json') : String(bayrak.otomatik);
     const sayi = (v, v0, a, b) => { const n = Number(v === undefined || v === true ? v0 : v); return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : v0; };
-    return otomatik(IS, BASE, cikti, Math.round(sayi(bayrak.adet, 3, 1, 12)), sayi(bayrak.min, 30, 5, 170), sayi(bayrak.max, 55, 10, SHORTS_MAX_SN));
+    return otomatik(IS, BASE, cikti, Math.round(sayi(bayrak.adet, 3, 1, 12)), sayi(bayrak.min, 30, 5, 170), sayi(bayrak.max, 55, 10, SHORTS_MAX_SN),
+      bayrak.ilgi ? { ai: !!bayrak.ai } : null);
   }
   const [, SECIM, CIKTI] = konum;
   if (!SECIM || !CIKTI)
