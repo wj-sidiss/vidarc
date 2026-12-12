@@ -5,9 +5,9 @@ Bu depo iki iş yapar. Kullanıcı bir istek yazar, sen aşağıdaki akışı **
 kendin seç. Yalnızca kılavuzun "kullanıcıya sor" dediği yerlerde ya da konu/tarif hiç yoksa tek kısa soru sor.
 
 1. **YouTube / Shorts / Reels / TikTok videosu**: konudan bitmiş MP4 + altyazı + kapak + yayın paketi.
-1d. **Kodla film (cinecode)**: kredisiz kısa film, belgesel, reklam, müzik videosu (`.claude/skills/cinecode`).
 2. **AI influencer (Ai Infapp)**: sanal bir insan yaratıp kilitler, her istemde aynı kimliği korur;
    sahne, prompt, görsel ve paylaşım metni üretir. Ayrıca Etsy baskı tasarımı, fotoroman, reklam görseli.
+1d. **Kodla film (cinecode)**: kredisiz kısa film, belgesel, reklam, müzik videosu (`.claude/skills/cinecode`).
 
 Örnek istekler:
 - "Ay neden hep aynı yüzünü gösterir, 40 saniyelik İngilizce Shorts yap"
@@ -21,7 +21,7 @@ kendin seç. Yalnızca kılavuzun "kullanıcıya sor" dediği yerlerde ya da kon
 node -v                       # en az 22 olmalı; değilse kullanıcıya söyle
 node ff-yol.js                # ffmpeg bulunamazsa 0 dışı çıkış kodu verir
 npm ci --ignore-scripts       # paketler (node_modules yoksa)
-npm run egitim                # eğitim PDF'lerini masaüstündeki "Otopilot Eğitim" klasörüne kopyalar (eksikleri; var olana dokunmaz)
+npm run egitim                # eğitim PDF'lerini masaüstündeki "Vidarc Eğitim" klasörüne kopyalar (eksikleri; var olana dokunmaz)
 ```
 
 **Eğitim PDF'leri:** depoda `egitim/` içinde 4 eğitim PDF'i var: YouTube içerik üretimi (seri 1), Instagram büyüme yol haritası,
@@ -29,14 +29,15 @@ TikTok algoritması rehberi ve büyüme haritası, TikTok AI influencer rehberi.
 panel terminalde açılınca da bunu bir kez kendisi yapar. Kurulumda çalıştır, çıktıdaki klasör yolunu kullanıcıya söyle ve
 bu konularda soru gelirse PDF'lerin masaüstünde olduğunu hatırlat.
 
-- **İlk iş (kurulumdan emin değilsen): `node araclar/doktor.js`**; eksik her şey için tam komutu yazar (Codex bulutu için `--codex`). Komut çalıştıramıyorsan (düz sohbet) bunu açıkça söyle ve kullanıcıya `docs/CODEX.md`'yi göster; "Otopilot'u kullandım" deme.
+- **İlk iş (kurulumdan emin değilsen): `node araclar/doktor.js`**; eksik her şey için tam komutu yazar (Codex bulutu için `--codex`). Komut çalıştıramıyorsan (düz sohbet) bunu açıkça söyle ve kullanıcıya `docs/CODEX.md`'yi göster; "Vidarc'ı kullandım" deme.
 - ffmpeg yoksa kullanıcıya söyle ve **onay al**, sonra kur (`winget install Gyan.FFmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg`).
+  **Mac:** Homebrew'un çekirdek `ffmpeg`'inde `drawtext` olmayabilir (`ffmpeg -hide_banner -filters | grep drawtext` boş döner; yazı basan adımlar düşer). O zaman onayla `brew uninstall ffmpeg && brew tap homebrew-ffmpeg/ffmpeg && brew install homebrew-ffmpeg/ffmpeg/ffmpeg` (README "Mac notu").
 - `PANEL.bat` çalıştırma: soru sorup bekler, ajan yanıtlayamaz. Panel gerekmez; her şey komut satırından yapılır.
 - API anahtarı **zorunlu değil**. `.env.ornek` → `.env` yalnızca isteğe bağlı gelişmiş özellikler içindir.
 - Her şey yalnızca `127.0.0.1`'de çalışır. Dışarı açma.
 - Geçici dosyaları (istek gövdeleri vb.) depo köküne değil sistem geçici klasörüne yaz.
 
-**Güncelleme:** kullanıcı "Otopilot'u güncelle" derse `npm run guncelle` çalıştır. Komut yerel değişiklik varsa durur ve hiçbir şey
+**Güncelleme:** kullanıcı "Vidarc'ı güncelle" derse `npm run guncelle` çalıştır. Komut yerel değişiklik varsa durur ve hiçbir şey
 silmez; mesajını kullanıcıya aynen aktar, `git stash` ya da commit önerisini kullanıcı onaylamadan UYGULAMA. Çıkış kodları: `0` tamam ya da
 zaten güncel, `2` elle müdahale gerek (ZIP ile indirilmiş, git yok, yerel değişiklik, dal ayrışmış), `3` internet/GitHub (30 sn bekleyip en çok
 2 kez tekrar dene), `5` disk. Sonunda sürümü ve CHANGELOG başlığını kullanıcıya söyle; panel açıksa yeniden açmasını hatırlat.
@@ -49,7 +50,8 @@ Aşağıdakilerin hepsi anahtarsız ve ücretsizdir (hepsi gerçek bir işte den
 | İş | Ücretsiz yol | Not |
 |---|---|---|
 | Senaryo | **sen (ajan) yazarsın** | Claude/vidIQ anahtarı gerekmez |
-| Görsel (video) | Wikimedia Commons, Openverse, NASA; sanat/tarih sahnelerinde ayrıca The Met, Art Institute of Chicago, Cleveland, Rijksmuseum (CC0 / kamu malı) | lisans süzülür, atıf `ATIF.txt`'e yazılır |
+| Senaryo / altyazı çevirisi betikle ya da panelden | `senaryo-claude.js`, `altyazi-cevir.js` (panel de bunları çağırır; `--ucretsiz` = Claude atlanır) Claude anahtarı yoksa ücretsiz yedeğe geçer: yerel Ollama (anahtarsız; önerilen Türkçe model `qwen3:8b`, `OLLAMA_MODEL` boşsa kuruluysa kendiliğinden seçilir) → Groq → OpenRouter `:free` → Cloudflare → Mistral → Gemini | model adları ve anahtarlar `.env`'de (`.env.ornek` "UCRETSIZ METIN SAGLAYICILARI"); hata veren sağlayıcıdan sonrakine geçilir; küçük yerel modelde kaliteyi kontrol et; kodlama modelleri (…coder) metin için seçilmez |
+| Görsel (video) | Wikimedia Commons, Openverse, NASA; sanat/tarih sahnelerinde ayrıca The Met, Art Institute of Chicago, Cleveland, Rijksmuseum, Wellcome Collection (CC0 / kamu malı) | lisans süzülür, atıf `ATIF.txt`'e yazılır |
 | Ses | Edge sesli okuma (`seslendir.js`); Edge çalışmazsa işletim sisteminin sesi (`--motor sistem`, kurulum yok) | Edge resmî API değil, ticari hakkı belirsiz ve zaman zaman kapanır (Ekim 2026'da `Unexpected server response: 200`); `otomatik` sırada sistem sesi en sonda otomatik devreye girer. Daha iyi yerel ses: VoxCPM2 / Piper |
 | Doğal Türkçe ses (isteğe bağlı) | yerel VoxCPM2: `sesler/voxcpm2/` içindeki 14 hazır yapay ses | ekran kartı ister (NVIDIA ≥4 GB); kurulum aşağıda "Yerel VoxCPM2 sesi" |
 | Kurgu | ffmpeg (yerel) | |
@@ -58,8 +60,8 @@ Aşağıdakilerin hepsi anahtarsız ve ücretsizdir (hepsi gerçek bir işte den
 | Etsy tasarımı, reklam, fotoroman sayfası | yerel vektör, API yok | PNG/PDF için Chrome ya da Edge |
 
 **Ücretsiz kayıtla kaliteyi artıran anahtarlar** (hepsi isteğe bağlı; ücretsiz kademelerin sınırları değişir, kayıt sayfasından doğrula):
-Pexels, Pixabay, Unsplash, Smithsonian (daha isabetli stok görsel: `PEXELS_KEY`, `PIXABAY_KEY`, `UNSPLASH_KEY`, `SMITHSONIAN_KEY`, `EUROPEANA_KEY`), Cloudflare Workers AI / Together / Hugging Face (AI görsel:
-`CF_ACCOUNT_ID`+`CF_API_TOKEN`, `TOGETHER_KEY`, `HF_TOKEN`), Leonardo (günlük ücretsiz kredi, Ai Infapp sağlayıcısı), vidIQ (ücretsiz planda kredi verir; aşağıdaki "vidIQ ile video üret").
+Pexels, Pixabay, Unsplash, Smithsonian (daha isabetli stok görsel: `PEXELS_KEY`, `PIXABAY_KEY`, `UNSPLASH_KEY`, `SMITHSONIAN_KEY`, `EUROPEANA_KEY`), Cloudflare Workers AI (AI görsel: `CF_ACCOUNT_ID`+`CF_API_TOKEN`; Together ve Hugging Face artık ücretsiz değil, anahtar girilse de yalnız `.env`'de
+`GORSEL_TOGETHER_AC=1` / `GORSEL_HF_AC=1` varsa denenir), Leonardo (günlük ücretsiz kredi, Ai Infapp sağlayıcısı), vidIQ (ücretsiz planda kredi verir; aşağıdaki "vidIQ ile video üret").
 Claude (Anthropic) anahtarı ücretlidir; gerekmez, çünkü senaryoyu sen yazarsın.
 
 **Anahtar nereye girilir:** `.env.ornek` dosyasını `.env` olarak kopyalayıp içine yaz (`.env` repoya girmez) ya da panelde **Kaynaklar** sekmesi.
@@ -154,6 +156,7 @@ Edge `Unexpected server response: 200` ile düşerse bu paket güncellemesiyle d
 
 **Bitince kullanıcıya şunları ver** (dosya yollarıyla):
 - `uretim/<is>/Videos/<is>.mp4`, `<is>.srt`, `<is>-kapak.jpg`
+- Shorts: `node kesit-bul.cjs <is> --otomatik <cikti.json> --adet 3 --ilgi` (en ilgi çekici anlar; `--ai` eklersen metin sağlayıcıya da puan sorulur) (konu.json `kapakVaryant: 3` ya da `node kapak-yap.js <is> --ab 3` ile ek `-kapak-A/B/C.jpg`: kullanıcıya YouTube Studio → Test & Compare'e yüklemesini söyle; kısa videoda `"kancaYazi": true` ve `"altyaziVurgu": true` izlenmeyi artırır, istenirse aç)
 - `uretim/<is>/YAYIN-PAKETI.md` (başlık, açıklama, bölümler, etiketler, görsel atıfları). Açıklamaya atıflar yapıştırılmalı.
 - Uyarılar: YouTube'a yükleme otomatik değildir, kullanıcı yükler ve "değiştirilmiş/sentetik içerik" kutusunu işaretler.
   Ücretsiz Edge sesi resmî bir API değildir, ticari kullanım hakkı belirsizdir; gelir getiren kanal için `seslendir.js --motor azure` (kendi Azure anahtarıyla) önerilir.
@@ -212,7 +215,7 @@ Her kare başsız Chrome'da koddan çizilir (three.js 3B, 2B, kil, kâğıt, pik
 
 **SES (tüm videolar için kural, hangi hattı kullanırsan kullan):**
 - **Seviye standardı: -14 LUFS** (entegre), gerçek tepe ≤ -1,5 dBTP; iki geçişli ölçüm. Tek kaynak `lib/ses-denge.js`; yeni bir betik ses seviyesini kendi kafasından seçmez.
-- **Ses efekti kuralı: whoosh/swoosh/riser/boom/vuruş YOK.** Her geçişe efekt koymak videoyu "yapay zekâ gibi" gösterir. Efekt gerekiyorsa yalnız ince bir `tik` ya da `din`, seyrek (en az 1,5 sn arayla, dakikada en çok 6), yalnız anlamlı anlarda (başlık, rakam, bölüm geçişi); çoğu videoda hiç efekt koymamak daha iyidir. Otopilot hattında `konu.json` → `sesEfektleri` (bkz. `KONU-JSON.md`); efektler konuşmanın ~12 dB altında karışır ve konuşurken kısılır. **cinecode filmlerinde de aynı kural geçerlidir:** `references/sound.md` whoosh önerse bile Otopilot'ta kullanma.
+- **Ses efekti kuralı: whoosh/swoosh/riser/boom/vuruş YOK.** Her geçişe efekt koymak videoyu "yapay zekâ gibi" gösterir. Efekt gerekiyorsa yalnız ince bir `tik` ya da `din`, seyrek (en az 1,5 sn arayla, dakikada en çok 6), yalnız anlamlı anlarda (başlık, rakam, bölüm geçişi); çoğu videoda hiç efekt koymamak daha iyidir. Vidarc hattında `konu.json` → `sesEfektleri` (bkz. `KONU-JSON.md`); efektler konuşmanın ~12 dB altında karışır ve konuşurken kısılır. **cinecode filmlerinde de aynı kural geçerlidir:** `references/sound.md` whoosh önerse bile Vidarc'ta kullanma.
 - **Bitmiş videoda kontrol ve düzeltme:** `node araclar/ses-denge.js analiz video.mp4` (seviye, tepe, LRA ve konuşmanın üstüne çıkan patlamalar zaman damgalı); `node araclar/ses-denge.js duzelt video.mp4` patlamaları tutar ve -14 LUFS'a hizalar (girdiyi bozmaz, `-dengeli` kopya yazar). Teslim etmeden önce `analiz` çalıştır; sorun çıkarsa düzelt.
 
 ## 2. AI influencer (Ai Infapp) — HTTP API ile
