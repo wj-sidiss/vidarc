@@ -12,7 +12,8 @@
     var m = (P.ayar && P.ayar.senaryoMotoru) || "otomatik";
     if (m === "claude") return a.claude ? "Claude" : null;
     if (m === "vidiq") return a.vidiq ? "vidIQ" : null;
-    return a.claude ? "Claude" : a.vidiq ? "vidIQ" : null;
+    if (m === "ucretsiz") return a.ucretsizMetin ? (a.ucretsizMetinEtiket || "ücretsiz") : null;
+    return a.claude ? "Claude" : a.ucretsizMetin ? (a.ucretsizMetinEtiket || "ücretsiz") : a.vidiq ? "vidIQ" : null;
   }
 
   // on kontrol (anahtar/disk/maliyet) -> gerekirse satir ici onay -> calistir. Hatali on kontrolde BASLATMAZ.
@@ -38,7 +39,10 @@
     // kredi harcayabilir; kullanıcı bunu haber almadan başlamamalı. Tek tek adımlarda opt.ucretli (P.UCRETLI) belirler.
     var zincirTuru = tur === "hepsi" || tur === "devam";
     var adimUcret = zincirTuru && Array.isArray(r.ucretliAdimlar) ? r.ucretliAdimlar : [];
-    var ucretli = !!opt.ucretli || adimUcret.length > 0;
+    // Senaryo/çeviri ücretsiz sağlayıcıyla (Ollama, Groq…) yazılacaksa ücret onayı istenmez
+    var mm = r.metinMotoru || {};
+    var ucretsizMetin = (tur === "senaryo" && mm.senaryoUcretsiz) || (tur === "ceviri" && mm.ceviriUcretsiz);
+    var ucretli = (!!opt.ucretli && !ucretsizMetin) || adimUcret.length > 0;
     if (ucretli || uyarilar.length || opt.zorunluOnay) {
       var metin = [];
       if (adimUcret.length) {

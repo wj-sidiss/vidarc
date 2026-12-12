@@ -47,7 +47,7 @@
       });
       var tah = r.maliyetTahmin;
       P.degistir(kap,
-        P.h("div", { class: "iz-satir" }, anahtar("Claude", a.claude), anahtar("vidIQ", a.vidiq), anahtar("Pexels", a.pexels), anahtar("Pixabay", a.pixabay),
+        P.h("div", { class: "iz-satir" }, anahtar("Claude", a.claude), anahtar(a.ucretsizMetinEtiket || "Ücretsiz metin", a.ucretsizMetin), anahtar("vidIQ", a.vidiq), anahtar("Pexels", a.pexels), anahtar("Pixabay", a.pixabay),
           r.diskBosGB !== null && r.diskBosGB !== undefined ? P.h("span", { class: "iz" }, P.ikon("disk"), r.diskBosGB + " GB boş") : null),
         sorunlar.length ? P.h("ul", { class: "sorunlar" }, sorunlar) : P.mesajKutusu("ok", "Başlamak için engel yok."),
         tah ? P.h("p", { class: "ipucu" }, "Senaryo yazımı için tahmini maliyet: ~$" + String(tah.usd).replace(".", ",") + (tah.vidiqCagri ? " · vidIQ ~" + tah.vidiqCagri + " çağrı" : "") + " (15 dakikalık video için kaba tahmin; fatura değildir).") : null);

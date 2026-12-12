@@ -70,6 +70,7 @@ async function ana(argv, secenek) {
   const dizin = ortak.isDizin(is);
   if (!fs.existsSync(dizin)) throw new OrtakHata("is_yok", "İş bulunamadı: " + is, { cikis: CIKIS.GIRDI });
   ortak.kilitAl(is, BETIK);
+  if (bayrak.ucretsiz) secenek = Object.assign({}, secenek, { ucretsiz: true });
   try { return await cevir(is, dizin, !!bayrak.yeniden, secenek); } finally { ortak.kilitBirak(is); }
 }
 
@@ -102,7 +103,9 @@ async function cevir(is, dizin, yeniden, secenek) {
 
   // Metin katmani: Claude anahtari varsa Claude, yoksa ucretsiz yedekler (Ollama, Groq, OpenRouter :free, Cloudflare, Mistral, Gemini)
   const anahtar = C.claudeAnahtari();
-  const msec = { istemci: secenek.istemci, fetch: secenek.fetch, sira: secenek.sira };
+  // --ucretsiz: Claude anahtari olsa bile yalniz ucretsiz saglayicilar (panelde "Yalnız ücretsiz" motoru)
+  const msec = { istemci: secenek.istemci, fetch: secenek.fetch,
+    sira: secenek.sira || (secenek.ucretsiz ? M.siraOku().filter(x => x !== "claude") : undefined) };
   const model = K.modelSec();
   const kelime = S.kelimeSay(kaynak);
   const claudeIlk = M.claudeOnce(msec);

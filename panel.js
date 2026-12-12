@@ -20,6 +20,7 @@ const dosya = require("./lib/panel-dosya");
 const komutlar = require("./lib/panel-komutlar");
 const maliyet = require("./lib/panel-maliyet");
 const anahtar = require("./lib/panel-anahtar");
+const metinS = require("./lib/metin-saglayici");
 const yayin = require("./lib/panel-yayin");
 const yeniIs = require("./lib/panel-yeni-is");
 const aiInfapp = require("./lib/panel-aiinfapp");
@@ -160,10 +161,23 @@ const GET = {}, POST = {};
 
 require("./lib/panel-studyo").ekle(GET, POST);
 
+// Metin saglayicilari (senaryo/ceviri): Claude > Ollama > ucretsiz anahtarlar. Ollama'yi yoklar (en cok ~1,5 sn), sonucu onkontrol de kullanir.
+async function metinDurumu() {
+  const ollama = await metinS.ollamaYokla();
+  const liste = metinS.durum({ sira: metinS.siraOku() }).map(d => ({ ad: d.ad, etiket: d.etiket, hazir: d.ad === "ollama" ? (ollama.calisiyor && ollama.kurulu) : d.hazir,
+    model: d.ad === "ollama" ? ollama.model : (d.model || ""), neden: d.ad === "ollama" ? ollama.neden : (d.neden || "") }));
+  const claude = !!ortak.envOku("ANTHROPIC_API_KEY");
+  const ucretsiz = metinS.ucretsizEtiket();
+  return { claude, ucretsiz: !!ucretsiz, ucretsizEtiket: ucretsiz, ollama: { calisiyor: ollama.calisiyor, model: ollama.model, kurulu: ollama.kurulu, modeller: ollama.modeller, neden: ollama.neden },
+    sira: liste, motor: (ortak.ayarOku().senaryoMotoru) || "otomatik" };
+}
+GET["/api/metin-durum"] = async () => metinDurumu();
+
 GET["/api/ozellikler"] = async () => {
   const dir = path.join(KOK, "video-indirici", "server.js");
-  const [indiriciDurum, aiInfappDurum] = await Promise.all([indiriciTani(INDIRICI_PORT, 400), aiInfapp.tani(AIINFAPP_PORT, 400)]);
+  const [indiriciDurum, aiInfappDurum, metin] = await Promise.all([indiriciTani(INDIRICI_PORT, 400), aiInfapp.tani(AIINFAPP_PORT, 400), metinDurumu().catch(() => null)]);
   return { surum: 1, platform: process.platform, claude: !!ortak.envOku("ANTHROPIC_API_KEY"), vidiq: !!ortak.envOku("VIDIQ_KEY"),
+    ucretsizMetin: !!(metin && metin.ucretsiz), ucretsizMetinEtiket: metin ? metin.ucretsizEtiket : "",
     // "calisiyor" yalniz BU projenin indiricisi / Ai Infapp'i icin (eski korumasiz kopya ya da baska program calisiyor sayilmaz)
     indirici: { var: fs.existsSync(dir), calisiyor: ["yeni", "yanit_yok"].includes(indiriciDurum), port: INDIRICI_PORT },
     aiinfapp: { var: fs.existsSync(path.join(AIINFAPP_DIZINI, "server.js")), calisiyor: ["yeni", "yanit_yok"].includes(aiInfappDurum), port: AIINFAPP_PORT } };
@@ -546,6 +560,7 @@ function basla() {
     sesTestiTemizle();
     calistirici.baslangicTaramasi();
     kuyruk.yukle();
+    metinS.ollamaYokla().catch(() => {});      // onkontrol ucretsiz metin yolunu ilk istekte de bilsin (ag cagrisi en cok ~1,5 sn)
     console.log("\n  ============================================");
     console.log("   VIDARC");
     console.log("  ============================================\n");

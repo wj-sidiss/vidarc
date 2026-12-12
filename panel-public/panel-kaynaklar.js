@@ -11,6 +11,19 @@
       { ad: "ANTHROPIC_API_KEY", etiket: "Anthropic (Claude) anahtarı", test: "claude", ucretli: true, not: "console.anthropic.com/settings/keys · kullandıkça ücretlenir. Test, anahtarı doğrular; kalan krediyi göstermez." },
       { ad: "ANTHROPIC_MODEL", etiket: "Claude model adı", acik: true, test: "claude", not: "Boşsa aşağıdaki «Model» ayarı kullanılır. Yanlış ad yazarsan senaryo adımı «model bulunamadı» ile durur; test bunu yakalar." },
       { ad: "VIDIQ_KEY", etiket: "vidIQ MCP anahtarı", test: "vidiq", ucretli: true, not: "app.vidiq.com/account/settings/mcp · vidIQ üyeliği gerekir. Başlık puanı, trend, viral analiz ve (Claude yoksa) senaryo bununla çalışır; krediyle ücretlenir." }] },
+    { baslik: "Ücretsiz metin sağlayıcıları", aciklama: "Claude anahtarı yoksa senaryo ve altyazı çevirisini bunlar yazar. Sıra Ollama → Groq → OpenRouter → Cloudflare → Mistral → Gemini; hata veren atlanır. Ollama bilgisayarında anahtarsız çalışır, diğerleri ücretsiz kayıtla anahtar verir.", anahtarlar: [
+      { ad: "OLLAMA_MODEL", etiket: "Ollama modeli", acik: true, not: "ollama.com · anahtarsız, yerel. Türkçesi iyi genel bir model yaz (örn. qwen3:8b). Boşsa kurulu ilk genel model seçilir; kodlama modelleri (…coder) atlanır." },
+      { ad: "OLLAMA_URL", etiket: "Ollama adresi", acik: true, not: "Boşsa http://127.0.0.1:11434. Yalnız yerel adres kabul edilir." },
+      { ad: "GROQ_API_KEY", etiket: "Groq anahtarı", not: "console.groq.com/keys · ücretsiz kademe (dakika/gün sınırlı)." },
+      { ad: "GROQ_MODEL", etiket: "Groq modeli", acik: true, not: "Boşsa varsayılan model." },
+      { ad: "GEMINI_API_KEY", etiket: "Google Gemini anahtarı", not: "aistudio.google.com/apikey · ücretsiz kademe; ücretsiz kademede istemler Google'ın ürün geliştirmesinde kullanılabilir." },
+      { ad: "GEMINI_MODEL", etiket: "Gemini modeli", acik: true },
+      { ad: "OPENROUTER_API_KEY", etiket: "OpenRouter anahtarı", not: "openrouter.ai/keys · yalnız adı «:free» ile biten modeller kullanılır." },
+      { ad: "OPENROUTER_MODEL", etiket: "OpenRouter modeli", acik: true, not: "«:free» ile bitmeli." },
+      { ad: "MISTRAL_API_KEY", etiket: "Mistral anahtarı", not: "console.mistral.ai · ücretsiz deneme kademesi." },
+      { ad: "MISTRAL_MODEL", etiket: "Mistral modeli", acik: true },
+      { ad: "CF_METIN_MODEL", etiket: "Cloudflare metin modeli", acik: true, not: "Cloudflare hesap kimliği ve jetonu «Yapay zekâ görsel üretimi» bölümünde; boşsa varsayılan model." },
+      { ad: "METIN_SIRA", etiket: "Sağlayıcı sırası", acik: true, not: "İsteğe bağlı, virgülle: claude,ollama,groq,openrouter,cloudflare,mistral,gemini" }] },
     { baslik: "Görsel kaynakları", aciklama: "NASA, Wikimedia Commons ve Openverse anahtarsız çalışır. Pexels ve Pixabay ücretsiz anahtarla gerçek dünya fotoğrafları ekler (mekân, yemek, insan).", anahtarlar: [
       { ad: "PEXELS_KEY", etiket: "Pexels", test: "pexels", not: "pexels.com/api · ücretsiz. Pexels görselleri için kaynak göstermek gerekir; atıf listesi otomatik hazırlanır." },
       { ad: "PIXABAY_KEY", etiket: "Pixabay", test: "pixabay", not: "pixabay.com/api/docs · ücretsiz." },
@@ -93,7 +106,29 @@
   }
 
   // ---------------------------------------------------------------- senaryo motoru
-  var MOTORLAR = [["otomatik", "Otomatik", "Claude anahtarı varsa onu kullanır; Claude hata verirse vidIQ'ya geçer."], ["claude", "Yalnız Claude", "Yedek motor denenmez."], ["vidiq", "Yalnız vidIQ", "Claude anahtarı olsa bile vidIQ kullanılır."]];
+  var MOTORLAR = [["otomatik", "Otomatik", "Claude anahtarı varsa onu, yoksa ücretsiz sağlayıcıyı (Ollama → Groq → …) kullanır; en sonda vidIQ."], ["claude", "Yalnız Claude", "Yedek motor denenmez."],
+    ["ucretsiz", "Yalnız ücretsiz", "Claude anahtarı olsa bile ücretsiz sağlayıcılar (Ollama, Groq, Gemini…) yazar; para harcamaz. Altyazı çevirisi de böyle yapılır."], ["vidiq", "Yalnız vidIQ", "Claude anahtarı olsa bile vidIQ kullanılır."]];
+  var metinDurum = null;
+  async function metinDurumYukle() {
+    try { metinDurum = await P.api("/api/metin-durum", undefined, { zamanAsimi: 8000 }); } catch (e) { metinDurum = null; }
+    motorCiz();
+  }
+  // "Metin: anahtarsız Ollama ile çalışıyor (qwen3:8b)" gibi tek satır + sağlayıcı listesi
+  function metinSatiri(claude) {
+    var d = metinDurum;
+    if (!d) return P.h("p", { class: "ipucu" }, "Ücretsiz metin sağlayıcıları yoklanıyor…");
+    var o = d.ollama || {};
+    var ana = claude && (P.ayar || {}).senaryoMotoru !== "ucretsiz" ? "Metin: Claude önde" + (d.ucretsiz ? "; hata verirse " + d.ucretsizEtiket + " devreye girer." : ".")
+      : o.calisiyor && o.kurulu && /^Ollama/.test(d.ucretsizEtiket) ? "Metin: anahtarsız Ollama ile çalışıyor (" + o.model + ")."
+      : d.ucretsiz ? "Metin: ücretsiz " + d.ucretsizEtiket + " ile çalışıyor."
+      : "Metin: yazacak sağlayıcı yok. Ollama'yı çalıştır ya da aşağıdan ücretsiz bir anahtar gir.";
+    var liste = (d.sira || []).map(function (s) {
+      return P.h("li", null, P.rozet(s.hazir ? "hazır" : "yok", s.hazir ? "ok" : "soluk", s.hazir ? "tamam" : null), " ", P.h("strong", null, s.etiket),
+        s.model ? " · " + s.model : "", !s.hazir && s.neden ? P.h("span", { class: "soluk" }, " — " + s.neden) : null);
+    });
+    return P.h("div", null, P.h("p", { class: "ipucu" }, ana), P.h("ul", { class: "metin-sira" }, liste),
+      P.dugme("Yeniden yokla", { kucuk: true, tur: "hafif", onclick: metinDurumYukle }));
+  }
   function motorCiz() {
     var a = P.ayar || {}, mevcut = a.senaryoMotoru || "otomatik";
     var claude = !!maskeler.ANTHROPIC_API_KEY, vidiq = !!maskeler.VIDIQ_KEY;
@@ -106,8 +141,8 @@
         });
         return P.h("label", { class: "onay" }, g, P.h("span", null, P.h("strong", null, m[1]), " — ", m[2]));
       })),
-      P.h("p", { class: "ipucu" }, "Şu an: Claude " + (claude ? "anahtarı var" : "anahtarı yok") + " · vidIQ " + (vidiq ? "anahtarı var" : "anahtarı yok") +
-        (!claude && !vidiq ? " — senaryo yazılamaz; elle yapıştır." : "") + "."));
+      P.h("p", { class: "ipucu" }, "Şu an: Claude " + (claude ? "anahtarı var" : "anahtarı yok") + " · vidIQ " + (vidiq ? "anahtarı var" : "anahtarı yok") + "."),
+      metinSatiri(claude));
   }
 
   // ---------------------------------------------------------------- maliyet + limitler
@@ -197,7 +232,7 @@
       P.degistir(kok,
         P.sayfaBasligi("h-kaynaklar", "Kaynaklar", "Anahtarlar, senaryo motoru, harcama ve disk. Anahtarlar bilgisayarındaki .env dosyasında saklanır; ekranda maskeli görünür."),
         P.bolum("Başlamadan önce", "Eksikler ve engeller.", ui.onkontrol),
-        P.bolum("Senaryo motoru", "Hangi servisin senaryoyu yazacağı.", ui.motor, ui.motorDurum),
+        P.bolum("Senaryo motoru", "Hangi servisin senaryoyu ve altyazı çevirisini yazacağı.", ui.motor, ui.motorDurum),
         grupBolumleri,
         P.bolum("Bağlantı testi", "Kayıtlı anahtarları canlı dener (token harcamaz).", P.h("div", { class: "satir" }, testBtn), ui.testSonuc),
         P.bolum("Harcama ve limitler", "Ücretli çağrıların kaydı, limitler ve model.", ui.maliyet),
@@ -206,7 +241,7 @@
     },
     ac: function () {
       P.degistir(ui.onkontrol, P.onkontrolKutusu({ tur: "hepsi" }));
-      yukleMaskeler(); maliyetYukle(); diskYukle();
+      yukleMaskeler(); maliyetYukle(); diskYukle(); metinDurumYukle();
     }
   });
 })();

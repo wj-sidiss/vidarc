@@ -1,5 +1,5 @@
-// senaryo-claude.js <is> [--model X] [--iddia-yok] [--yedek] | --anahtar-test
-// Konudan seslendirme metnini Claude API ile yazar.
+// senaryo-claude.js <is> [--model X] [--iddia-yok] [--yedek] [--ucretsiz] | --anahtar-test
+// Konudan seslendirme metnini yazar: Claude anahtari varsa Claude, yoksa ucretsiz yedekler (lib/metin-saglayici.js; --ucretsiz = Claude atlanir).
 // Anahtar: .env icindeki ANTHROPIC_API_KEY  (console.anthropic.com/settings/keys)
 //
 // NASIL YAZAR (sure garantisi icin):
@@ -115,7 +115,9 @@ async function yaz(is, bayrak, secenek) {
 
   // Metin katmani: Claude anahtari varsa Claude; yoksa ucretsiz yedekler (lib/metin-saglayici.js). Hicbiri yoksa 'anahtar_yok' (cikis 2).
   const anahtar = C.claudeAnahtari();
-  const msec = { istemci: secenek.istemci, fetch: secenek.fetch, sira: secenek.sira };
+  // --ucretsiz: Claude anahtari olsa bile yalniz ucretsiz saglayicilar (panelde "Yalnız ücretsiz" motoru)
+  const msec = { istemci: secenek.istemci, fetch: secenek.fetch,
+    sira: secenek.sira || (bayrak.ucretsiz ? M.siraOku().filter(x => x !== "claude") : undefined) };
   const claudeIlk = M.claudeOnce(msec);
 
   const model = K.modelSec(bayrak.model);
