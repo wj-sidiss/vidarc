@@ -90,3 +90,26 @@ test("ceviriCoz: kod citi, bos eleman ve yanlis sayi reddedilir", () => {
   assert.equal(AC.ceviriCoz("sohbet", 1), null);
   assert.equal(AC.partilere(Array.from({ length: 12 }, () => "kelime ".repeat(100))).length, 2);
 });
+
+test("Claude anahtari yokken ucretsiz yedekle (sahte Ollama) cevirir; maliyet $0, kullanim kaydi saglayici adiyla", async () => {
+  const { ad } = yeniIs({ baslik_en: "A", _not: "k", format: "long", dil: "en", altyaziDili: "tr" }, 3);
+  const eskiK = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY;
+  const eskiM = process.env.OLLAMA_MODEL; process.env.OLLAMA_MODEL = "yerel";
+  try {
+    const fetch = async (url, o) => {
+      const ist = JSON.parse(o.body).messages.find(m => m.role === "user").content;
+      const dizi = JSON.parse(ist.slice(ist.indexOf("[")));
+      return { ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: JSON.stringify(dizi.map(p => "TR: " + p)) }, finish_reason: "stop" }] }) };
+    };
+    const r = await Y.sessiz(() => AC.ana([ad], { fetch, sira: ["claude", "ollama"] }));
+    assert.equal(r.paragraf, 3); assert.equal(r.usd, 0);
+    const metin = fs.readFileSync(path.join(Y.URETIM, ad, "Voice", "ALTYAZI-TR.txt"), "utf8");
+    assert.match(metin, /^TR: kelime0x0/);
+    const k = JSON.parse(fs.readFileSync(path.join(Y.URETIM, ad, "kullanim.json"), "utf8"));
+    const kayitlar = Array.isArray(k) ? k : (k.cagrilar || k.kayitlar || []);
+    assert.ok(JSON.stringify(kayitlar).includes("ollama"), "kullanim.json saglayici=ollama");
+  } finally {
+    if (eskiK === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = eskiK;
+    if (eskiM === undefined) delete process.env.OLLAMA_MODEL; else process.env.OLLAMA_MODEL = eskiM;
+  }
+});

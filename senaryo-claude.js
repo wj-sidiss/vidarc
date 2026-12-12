@@ -23,6 +23,7 @@ const S = require("./lib/senaryo-ortak");
 const P = require("./lib/senaryo-prompt");
 const K = require("./lib/senaryo-kullanim");
 const C = require("./lib/senaryo-claude-istemci");
+const M = require("./lib/metin-saglayici");
 const I = require("./lib/senaryo-iddia");
 
 const { OrtakHata, CIKIS } = ortak;
@@ -112,10 +113,10 @@ async function yaz(is, bayrak, secenek) {
   if (!konuNotu) throw new OrtakHata("konu_bos", "Konu yazılmamış (konu.json içindeki _not alanı boş).",
     { cikis: CIKIS.GIRDI, cozum: "Panelde 'Ne istiyorsun?' kutusunu doldur." });
 
+  // Metin katmani: Claude anahtari varsa Claude; yoksa ucretsiz yedekler (lib/metin-saglayici.js). Hicbiri yoksa 'anahtar_yok' (cikis 2).
   const anahtar = C.claudeAnahtari();
-  if (!anahtar && !secenek.istemci)
-    throw new OrtakHata("anahtar_yok", "ANTHROPIC_API_KEY yok.", { cikis: CIKIS.GIRDI,
-      cozum: "Panel > Kaynaklar sekmesine yapıştır (anahtarı console.anthropic.com/settings/keys adresinden al) ya da vidIQ ile yaz." });
+  const msec = { istemci: secenek.istemci, fetch: secenek.fetch, sira: secenek.sira };
+  const claudeIlk = M.claudeOnce(msec);
 
   const model = K.modelSec(bayrak.model);
   const hedef = S.hedefler(konu);
@@ -128,13 +129,16 @@ async function yaz(is, bayrak, secenek) {
   log("başlık  : " + baslik);
   log("dil     : " + hedef.dilAdi + " (" + hedef.dil + ") · tür: " + konu.tur);
   log("hedef   : " + formatAd + " · " + S.sureMetni(Math.round(hedef.hedefSn)) + " (~" + hedef.hedefKelime + " kelime, " + hedef.kelimeHizi + " kelime/dk)");
-  log("model   : " + model + (planBolum ? " · " + planBolum + " bölümlü yazım" : " · tek istek"));
+  const siraEtiket = M.durum(msec).filter(d => d.hazir).map(d => d.etiket).join(" → ") || "yok";
+  log((claudeIlk ? "model   : " + model : "sağlayıcı: " + siraEtiket + " (ücretsiz)") + (planBolum ? " · " + planBolum + " bölümlü yazım" : " · tek istek"));
 
   // ---- maliyet sinirini BASLAMADAN denetle ----
   const cagriSayisi = planBolum ? planBolum + 2 : 1;
   const tahmin = K.claudeTahminUSD(model, hedef.hedefKelime, cagriSayisi, 3500) + (secenek.iddiaYok || bayrak["iddia-yok"] ? 0 : 0.03);
-  K.maliyetKontrol(is, konu, tahmin);
-  log("tahmini maliyet: ~$" + tahmin.toFixed(2) + " (fiyat: " + K.fiyatBul(model).kaynak + ")");
+  if (claudeIlk) {
+    K.maliyetKontrol(is, konu, tahmin);
+    log("tahmini maliyet: ~$" + tahmin.toFixed(2) + " (fiyat: " + K.fiyatBul(model).kaynak + ")");
+  } else log("tahmini maliyet: $0 (Claude anahtarı yok; ücretsiz sağlayıcı)");
   log("");
 
   const baglam = {
@@ -147,7 +151,7 @@ async function yaz(is, bayrak, secenek) {
 
   let harcananUSD = 0;
   const cagri = async (etiket, istek, o) => {
-    const c = await C.claudeIste({ is, betik: BETIK, istemci: secenek.istemci, anahtar, model, sistem, istek,
+    const c = await M.metinIste({ ...msec, is, betik: BETIK, anahtar, model, sistem, istek,
       effort: o.effort, maksToken: o.maksToken, not: etiket, zamanAsimiMs: secenek.zamanAsimiMs,
       onMetin: () => ortak.ilerleme("claude", o.yuzde == null ? null : o.yuzde, { etiket }) });
     harcananUSD += c.usd;
@@ -301,17 +305,17 @@ async function yaz(is, bayrak, secenek) {
   if (!(secenek.iddiaYok || bayrak["iddia-yok"])) {
     const paragrafMetinleri = tumParagraflar.map(p => p.metin);
     try {
-      K.maliyetKontrol(is, konu, 0.02);
+      if (claudeIlk) K.maliyetKontrol(is, konu, 0.02);
       const { sistem: iSistem, istek: iIstek } = I.iddiaIstemi(paragrafMetinleri, konu.arastirma, hedef.dilAdi);
       // 80 iddia ~ 15 bin cikis tokeni (Turkce not dahil); sinir dusunme tokenlerini de kapsar, bu yuzden genis tutulur.
-      const c = await C.claudeIste({ is, betik: BETIK, istemci: secenek.istemci, anahtar, model, sistem: iSistem, istek: iIstek,
+      const c = await M.metinIste({ ...msec, is, betik: BETIK, anahtar, model, sistem: iSistem, istek: iIstek,
         effort: "low", maksToken: IDDIA_MAKS_TOKEN, not: "iddia listesi", zamanAsimiMs: secenek.zamanAsimiMs });
       harcananUSD += c.usd;
       // Yanit yine de token sinirinda kesilirse ucretli cikti cope gitmez: tamamlanan iddialar kurtarilir.
       const d = I.modelIddialariniCozDetay(c.metin, paragrafMetinleri.length);
       if (!d) throw new Error("model iddia listesini JSON olarak döndürmedi" + (c.durum === "max_tokens" ? " (token sınırında kesildi)" : ""));
       if (d.kurtarildi) ortak.uyari("İddia listesi token sınırında kesildi; tamamlanan " + d.liste.length + " iddia kullanıldı, liste eksik olabilir.");
-      iddia = I.rapor("claude", model, d.liste, konu.arastirma);
+      iddia = I.rapor(c.saglayici || "claude", c.model || model, d.liste, konu.arastirma);
       if (d.kurtarildi) iddia.listeKesik = true;
     } catch (e) {
       ortak.uyari("İddia listesi modelle çıkarılamadı (" + String(e.message).slice(0, 80) + "); yerel desen listesi yazıldı.");

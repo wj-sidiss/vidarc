@@ -18,6 +18,7 @@ const ortak = require("./lib/ortak");
 const S = require("./lib/senaryo-ortak");
 const K = require("./lib/senaryo-kullanim");
 const C = require("./lib/senaryo-claude-istemci");
+const M = require("./lib/metin-saglayici");
 
 const { OrtakHata, CIKIS } = ortak;
 const BETIK = "altyazi-cevir.js";
@@ -99,20 +100,22 @@ async function cevir(is, dizin, yeniden, secenek) {
     }
   }
 
+  // Metin katmani: Claude anahtari varsa Claude, yoksa ucretsiz yedekler (Ollama, Groq, OpenRouter :free, Cloudflare, Mistral, Gemini)
   const anahtar = C.claudeAnahtari();
-  if (!anahtar && !secenek.istemci)
-    throw new OrtakHata("anahtar_yok", "ANTHROPIC_API_KEY yok; altyazı çevirisi yapılamadı.", { cikis: CIKIS.GIRDI,
-      cozum: "Panel > Kaynaklar sekmesine Claude anahtarını yapıştır ya da ALTYAZI-" + hedefDil.toUpperCase() + ".txt dosyasını elle yaz." });
+  const msec = { istemci: secenek.istemci, fetch: secenek.fetch, sira: secenek.sira };
   const model = K.modelSec();
   const kelime = S.kelimeSay(kaynak);
-  K.maliyetKontrol(is, konu, K.usdHesapla(model, kelime * 2 + 1500, kelime * 2));
+  const claudeIlk = M.claudeOnce(msec);
+  if (claudeIlk) K.maliyetKontrol(is, konu, K.usdHesapla(model, kelime * 2 + 1500, kelime * 2));
   const kaynakAd = S.dilAdi(dil), hedefAd = S.dilAdi(hedefDil);
-  console.log("çeviri  : " + kaynakAd + " → " + hedefAd + " · " + paragraflar.length + " paragraf · model " + model);
+  const hazir = M.durum(msec).filter(d => d.hazir).map(d => d.etiket);
+  console.log("çeviri  : " + kaynakAd + " → " + hedefAd + " · " + paragraflar.length + " paragraf · " +
+    (claudeIlk ? "model " + model : "sağlayıcı sırası " + (hazir.join(" → ") || "yok")));
 
   const sonuc = new Array(paragraflar.length);
   let usd = 0;
   const cevirParti = async (parti, derinlik) => {
-    const c = await C.claudeIste({ is, betik: BETIK, istemci: secenek.istemci, anahtar, model, sistem: CEVIRI_SISTEM(kaynakAd, hedefAd),
+    const c = await M.metinIste({ ...msec, is, betik: BETIK, anahtar, model, sistem: CEVIRI_SISTEM(kaynakAd, hedefAd),
       istek: ceviriIstegi(parti), effort: "low", maksToken: Math.max(4000, parti.reduce((a, x) => a + S.kelimeSay(x.metin), 0) * 6),
       not: "altyazı çevirisi", zamanAsimiMs: secenek.zamanAsimiMs });
     usd += c.usd;
