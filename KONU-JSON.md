@@ -40,6 +40,8 @@ Panel her yazmadan önce `konu.json.bak` yedeği alır. Bilinmeyen alanlar korun
 | `outroMetni` | `{baslik, alt, altSlogan}` her biri ≤80 | dile göre | Kapanış kartı metni. Varsayılan en: `SUBSCRIBE` / `TURN ON NOTIFICATIONS` / `New videos every week`; tr: `ABONE OL` / `BİLDİRİMLERİ AÇ` / `Her hafta yeni videolar`; diğer diller en. |
 | `altyazi` | true/false | true | `false` → videoya gömülmez (SRT yine yazılır). |
 | `altyaziStil` | `cumle` · `kelime` | yatay `cumle`, dikey `kelime` | Cümle cümle ya da 2–4 kelimelik parçalar. |
+| `kancaYazi` | true/false ya da metin (≤80) | false | Anlatımın ilk 3 saniyesinde üstte büyük kanca yazısı. `true` → ilk cümle (en çok 7 kelime); metin verilirse o yazılır. |
+| `kapakVaryant` | 0 · 2 · 3 | 0 | Ana kapağa ek olarak `Videos/<is>-kapak-A/B/C.jpg` (farklı görsel/yazı düzeni; C kancayı yazar). YouTube Studio → Test & Compare'e yükle. Elle: `node kapak-yap.js <is> --ab 3`. |
 | `altyaziVurgu` | true/false | false | `true` → videoya gömülen altyazıda okunan kelime `vurguRenk` renginde yanar (kelime kelime). Kullanıcıya giden SRT düz kalır. |
 | `cesitlilik` | true/false | true | `gecis`/`efekt`/`renk`/`muzikRuhu` **verilmemişse** iş adından türetilen bir rotasyonla çeşitlendirir (tekrarlayan şablon izlenimini azaltır). Seçimler `render-sonuc.json`'a yazılır. |
 
