@@ -28,4 +28,12 @@ node panel.js                # Panel unter http://localhost:4173
 
 **Das ist kein Dienst.** Vidarc ist ein Open-Source-Tool, das du selbst betreibst; hier werden keine Videos produziert oder bestellt. Du bist für die Inhalte, die du veröffentlichst, und für die Rechte an den verwendeten Gesichtern, Stimmen und Bildern selbst verantwortlich.
 
+## Neuigkeiten
+
+- **Wort-für-Wort-Hervorhebung in Untertiteln** (`"altyaziVurgu": true`): Jedes Wort wird synchron mit der Stimme hervorgehoben.
+- **Hook-Text + A/B-Thumbnail-Varianten** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): Eröffnungstext in den ersten 3 Sekunden und mehrere Thumbnail-Varianten für A/B-Tests.
+- **Automatische Auswahl der besten Momente** (`kesit-bul.cjs --ilgi`): Wählt automatisch die ansprechendsten Ausschnitte aus langen Videos aus (KI-Bewertung mit `--ai`).
+- **Vertikaler Zuschnitt mit Gesichtsverfolgung** (`"yuzTakip": true`): MediaPipe erkennt das Gesicht, ffmpeg hält es im 9:16-Format zentriert (benötigt `pip install mediapipe opencv-python`).
+- **Geplanter YouTube-Upload** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): Direkter Upload über OAuth2 Refresh Token, ohne das googleapis-Paket.
+
 Lizenz: MIT · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

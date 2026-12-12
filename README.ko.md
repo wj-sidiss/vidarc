@@ -28,4 +28,12 @@ node panel.js                # http://localhost:4173 에서 패널 실행
 
 **이것은 서비스가 아닙니다.** Vidarc은 직접 실행하는 오픈 소스 도구이며, 여기서 영상을 제작하거나 주문받지 않습니다. 게시하는 콘텐츠와 사용하는 얼굴, 음성, 이미지에 대한 권리는 사용자 본인의 책임입니다.
 
+## 새 기능
+
+- **단어별 자막 강조** (`"altyaziVurgu": true`): 음성에 맞춰 단어 하나씩 자막을 강조 표시합니다.
+- **후크 텍스트 + A/B 썸네일** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): 처음 3초에 오프닝 텍스트를 표시하고 여러 썸네일 변형을 자동 생성합니다.
+- **자동 하이라이트 클립** (`kesit-bul.cjs --ilgi`): 긴 영상에서 가장 흥미로운 순간을 자동으로 선택합니다 (`--ai`로 AI 점수 추가 가능).
+- **얼굴 추적 세로 크롭** (`"yuzTakip": true`): MediaPipe로 얼굴을 감지하고 ffmpeg로 9:16 화면에서 얼굴을 중앙에 유지합니다 (`pip install mediapipe opencv-python` 필요).
+- **YouTube 예약 업로드** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): googleapis 패키지 없이 OAuth2 리프레시 토큰으로 직접 업로드합니다.
+
 라이선스: MIT · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

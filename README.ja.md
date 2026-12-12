@@ -29,3 +29,11 @@ node panel.js                # パネルは http://localhost:4173 で起動
 **これはサービスではありません。** Vidarc はご自身で実行するオープンソースのツールであり、ここで動画の制作や受注は行いません。公開するコンテンツ、および使用する顔・声・画像の権利については、ご自身が責任を負います。
 
 ライセンス: MIT · [変更履歴](CHANGELOG.md) · [コントリビュート](CONTRIBUTING.md) · [セキュリティ](SECURITY.md)
+
+## 新機能
+
+- **単語ごとのハイライト字幕** (`"altyaziVurgu": true`): 音声に合わせて1単語ずつ字幕を強調表示します。
+- **フックテキスト + A/Bサムネイル** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): 最初の3秒にテキストオーバーレイ、複数のサムネイルバリアントを自動生成します。
+- **ハイライト部分の自動クリップ** (`kesit-bul.cjs --ilgi`): 長い動画から最も魅力的な瞬間を自動選択します（`--ai`でAI採点も可能）。
+- **顔追跡による縦型クロップ** (`"yuzTakip": true`): MediaPipeで顔を検出し、ffmpegがリアルタイムで顔を中央に保った9:16クロップを行います（`pip install mediapipe opencv-python`が必要）。
+- **YouTubeへのスケジュール投稿** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): OAuth2リフレッシュトークンで直接アップロード。googleapisパッケージ不要。

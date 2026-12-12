@@ -28,4 +28,12 @@ node panel.js                # 面板地址 http://localhost:4173
 
 **这不是一项服务。** Vidarc 是需要你自己运行的开源工具；这里不制作也不接受视频订单。你需对自己发布的内容，以及所用人脸、声音和图片的权利负责。
 
+## 最新功能
+
+- **逐词高亮字幕** (`konu.json` → `"altyaziVurgu": true`): 字幕随语音逐词高亮。
+- **钩子文字 + A/B 封面** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): 前3秒显示开场文字，自动生成多款封面对比测试。
+- **自动选取精彩片段** (`kesit-bul.cjs --ilgi`): 从长视频中自动选出最引人入胜的部分，支持 AI 评分（`--ai`）。
+- **人脸追踪竖屏裁剪** (`"yuzTakip": true`): 使用 MediaPipe 检测人脸，ffmpeg 实时追踪人脸居中裁剪（需 `pip install mediapipe opencv-python`）。
+- **定时上传至 YouTube** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): 通过 OAuth2 refresh token 直接上传视频，无需 googleapis 包。
+
 许可证：MIT · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)

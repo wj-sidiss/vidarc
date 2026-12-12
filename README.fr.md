@@ -28,4 +28,12 @@ Ouvrez le dossier du dépôt, lancez l'agent et écrivez votre demande, par exem
 
 **Ce n'est pas un service.** Vidarc est un outil open source que vous exécutez vous-même ; aucune vidéo n'est produite ni commandée ici. Vous êtes responsable des contenus que vous publiez et des droits sur les visages, voix et images que vous utilisez.
 
+## Nouveautés
+
+- **Sous-titres mot à mot mis en évidence** (`"altyaziVurgu": true`): chaque mot est mis en surbrillance au rythme de la voix.
+- **Texte d'accroche + variantes A/B de miniature** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): texte d'ouverture dans les 3 premières secondes et plusieurs miniatures pour les tests A/B.
+- **Sélection automatique des moments forts** (`kesit-bul.cjs --ilgi`): sélectionne automatiquement les passages les plus captivants des longues vidéos (notation par IA avec `--ai`).
+- **Recadrage vertical avec suivi du visage** (`"yuzTakip": true`): MediaPipe détecte le visage, ffmpeg le maintient centré en 9:16 (nécessite `pip install mediapipe opencv-python`).
+- **Publication programmée sur YouTube** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): envoi direct via OAuth2 refresh token, sans le package googleapis.
+
 Licence : MIT · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

@@ -28,4 +28,12 @@ Abre la carpeta del repositorio, inicia el agente y escribe tu petición, por ej
 
 **Esto no es un servicio.** Vidarc es una herramienta de código abierto que ejecutas tú mismo; aquí no se hacen ni se encargan vídeos. Eres responsable del contenido que publiques y de los derechos sobre los rostros, voces e imágenes que uses.
 
+## Novedades
+
+- **Subtítulos con resaltado palabra a palabra** (`"altyaziVurgu": true`): las palabras se resaltan al ritmo de la voz.
+- **Texto gancho + variantes A/B de portada** (`"kancaYazi": true`, `"kapakVaryant": 2|3`): texto de apertura en los primeros 3 segundos y varias portadas para pruebas comparativas.
+- **Selección automática de momentos destacados** (`kesit-bul.cjs --ilgi`): elige los fragmentos más atractivos de un vídeo largo (puntuación IA con `--ai`).
+- **Recorte vertical con seguimiento facial** (`"yuzTakip": true`): MediaPipe detecta la cara y ffmpeg la mantiene centrada en formato 9:16 (requiere `pip install mediapipe opencv-python`).
+- **Publicación programada en YouTube** (`node youtube-yukle.js <is> --tarih 2027-01-01T12:00:00Z`): sube directamente con OAuth2 refresh token, sin el paquete googleapis.
+
 Licencia: MIT · [Registro de cambios](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
