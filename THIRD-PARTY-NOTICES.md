@@ -1,6 +1,6 @@
 # Üçüncü taraf bildirimleri / Third-party notices
 
-Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanır. Ayrıntılı atıf sayfaları `docs/` altındadır.
+Vidarc (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanır. Ayrıntılı atıf sayfaları `docs/` altındadır.
 
 ## Depoya giren ya da çalışma zamanında kullanılan
 
@@ -17,7 +17,7 @@ Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanı
 
 ## Fikir ve yaklaşım olarak esinlenilen (kod kopyalanmadı)
 
-| Proje | Lisans | Otopilot'taki karşılığı |
+| Proje | Lisans | Vidarc'taki karşılığı |
 |---|---|---|
 | [auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense | `araclar/medya.js sessizlik` (ffmpeg ile yeniden yazıldı) |
 | [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | BSD-3-Clause | `araclar/medya.js sahneler` (ffmpeg `scene` skoru) |
@@ -25,6 +25,6 @@ Otopilot (MIT, `LICENSE`) aşağıdaki açık kaynak çalışmalardan yararlanı
 
 ## Kullanıcı tarafında ayrıca kurulan (depoda yok)
 
-FaceFusion, MuseTalk, VoxCPM2 (sesler `sesler/voxcpm2/`, Apache-2.0), yt-dlp, Chrome/Edge, ffmpeg: Otopilot bunları paketlemez ve indirmez; kullanıcı kendi lisans koşullarıyla kurar. Hangi açık kaynak aracın neden girdiği ya da girmediği, ve lisans uyarıları: [`docs/KAYNAKLAR.md`](docs/KAYNAKLAR.md).
+FaceFusion, MuseTalk, VoxCPM2 (sesler `sesler/voxcpm2/`, Apache-2.0), yt-dlp, Chrome/Edge, ffmpeg: Vidarc bunları paketlemez ve indirmez; kullanıcı kendi lisans koşullarıyla kurar. Hangi açık kaynak aracın neden girdiği ya da girmediği, ve lisans uyarıları: [`docs/KAYNAKLAR.md`](docs/KAYNAKLAR.md).
 
 Marka ve model adları yalnızca ürünü tanımlamak içindir; ilgili şirketlerle bağlantı ya da onay anlamına gelmez. / Trademarks identify products only and imply no affiliation or endorsement.

@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **TR:** Otopilot bir hizmet değil, kendi bilgisayarında çalıştırdığın bir araçtır. Bu form aracın kendisi için özellik önermek içindir. "Şu konuda video yap" gibi sipariş talepleri burada karşılanmaz: kendi videonu, depoyu Claude Code ya da Codex'e vererek üretirsin (README).
+        **TR:** Vidarc bir hizmet değil, kendi bilgisayarında çalıştırdığın bir araçtır. Bu form aracın kendisi için özellik önermek içindir. "Şu konuda video yap" gibi sipariş talepleri burada karşılanmaz: kendi videonu, depoyu Claude Code ya da Codex'e vererek üretirsin (README).
 
-        **EN:** Otopilot is not a service; it is a tool you run on your own computer. This form is for suggesting features of the tool itself. Requests like "make a video about X" cannot be handled here: you make your own video by giving the repo to Claude Code or Codex (README).
+        **EN:** Vidarc is not a service; it is a tool you run on your own computer. This form is for suggesting features of the tool itself. Requests like "make a video about X" cannot be handled here: you make your own video by giving the repo to Claude Code or Codex (README).
   - type: textarea
     id: sorun
     attributes:

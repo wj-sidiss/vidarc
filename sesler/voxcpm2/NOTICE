@@ -1,4 +1,4 @@
-Otopilot — sesler/voxcpm2 (VoxCPM2 hazır sesleri / bundled VoxCPM2 voices)
+Vidarc — sesler/voxcpm2 (VoxCPM2 hazır sesleri / bundled VoxCPM2 voices)
 
 Bu klasördeki ses kartları, referans kayıtları, örnek okumalar, örnek metinler ve okunuş sözlüğü şu projeden alındı:
 The voice cards, reference recordings, sample readings, sample texts and the pronunciation dictionary in this folder
@@ -34,8 +34,8 @@ The following files were copied UNCHANGED (byte for byte):
    belgesel_hanim, cekici_spiker, gizemli_bilge, haber_spikeri, masal_cadisi, tok_anlatici, yasli_bilge)
   ayarlar/okunus_sozlugu.tsv  ->  sesler/voxcpm2/okunus_sozlugu.tsv
   LICENSE  ->  sesler/voxcpm2/LICENSE
-Bu klasördeki README.md ve bu NOTICE dosyası Otopilot tarafından yazıldı.
-README.md and this NOTICE file in this folder were written for Otopilot.
+Bu klasördeki README.md ve bu NOTICE dosyası Vidarc tarafından yazıldı.
+README.md and this NOTICE file in this folder were written for Vidarc.
 
 Sesler yapaydır: VoxCPM2 modeliyle yalnızca metin tariflerinden tasarlandı (tarifler her ses.json dosyasında);
 hiçbir gerçek kişinin kaydı kullanılmadı ya da klonlanmadı. Bu sesler gerçek bir kişi değildir ve gerçek bir kişiyi
@@ -54,5 +54,5 @@ zekâ ile üretilen içerik açıkça etiketlenmelidir.
 VoxCPM2 model card: using VoxCPM for impersonation, fraud or disinformation is strictly forbidden, and AI-generated
 content should be clearly labeled.
 
-Otopilot; OpenBMB, ModelBest, audio.cpp projesi ve kaynak deponun yazarıyla bağlantılı değildir.
-Otopilot is an independent project: it has no connection with OpenBMB, ModelBest, the audio.cpp project or the author of the source repository.
+Vidarc; OpenBMB, ModelBest, audio.cpp projesi ve kaynak deponun yazarıyla bağlantılı değildir.
+Vidarc is an independent project: it has no connection with OpenBMB, ModelBest, the audio.cpp project or the author of the source repository.

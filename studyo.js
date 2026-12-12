@@ -509,7 +509,7 @@ function liste(ad, a, videolar) {
 
 // kendi videonun adresini vidIQ'ya yukler (UCRETSIZ); YouTube linki arka planda iner
 async function videoYukle(vidiq, url, log) {
-  const r = await vidiq.cagir("vidiq_video_upload", { url, title: "otopilot-studyo" }, ["videoUrl", "uploadId", "mcpJobId"]);
+  const r = await vidiq.cagir("vidiq_video_upload", { url, title: "vidarc-studyo" }, ["videoUrl", "uploadId", "mcpJobId"]);
   if (r && r.videoUrl) return r.videoUrl;
   if (r && r.mcpJobId) {
     log("  video vidIQ'ya iniyor (ücretsiz): " + url);

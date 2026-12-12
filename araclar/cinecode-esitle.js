@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// cinecode (Sarp Yildiz, MIT) yetenegini Otopilot'a esitler: .claude/skills/cinecode/
+// cinecode (Sarp Yildiz, MIT) yetenegini Vidarc'a esitler: .claude/skills/cinecode/
 //   npm run cinecode-guncelle                 -> GitHub'dan en yeni surumu ceker (git gerekir)
 //   node araclar/cinecode-esitle.js --kaynak <klasor>   -> zaten indirilmis bir kopyadan esitler
 // Yalniz asagidaki parcalar alinir (tanitim videolari/resimleri ve kitin kendi testleri alinmaz).

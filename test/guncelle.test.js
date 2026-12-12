@@ -115,7 +115,7 @@ test("hataSatiri: git pull'un fetch/hint gurultusunu atlar, asil fatal/error sat
 });
 
 test("resmiDepoMu / adresTemizle: https, ssh, scp bicimi ve eski ad resmi; fork degil; jeton ekrana yazilmaz", () => {
-  for (const u of ["https://github.com/wj-sidiss/otopilot.git", "https://github.com/wj-sidiss/otopilot", "https://github.com/WJ-Sidiss/Otopilot/",
+  for (const u of ["https://github.com/wj-sidiss/vidarc.git", "git@github.com:wj-sidiss/vidarc.git", "https://github.com/wj-sidiss/otopilot.git", "https://github.com/wj-sidiss/otopilot", "https://github.com/WJ-Sidiss/Otopilot/",
     "git@github.com:wj-sidiss/otopilot.git", "ssh://git@github.com/wj-sidiss/otopilot.git", "https://kisi:JETON@github.com/wj-sidiss/otopilot.git",
     "https://github.com/wj-sidiss/youtube-otomasyon.git"]) assert.equal(G.resmiDepoMu(u), true, u);
   for (const u of ["https://github.com/baskasi/otopilot.git", "git@github.com:baskasi/otopilot.git", "https://github.com/wj-sidiss/otopilot-kopya.git",
@@ -168,7 +168,7 @@ test("temiz + ileri sarilabilir: yalniz 'git pull --no-rebase --ff-only' calisir
   const metin = y.metin();
   assert.match(metin, /2 yeni commit/);
   assert.match(metin, /bbbbbbb Yeni özellik/);
-  assert.match(metin, /Güncellendi: Otopilot 1\.3\.0 · commit bbbbbbb Yeni özellik/);
+  assert.match(metin, /Güncellendi: Vidarc 1\.3\.0 · commit bbbbbbb Yeni özellik/);
   assert.match(metin, /CHANGELOG\.md\): \[1\.3\.0\] — 2026-11-01 — Yeni/);
   assert.match(metin, /Panel açıksa kapatıp yeniden aç/);
   // pull, status'tan SONRA calisir (once denetle, sonra cek)
@@ -186,7 +186,7 @@ test("zaten guncel: HEAD degismez; pull calisir ama diff/npm calismaz; surum ve 
   assert.equal(s.durum, "zaten_guncel");
   assert.equal(f.git().some(a => a.startsWith("diff")), false);
   assert.equal(f.npm().length, 0);
-  assert.match(y.metin(), /Zaten güncel: Otopilot 1\.2\.0/);
+  assert.match(y.metin(), /Zaten güncel: Vidarc 1\.2\.0/);
   assert.doesNotMatch(y.metin(), /Panel açıksa/);
   yikiciYok(f);
 });
@@ -542,7 +542,7 @@ test("gercek git: uzakta yeni surum var -> ileri sarilir, dosyalar guncellenir; 
   const o2 = gercek(k);
   const s2 = G.guncelle(o2);
   assert.equal(s2.durum, "zaten_guncel");
-  assert.match(o2.yaz.metin(), /Zaten güncel: Otopilot 1\.1\.0/);
+  assert.match(o2.yaz.metin(), /Zaten güncel: Vidarc 1\.1\.0/);
 });
 
 test("gercek git: package-lock.json degisince 'npm ci' (sahte npm) calisir; baska dosya degisince calismaz", gerekirGit, () => {

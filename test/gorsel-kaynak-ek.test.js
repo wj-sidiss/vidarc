@@ -50,7 +50,7 @@ test("aic: aday indirilirken AIC-User-Agent basligi gonderilir (basliksiz IIIF i
   const r = await indir.adaylardanIndir(indirSecenek(getir, adaylar));
   assert.equal(r.eklenen, 1, "baslikla gorsel inmeli: " + JSON.stringify(getir.kayit.gorsel.map(x => x.o)));
   assert.equal(getir.kayit.gorsel[0].u, "https://www.artic.edu/iiif/2/img7/full/1686,/0/default.jpg");
-  assert.match(getir.kayit.gorsel[0].o.basliklar["AIC-User-Agent"], /Otopilot/);
+  assert.match(getir.kayit.gorsel[0].o.basliklar["AIC-User-Agent"], /Vidarc/);
   // basliksiz aday (baska kaynak) ikinci arguman almaz: mevcut davranis korunur
   const g2 = sahteGetir({ "https://x/a.jpg": Y.jpegUret(1920, 1080) });
   await indir.indirDene({ kaynak: "wikimedia", url: "https://x/a.jpg" }, { getir: g2, reddedilen: {}, gorulenSha: new Set(), bekle: bos });
@@ -258,7 +258,7 @@ test("kaynak-dene: aramayi, puanlamayi ve ilk adayin GERCEK indirmesini ayri rap
   });
   const istemciler = {
     met: async () => [aday("met", "https://k.test/met.jpg")],
-    aic: async () => [aday("aic", "https://k.test/aic.jpg", { indirmeBasliklar: { "AIC-User-Agent": "Otopilot (test)" } })],
+    aic: async () => [aday("aic", "https://k.test/aic.jpg", { indirmeBasliklar: { "AIC-User-Agent": "Vidarc (test)" } })],
     cleveland: async () => [aday("cleveland", "https://k.test/c1.jpg", { en: 1239, boy: 893 }), aday("cleveland", "https://k.test/c2.jpg", { en: 1258, boy: 893 })],
     smithsonian: async () => [aday("smithsonian", "https://k.test/si1.jpg"), aday("smithsonian", "https://k.test/si2.jpg")],
     rijks: async () => { throw new ag.AgHatasi("HTTP 500", 500); },

@@ -28,7 +28,7 @@ test("aic: IIIF adresi uretir, kamu mali olmayan/gorselsiz elenir; aday indirme 
   assert.equal(r.length, 1);
   assert.equal(r[0].url, "https://www.artic.edu/iiif/2/abc/full/1686,/0/default.jpg");
   assert.equal(r[0].kaynakUrl, "https://www.artic.edu/artworks/1");
-  assert.match(r[0].indirmeBasliklar["AIC-User-Agent"], /Otopilot/);
+  assert.match(r[0].indirmeBasliklar["AIC-User-Agent"], /Vidarc/);
   assert.match(g.cagrilar[0], /is_public_domain\]=true/);
 });
 

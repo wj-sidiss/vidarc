@@ -1,8 +1,8 @@
-# Otopilot — de um tema a um vídeo pronto
+# Vidarc — de um tema a um vídeo pronto
 
 > Tradução resumida do [README principal](README.md) (turco/inglês). O README principal é a fonte de referência; se esta página divergir dele, vale o README principal. Tradução feita com auxílio de IA: correções de falantes nativos são bem-vindas.
 
-**Otopilot** transforma um tema em um vídeo pronto: roteiro → imagens de banco gratuitas / arte de museus (CC0) / vídeo de banco → narração → edição → MP4 + legendas + thumbnail + um pacote de publicação para o YouTube. Também cria séries curtas com personagens, diálogos e clipes de IA (`film.js`) e um estúdio de influenciadores de IA (Ai Infapp).
+**Vidarc** transforma um tema em um vídeo pronto: roteiro → imagens de banco gratuitas / arte de museus (CC0) / vídeo de banco → narração → edição → MP4 + legendas + thumbnail + um pacote de publicação para o YouTube. Também cria séries curtas com personagens, diálogos e clipes de IA (`film.js`) e um estúdio de influenciadores de IA (Ai Infapp).
 
 - **Roda no seu próprio computador.** O painel escuta apenas em `localhost`. Sem conta, sem rastreamento.
 - **Não precisa de chave de API** no caminho gratuito: imagens da Wikimedia, Openverse, NASA e de museus, a voz gratuita do Edge (não oficial, pode quebrar) com fallback automático para a voz do seu sistema operacional, e ffmpeg.
@@ -26,6 +26,6 @@ Abra a pasta do repositório, inicie o agente e escreva seu pedido, por exemplo:
 
 `node kaynak-dene.js` testa ao vivo todas as fontes de imagem. Atualize com `npm run guncelle`.
 
-**Isto não é um serviço.** O Otopilot é uma ferramenta de código aberto que você mesmo executa; aqui não se produzem nem se encomendam vídeos. Você é responsável pelo conteúdo que publica e pelos direitos sobre os rostos, vozes e imagens que usa.
+**Isto não é um serviço.** O Vidarc é uma ferramenta de código aberto que você mesmo executa; aqui não se produzem nem se encomendam vídeos. Você é responsável pelo conteúdo que publica e pelos direitos sobre os rostos, vozes e imagens que usa.
 
 Licença: MIT · [Changelog](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md)

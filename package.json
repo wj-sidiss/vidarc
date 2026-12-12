@@ -1,15 +1,15 @@
 {
-  "name": "otopilot",
+  "name": "vidarc",
   "version": "1.28.0",
   "description": "Video icerik otomasyon paneli (localhost) — YouTube, Shorts, Reels, TikTok",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wj-sidiss/otopilot.git"
+    "url": "git+https://github.com/wj-sidiss/vidarc.git"
   },
-  "homepage": "https://github.com/wj-sidiss/otopilot#readme",
+  "homepage": "https://github.com/wj-sidiss/vidarc#readme",
   "bugs": {
-    "url": "https://github.com/wj-sidiss/otopilot/issues"
+    "url": "https://github.com/wj-sidiss/vidarc/issues"
   },
   "keywords": [
     "video",

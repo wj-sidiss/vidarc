@@ -1,8 +1,8 @@
-# Açık kaynak kataloğu: Otopilot'a ne girdi, ne girebilir, ne girmemeli
+# Açık kaynak kataloğu: Vidarc'a ne girdi, ne girebilir, ne girmemeli
 
 Bu liste, 8 Kasım 2026'da GitHub'dan (`gh search repos`, yıldız/lisans/son güncelleme) ve web'den taranarak çıkarıldı. **Lisans sütunu deponun kod lisansıdır; model ağırlıklarının lisansı kodundan ayrı olabilir.** Ticari kullanmadan önce her modelin kendi `LICENSE` ve model kartını oku. Sayılar zamanla değişir.
 
-Kural: Otopilot MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** kod atıfla alınabilir. **GPL/AGPL kodu depoya kopyalanmaz** (depoyu da GPL yapar); bunlardan yalnızca fikir alınır ya da kullanıcı kendi makinesinde ayrı kurup çağırır.
+Kural: Vidarc MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** kod atıfla alınabilir. **GPL/AGPL kodu depoya kopyalanmaz** (depoyu da GPL yapar); bunlardan yalnızca fikir alınır ya da kullanıcı kendi makinesinde ayrı kurup çağırır.
 
 ## 1. Bu sürümde depoya girenler
 
@@ -10,7 +10,7 @@ Kural: Otopilot MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** k
 |---|---|---|
 | `node araclar/medya.js sessizlik` | [auto-editor](https://github.com/WyattBlue/auto-editor) (Unlicense, 5,8 bin ★): konuşma kaydındaki sessiz boşlukları kesme fikri | Yalnız ffmpeg `silencedetect` + `concat`; ek kurulum yok. Kelime başı/sonu kırpılmasın diye kesimlerin kenarında `--pay` kadar ses bırakılır |
 | `node araclar/medya.js sahneler` | [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) (BSD-3, 5,4 bin ★): plan değişimi bulma | ffmpeg `scene` skoru; zaman damgaları ya da `--kes` ile klip klip dosya |
-| `node araclar/medya.js yukselt` | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3, 37 bin ★) ve [ncnn-vulkan sürümü](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Varsayılan: lanczos + hafif keskinleştirme (ücretsiz, anında). `REALESRGAN_KOK` kendi kurduğun ncnn-vulkan klasörünü gösterirse resimde yapay zekâ kullanılır. **Yapay zekâ yolu bu depoda denenmedi**; Otopilot ikili dosya indirmez |
+| `node araclar/medya.js yukselt` | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3, 37 bin ★) ve [ncnn-vulkan sürümü](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Varsayılan: lanczos + hafif keskinleştirme (ücretsiz, anında). `REALESRGAN_KOK` kendi kurduğun ncnn-vulkan klasörünü gösterirse resimde yapay zekâ kullanılır. **Yapay zekâ yolu bu depoda denenmedi**; Vidarc ikili dosya indirmez |
 
 ## 2. Güçlü adaylar (bu makinede: RTX 5060 Laptop, 8 GB VRAM)
 
@@ -36,7 +36,7 @@ Kural: Otopilot MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** k
 | Araç | Neden dikkat |
 |---|---|
 | [Remotion](https://github.com/remotion-dev/remotion) (`araclar/sidis-video` kullanıyor) | Lisansı özel ("other"): küçük ekipler/bireyler için serbest, belirli büyüklüğün üstündeki şirketler için ücretli. Ticari kullanmadan önce [remotion.dev/license](https://www.remotion.dev/license) sayfasını oku |
-| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (AGPL-3.0, 78 bin ★) | Ağ üzerinden hizmet verirsen kaynak kodunu açman gerekir. **Kodu Otopilot'a kopyalama**; bu makinede ayrı klasörde duruyor, yalnızca fikir kaynağı |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (AGPL-3.0, 78 bin ★) | Ağ üzerinden hizmet verirsen kaynak kodunu açman gerekir. **Kodu Vidarc'a kopyalama**; bu makinede ayrı klasörde duruyor, yalnızca fikir kaynağı |
 | [F5-TTS](https://github.com/SWivid/F5-TTS) (kod MIT, 15 bin ★) | Ağırlıklar ticari kullanıma kapalı (CC-BY-NC) olarak biliniyor; **doğrula** |
 | [XTTS / Coqui](https://github.com/coqui-ai/TTS) | Model lisansı ticari kullanıma kısıtlı (CPML); kod MIT olsa da ağırlıklar değil |
 | [Fish-Speech](https://github.com/fishaudio/fish-speech) (33 bin ★) | Lisans "other"; ağırlıklar ticari kullanıma kapalı olabilir, **doğrula** |
@@ -44,12 +44,12 @@ Kural: Otopilot MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** k
 | [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) | Lisans "other": bölge ve kullanım kısıtları var, **doğrula** |
 | [Wav2Lip](https://github.com/Rudrabha/Wav2Lip) | Kullanım koşulları açık değil (lisans dosyası yok / araştırma amaçlı); ticari işte kullanma |
 | [Seed-VC](https://github.com/Plachtaa/seed-vc), [Voice-Pro](https://github.com/abus-aikorea/voice-pro), [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | GPL-3.0: kopyalanamaz, ayrı araç olarak kullanılır |
-| [Real-ESRGAN-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Son ikili sürüm 2022 tarihli ve sağlama toplamı yayımlanmıyor; Otopilot bu yüzden indirmez |
+| [Real-ESRGAN-ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Son ikili sürüm 2022 tarihli ve sağlama toplamı yayımlanmıyor; Vidarc bu yüzden indirmez |
 | [ShortGPT](https://github.com/RayVentura/ShortGPT) (MIT, 8 bin ★) | Şubat 2025'ten beri güncellenmedi; fikir kaynağı, bağımlılık yapma |
 
 ## 4. Nasıl yeni kaynak eklenir
 
-1. Kod lisansını ve model/ağırlık lisansını ayrı ayrı oku. NC, ND, GPL, AGPL, "araştırma amaçlı" = Otopilot'a kopyalama.
+1. Kod lisansını ve model/ağırlık lisansını ayrı ayrı oku. NC, ND, GPL, AGPL, "araştırma amaçlı" = Vidarc'a kopyalama.
 2. Küçük, ffmpeg gibi tek bağımlılıkla yapılabilen şeyleri **sıfırdan yaz** ve atıf ekle (bu sayfanın birinci bölümü gibi).
-3. Büyük model/ikili indirmeyi Otopilot kendi başına yapmaz: kullanıcı kurar, `.env`'de yolunu verir (`FACEFUSION_KOK`, `MUSETALK_KOK`, `REALESRGAN_KOK` gibi), Otopilot bağlayıcıyı sağlar.
+3. Büyük model/ikili indirmeyi Vidarc kendi başına yapmaz: kullanıcı kurar, `.env`'de yolunu verir (`FACEFUSION_KOK`, `MUSETALK_KOK`, `REALESRGAN_KOK` gibi), Vidarc bağlayıcıyı sağlar.
 4. Test ekle, [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) dosyasına satır ekle, `CHANGELOG.md`'ye yaz.

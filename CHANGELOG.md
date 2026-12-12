@@ -6,6 +6,21 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [Se
 
 ### Eklenenler
 - **Yeni ücretsiz görsel kaynağı: Wellcome Collection** (`lib/gorsel-kaynak.js` → `wellcome`, #7). Anahtarsız katalog API'si; tıp, bilim ve toplum tarihi gravürleri, fotoğrafları. Yalnız CC0 ve kamu malı (PDM) görseller alınır: süzgeç hem sorguda (`locations.license=cc-0,pdm`) hem istemcide çalışır, CC BY ve NC konumlu görsel elenir. Görsel IIIF'ten (uzun kenar ≤ 2048 px, yedek 1000 px), atıf birincil yazar + "Wellcome Collection". Müze grubundadır (yalnız sanat/tarih sahnelerinde sorgulanır); panelin Kaynaklar listesinde açılıp kapatılır. `node kaynak-dene.js "windmill engraving"` ile canlı denendi (1420×2048 kamu malı gravür indi); testler `test/gorsel-wellcome.test.js`.
+### Değişenler
+- **Proje adı Vidarc oldu.** Repo adresi `github.com/wj-sidiss/vidarc` (GitHub eski `otopilot` adresini yeni adrese yönlendirir; yıldızlar, issue ve PR'lar korunur). Panel başlığı, belgeler, README çevirileri, issue şablonları, paket adı (`vidarc`), istek kimlikleri (User-Agent) ve masaüstü eğitim klasörü (`Vidarc Eğitim`; daha önce kopyalanmışsa yeniden kopyalanmaz) yeni ada döndü. `npm run guncelle` yeni, eski `otopilot` ve `youtube-otomasyon` adreslerinin hepsini resmî depo sayar; eski klonlar güncellenmeye devam eder. Kullanıcının dil seçimi kaybolmasın diye tarayıcıdaki iç anahtarlar (`otopilot-dil`) ve test ortam değişkenleri (`OTOPILOT_*`) değişmedi; W.J. Sidis video şablonundaki eski ad, kaydı yapılmış anlatıma bağlı olduğu için korundu.
+- **Panel çevirileri (#8):** panelde Türkçe kalan 210 arayüz ve sunucu metni (AI Stüdyo ekranı, maliyet tahmini ve onayı, boş durum mesajları, toplu üretim günlüğü, lens/3B/yüz değiştirme, yeni Wellcome kaynağı etiketi) 14 dile çevrildi (`diller/<dil>.json`, `npm run dil:yay` ile `panel-public/`, `ai-infapp/public/`, `video-indirici/public/` dağıtıldı). `{}` yer tutucuları korundu, birleştirme doğrulaması 0 ret verdi. Çevrilmeden bırakılan 29 metin teknik parça (dosya adı kalıbı, çerez, MIME türü, dil adları, istem metni).
+
+### Düzeltmeler
+- **Windows dışı uyum (#5, Linux'ta denenmedi):** ffmpeg bulunamayınca verilen çözüm artık işletim sistemine göre (Windows: winget + PANEL.bat, Mac: brew + "Mac notu", Linux: apt; eskiden Mac/Linux'ta da winget ve PANEL.bat yazıyordu; `ortak.ffmpegKurCozumu`). MuseTalk Python ortamı bulunamazsa Mac/Linux'ta `python` yerine `python3` denenir, `venv/bin/python` da aranır. Chrome/Edge aramasına (3B sahne ve Ai Infapp PNG/PDF) `google-chrome-stable`, snap Chromium, Linux Edge, Mac Edge ve Chromium yolları eklendi. Testler `test/platform-uyum.test.js`.
+
+### Bağımlılıklar
+- CI: `actions/checkout` v4 → v7 (Dependabot #12), `actions/setup-node` v4 → v7 (Dependabot #11); `cache: npm` ayarı v7'de de geçerli. CI yalnız GitHub'da koşar, yerelde iş akışı sözdizimi ve testler doğrulandı.
+- `@anthropic-ai/sdk` 0.115.0 → 0.137.0 (yeni alt bağımlılık `@opentelemetry/api`, Apache-2.0), `msedge-tts` 2.1.0 → 2.1.1, `ws` 8.22.0 → 8.22.1 (Dependabot #15; `claudeIste`, Edge sesi ve WebSocket testleri geçti).
+
+### Belgeler
+- **README'nin kısa çevirileri (#4):** `README.zh-CN.md`, `README.es.md`, `README.pt-BR.md`, `README.ru.md`, `README.ja.md`, `README.de.md`, `README.fr.md`, `README.ko.md`, `README.hi.md`, `README.ar.md` (ne yaptığı + hızlı başlangıç, ~30 satır, İngilizce hızlı başlangıç bölümünden). Ana README'nin üstünden bağlanır. Yapay zekâ destekli çeviridir; her dosyanın başında anadili konuşanların düzeltmesine açık olduğu yazar.
+- **Mac notu (#6):** README ve `AGENTS.md`'ye Homebrew'un çekirdek `ffmpeg` paketinde `drawtext` filtresi olmayabileceği (yazı basan adımlar ve ~46 test düşer), kontrol komutu ve çözümü eklendi: `brew uninstall ffmpeg`, `brew tap homebrew-ffmpeg/ffmpeg`, `brew install homebrew-ffmpeg/ffmpeg/ffmpeg` (bu depo formülü freetype ile derler; komutlar deponun README'si ve formülünden doğrulandı).
+
 ## [1.28.0] — 2026-12-05 — Hook kütüphanesi
 
 ### Eklenenler
@@ -34,20 +49,6 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [Se
 ### Eklenenler
 - **Kurulum doktoru (`node araclar/doktor.js`, `npm run doktor`):** Node 22, ffmpeg (libx264/aac), npm paketleri, yazma izni ve isteğe bağlı Python/Chrome/ekran kartı ile internet erişimini (ses ve görsel kaynakları tek tek) ölçer; eksik her şey için bu platforma uygun tam kurulum komutunu yazar. Çıkış 0 hazır, 2 zorunlu eksik, 3 yalnız internet sorunu. `--codex` Codex bulutu için kurulum betiği ve internet izin listesini verir, `--ag` yalnız ağı denetler, `--json` makine okur çıktı.
 - **`docs/CODEX.md`: Codex ve diğer ajanlarla kurulum.** Sıradan bir sohbet penceresinin komut çalıştıramadığını ("Otopilot'u kullandığımı söyleyemem" cevabı hata değil, sohbetin sınırı) ve hangi yolun ne işe yaradığını anlatır: yerel Codex/Claude Code (önerilen), Codex bulutu (sınırlı, internet varsayılan kapalı, izin listesi), sohbet (yalnız taslak). Sık sorunlar tablosu. README'ye uyarı eklendi; `AGENTS.md` ajana önce `doktor`'u çalıştırmasını ve komut çalıştıramıyorsa bunu açıkça söylemesini yazar.
-
-### Değişenler
-- **Panel çevirileri (#8):** panelde Türkçe kalan 210 arayüz ve sunucu metni (AI Stüdyo ekranı, maliyet tahmini ve onayı, boş durum mesajları, toplu üretim günlüğü, lens/3B/yüz değiştirme, yeni Wellcome kaynağı etiketi) 14 dile çevrildi (`diller/<dil>.json`, `npm run dil:yay` ile `panel-public/`, `ai-infapp/public/`, `video-indirici/public/` dağıtıldı). `{}` yer tutucuları korundu, birleştirme doğrulaması 0 ret verdi. Çevrilmeden bırakılan 29 metin teknik parça (dosya adı kalıbı, çerez, MIME türü, dil adları, istem metni).
-
-### Düzeltmeler
-- **Windows dışı uyum (#5, Linux'ta denenmedi):** ffmpeg bulunamayınca verilen çözüm artık işletim sistemine göre (Windows: winget + PANEL.bat, Mac: brew + "Mac notu", Linux: apt; eskiden Mac/Linux'ta da winget ve PANEL.bat yazıyordu; `ortak.ffmpegKurCozumu`). MuseTalk Python ortamı bulunamazsa Mac/Linux'ta `python` yerine `python3` denenir, `venv/bin/python` da aranır. Chrome/Edge aramasına (3B sahne ve Ai Infapp PNG/PDF) `google-chrome-stable`, snap Chromium, Linux Edge, Mac Edge ve Chromium yolları eklendi. Testler `test/platform-uyum.test.js`.
-
-### Bağımlılıklar
-- CI: `actions/checkout` v4 → v7 (Dependabot #12), `actions/setup-node` v4 → v7 (Dependabot #11); `cache: npm` ayarı v7'de de geçerli. CI yalnız GitHub'da koşar, yerelde iş akışı sözdizimi ve testler doğrulandı.
-- `@anthropic-ai/sdk` 0.115.0 → 0.137.0 (yeni alt bağımlılık `@opentelemetry/api`, Apache-2.0), `msedge-tts` 2.1.0 → 2.1.1, `ws` 8.22.0 → 8.22.1 (Dependabot #15; `claudeIste`, Edge sesi ve WebSocket testleri geçti).
-
-### Belgeler
-- **README'nin kısa çevirileri (#4):** `README.zh-CN.md`, `README.es.md`, `README.pt-BR.md`, `README.ru.md`, `README.ja.md`, `README.de.md`, `README.fr.md`, `README.ko.md`, `README.hi.md`, `README.ar.md` (ne yaptığı + hızlı başlangıç, ~30 satır, İngilizce hızlı başlangıç bölümünden). Ana README'nin üstünden bağlanır. Yapay zekâ destekli çeviridir; her dosyanın başında anadili konuşanların düzeltmesine açık olduğu yazar.
-- **Mac notu (#6):** README ve `AGENTS.md`'ye Homebrew'un çekirdek `ffmpeg` paketinde `drawtext` filtresi olmayabileceği (yazı basan adımlar ve ~46 test düşer), kontrol komutu ve çözümü eklendi: `brew uninstall ffmpeg`, `brew tap homebrew-ffmpeg/ffmpeg`, `brew install homebrew-ffmpeg/ffmpeg/ffmpeg` (bu depo formülü freetype ile derler; komutlar deponun README'si ve formülünden doğrulandı).
 
 ## [1.26.0] — 2026-11-08 — Ses dengesi ve ince efektler
 

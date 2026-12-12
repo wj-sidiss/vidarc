@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Kurulum doktoru: Otopilot'un bu makinede/ortamda calisip calismayacagini tek komutla olcer ve her eksik icin TAM duzeltme komutunu yazar.
+// Kurulum doktoru: Vidarc'ın bu makinede/ortamda calisip calismayacagini tek komutla olcer ve her eksik icin TAM duzeltme komutunu yazar.
 //   node araclar/doktor.js            kontrol et (zorunlular + istege bagli), eksikse cikis 2
 //   node araclar/doktor.js --codex    ek olarak Codex (ChatGPT bulut) ortami icin kurulum betigi + internet izin listesi
 //   node araclar/doktor.js --ag       yalniz ag kontrolu
@@ -20,7 +20,7 @@ const KURULUM = {
   python: WIN ? "winget install Python.Python.3.12" : MAC ? "brew install python" : "sudo apt-get install -y python3",
   espeak: "sudo apt-get install -y espeak-ng",
 };
-// Otopilot'un ucretsiz hattinin ihtiyac duydugu adresler (Codex bulutunda "domain allowlist"e yazilacak)
+// Vidarc'ın ucretsiz hattinin ihtiyac duydugu adresler (Codex bulutunda "domain allowlist"e yazilacak)
 const ADRESLER = [
   { ad: "ses (Edge sesli okuma)", host: "speech.platform.bing.com", yol: "/consumer/speech/synthesize/readaloud/voices/list?trustedclienttoken=6A5AA1D4EAFF4E9FB37E23D68491D6F4", zorunlu: true },
   { ad: "görsel: Wikimedia Commons", host: "commons.wikimedia.org", yol: "/w/api.php?action=query&meta=siteinfo&format=json", zorunlu: true },
@@ -50,7 +50,7 @@ function kodlayicilar(ffmpeg) {
 function adresDene(a, zamanMs) {
   return new Promise((ok) => {
     const t0 = Date.now();
-    const q = https.request({ hostname: a.host, path: a.yol, method: "GET", timeout: zamanMs, headers: { "user-agent": "otopilot-doktor" } }, (r) => { r.resume(); ok({ ok: true, durum: r.statusCode, ms: Date.now() - t0 }); });
+    const q = https.request({ hostname: a.host, path: a.yol, method: "GET", timeout: zamanMs, headers: { "user-agent": "vidarc-doktor" } }, (r) => { r.resume(); ok({ ok: true, durum: r.statusCode, ms: Date.now() - t0 }); });
     q.on("timeout", () => { q.destroy(); ok({ ok: false, neden: "zaman aşımı" }); });
     q.on("error", (e) => ok({ ok: false, neden: e.code || e.message }));
     q.end();

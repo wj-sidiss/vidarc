@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title Otopilot
+title Vidarc
 setlocal enabledelayedexpansion
 
 echo.
 echo   ============================================
-echo    OTOPILOT
+echo    VIDARC
 echo   ============================================
 echo.
 

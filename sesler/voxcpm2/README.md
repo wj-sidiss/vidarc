@@ -7,7 +7,7 @@ Japonca, Rusça, Çince). Hepsi [voxcpm2-turkce-ses-tasarimi](https://github.com
 deposundan (Apache-2.0, Copyright 2026 Ali Haydar Ozturk) **değiştirilmeden** kopyalandı. Sesler VoxCPM2 modeliyle
 yalnızca bir metin tarifinden tasarlandı; hiçbiri gerçek bir kişinin kaydından klonlanmadı.
 
-Otopilot bu sesleri **senin bilgisayarında kurulu VoxCPM2 motoruyla** okutur (`seslendir.js --motor voxcpm`).
+Vidarc bu sesleri **senin bilgisayarında kurulu VoxCPM2 motoruyla** okutur (`seslendir.js --motor voxcpm`).
 Motor bu depoda yoktur, aşağıdaki kurulumla bir kez kurulur. Ücretsizdir, anahtar ve internet istemez (kurulum hariç),
 ama bir ekran kartı ister.
 
@@ -34,7 +34,7 @@ ama bir ekran kartı ister.
 
 Her klasörde: `ses.json` (ses kartı: İngilizce tarif, tasarım metni, tohum, `"yapay": true`), `referans.flac`
 (motorun sesi taşıdığı kayıpsız referans kaydı), `ornek_okuma.mp3` (örnek dinleme) ve `ornek_okuma_metni.txt`
-(örneğin metni). `okunus_sozlugu.tsv`: Türkçe metinde yabancı kelimelerin okunuşu (`GPU` → `ci pi yu`); Otopilot bunu
+(örneğin metni). `okunus_sozlugu.tsv`: Türkçe metinde yabancı kelimelerin okunuşu (`GPU` → `ci pi yu`); Vidarc bunu
 Türkçe metne uygular, VoxCPM de kendi kopyasını uygular. Yeni kelime eklerken biçim `yazılış<TAB>okunuş`.
 
 Listeyi ve kurulum durumunu görmek için: `node seslendir.js --liste-sesler`
@@ -94,7 +94,7 @@ kendi sesin ya da sahibinin açık izniyle kullanılabilir.
 
 Sesler ve sözlük: Apache-2.0, Copyright 2026 Ali Haydar Ozturk ([LICENSE](LICENSE), [NOTICE](NOTICE)). Kaynak:
 https://github.com/alexturkey/voxcpm2-turkce-ses-tasarimi. Sesler VoxCPM2 (OpenBMB, Apache-2.0) ve audio.cpp
-(ShugoAI LLC, Apache-2.0) ile üretildi. Otopilot bu projelerle bağlantılı değildir.
+(ShugoAI LLC, Apache-2.0) ile üretildi. Vidarc bu projelerle bağlantılı değildir.
 
 ---
 
@@ -104,7 +104,7 @@ This folder holds **14 bundled synthetic voices**: 7 Turkish voices and 7 native
 French, Japanese, Russian, Chinese), copied **unchanged** from
 [voxcpm2-turkce-ses-tasarimi](https://github.com/alexturkey/voxcpm2-turkce-ses-tasarimi) (Apache-2.0, Copyright 2026
 Ali Haydar Ozturk). They were designed with VoxCPM2 from a text description only; none was cloned from a recording.
-Otopilot reads them through **the VoxCPM2 engine installed on your own computer** (`seslendir.js --motor voxcpm`);
+Vidarc reads them through **the VoxCPM2 engine installed on your own computer** (`seslendir.js --motor voxcpm`);
 the engine is not part of this repository. Free, no API key, no internet after install, needs a GPU.
 
 ### Voices
@@ -167,4 +167,4 @@ not embed a watermark. This project contains no voice cloning.
 
 Voices and dictionary: Apache-2.0, Copyright 2026 Ali Haydar Ozturk ([LICENSE](LICENSE), [NOTICE](NOTICE)). Source:
 https://github.com/alexturkey/voxcpm2-turkce-ses-tasarimi. Built with VoxCPM2 (OpenBMB, Apache-2.0) and audio.cpp
-(ShugoAI LLC, Apache-2.0). Otopilot is independent of these projects.
+(ShugoAI LLC, Apache-2.0). Vidarc is independent of these projects.

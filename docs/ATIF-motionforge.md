@@ -1,7 +1,7 @@
 # motionforge'dan alınanlar / Credits
 
-Otopilot'un bazı parçaları [motionforge](https://github.com/aykutucesai/motionforge) (Aykut Üçeş, MIT) projesinden gelir ya da onun fikrinden esinlenir.
-Parts of Otopilot come from, or are inspired by, motionforge (Aykut Üçeş, MIT).
+Vidarc'ın bazı parçaları [motionforge](https://github.com/aykutucesai/motionforge) (Aykut Üçeş, MIT) projesinden gelir ya da onun fikrinden esinlenir.
+Parts of Vidarc come from, or are inspired by, motionforge (Aykut Üçeş, MIT).
 
 | Parça | Nereden | Nasıl |
 |---|---|---|

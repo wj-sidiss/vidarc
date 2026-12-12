@@ -28,7 +28,7 @@ test("issue sablonlari: config.yml bos issue'yu kapatir ve 'video siparisi degil
   assert.match(c, /^blank_issues_enabled: false\s*$/m);
   assert.match(c, /^contact_links:\s*$/m);
   assert.match(c, /name: "Video siparişi değil \/ Not a video ordering service"/);
-  assert.match(c, /url: https:\/\/github\.com\/wj-sidiss\/otopilot#readme/);
+  assert.match(c, /url: https:\/\/github\.com\/wj-sidiss\/vidarc#readme/);
   assert.match(c, /TR:/); assert.match(c, /EN:/);
   assert.match(c, /Claude Code/); assert.match(c, /Codex/);
   assert.match(c, /npm run guncelle/, "hata bildirmeden once guncelleme yonlendirmesi");

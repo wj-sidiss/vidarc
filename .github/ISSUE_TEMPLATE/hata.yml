@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **TR:** Otopilot bir hizmet değil, kendi bilgisayarında çalıştırdığın bir araçtır. Burada video sipariş edilmez; yalnızca aracın hatası bildirilir. Önce `npm run guncelle` ile son sürüme geç. API anahtarını, `.env` içeriğini ya da kişisel verini yapıştırma.
+        **TR:** Vidarc bir hizmet değil, kendi bilgisayarında çalıştırdığın bir araçtır. Burada video sipariş edilmez; yalnızca aracın hatası bildirilir. Önce `npm run guncelle` ile son sürüme geç. API anahtarını, `.env` içeriğini ya da kişisel verini yapıştırma.
 
-        **EN:** Otopilot is not a service; it is a tool you run on your own computer. Videos are not ordered here, only bugs in the tool are reported. Update first with `npm run guncelle`. Do not paste API keys, `.env` contents or personal data.
+        **EN:** Vidarc is not a service; it is a tool you run on your own computer. Videos are not ordered here, only bugs in the tool are reported. Update first with `npm run guncelle`. Do not paste API keys, `.env` contents or personal data.
   - type: textarea
     id: yapilan
     attributes:
@@ -61,7 +61,7 @@ body:
   - type: input
     id: surum
     attributes:
-      label: "Otopilot sürümü / Otopilot version"
+      label: "Vidarc sürümü / Vidarc version"
       description: "npm run guncelle çıktısındaki sürüm ya da package.json içindeki version / The version printed by npm run guncelle or in package.json"
       placeholder: "1.2.0"
   - type: textarea

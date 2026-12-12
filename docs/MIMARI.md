@@ -1,6 +1,6 @@
 # Mimari harita / Architecture map
 
-Otopilot kök klasörde düz betikler halinde durur; her betik tek iş yapar, ortak kod `lib/` içindedir. Bu sayfa neyin nerede olduğunu gösterir. Ajan için akış ve komutlar [`AGENTS.md`](../AGENTS.md), kullanıcı için [`README.md`](../README.md).
+Vidarc kök klasörde düz betikler halinde durur; her betik tek iş yapar, ortak kod `lib/` içindedir. Bu sayfa neyin nerede olduğunu gösterir. Ajan için akış ve komutlar [`AGENTS.md`](../AGENTS.md), kullanıcı için [`README.md`](../README.md).
 
 ## Katmanlar
 
