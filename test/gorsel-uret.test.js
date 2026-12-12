@@ -113,3 +113,35 @@ test("is modu: isaretli sahne yoksa atlandi; konu.json/sahneKelimeleri yoksa exi
   yardim.isKur("uret-konusuz", { senaryo: yardim.senaryoUret(1, 30) });
   await assert.rejects(() => uretici.isModu("uret-konusuz", false, {}), e => e.kod === "konu_yok" && e.cikis === 2);
 });
+
+test("HF ve Together yalniz elle acilir: anahtar tek basina servisi acmaz, acik uyari yazilir; varsayilan sira Pollinations -> Cloudflare", () => {
+  const adlar = ["HF_TOKEN", "GORSEL_HF_AC", "TOGETHER_KEY", "GORSEL_TOGETHER_AC", "CF_ACCOUNT_ID", "CF_API_TOKEN"];
+  const eski = {}; for (const a of adlar) { eski[a] = process.env[a]; delete process.env[a]; }
+  try {
+    const bul = ad => uretici.SERVISLER.find(s => s.ad === ad);
+    assert.deepEqual(uretici.SERVISLER.map(s => s.ad).slice(0, 2), ["Pollinations", "Cloudflare"]);
+    assert.deepEqual(uretici.kapaliYedekUyarilari(), [], "anahtar yokken uyari yok");
+    process.env.HF_TOKEN = "hf_sahte"; process.env.TOGETHER_KEY = "tg_sahte";
+    assert.equal(bul("HuggingFace").hazir(), false, "HF_TOKEN tek basina acmaz");
+    assert.equal(bul("Together").hazir(), false, "TOGETHER_KEY tek basina acmaz");
+    const u = uretici.kapaliYedekUyarilari();
+    assert.equal(u.length, 2);
+    assert.match(u.join("\n"), /HuggingFace anahtarı var ama atlandı: .*GORSEL_HF_AC=1/);
+    assert.match(u.join("\n"), /Together anahtarı var ama atlandı: .*GORSEL_TOGETHER_AC=1/);
+    process.env.GORSEL_HF_AC = "1";
+    assert.equal(bul("HuggingFace").hazir(), true, "bayrakla acilir");
+    assert.equal(uretici.kapaliYedekUyarilari().length, 1);
+    process.env.GORSEL_TOGETHER_AC = "hayir";
+    assert.equal(bul("Together").hazir(), false, "1/true/evet disi deger acmaz");
+  } finally {
+    for (const a of adlar) { if (eski[a] === undefined) delete process.env[a]; else process.env[a] = eski[a]; }
+  }
+});
+
+test("HuggingFace acilinca yeni router adresine gider (eski api-inference adresi kapandi)", { skip: atla }, async () => {
+  const hf = uretici.SERVISLER.find(s => s.ad === "HuggingFace");
+  let adres = "";
+  const getir = async (u) => { adres = u; return { govde: jpg(1024, 1024) }; };
+  await hf.uret("x", 1024, 1024, 1, { getir });
+  assert.match(adres, /^https:\/\/router\.huggingface\.co\/hf-inference\/models\//);
+});

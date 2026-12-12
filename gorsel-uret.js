@@ -22,8 +22,9 @@
 // Servisler (sirayla denenir, ilk calisan kullanilir):
 //   1. Pollinations     — anahtar GEREKMEZ, varsayilan
 //   2. Cloudflare       — CF_ACCOUNT_ID + CF_API_TOKEN  (ucretsiz kademe)
-//   3. Together         — TOGETHER_KEY                  (ucretsiz kademe)
-//   4. Hugging Face     — HF_TOKEN                      (ucretsiz)
+//   3. Together         — TOGETHER_KEY + GORSEL_TOGETHER_AC=1  (yalniz elle acilir; ucretsiz FLUX modeli 2026'da dogrulanamadi)
+//   4. Hugging Face     — HF_TOKEN + GORSEL_HF_AC=1            (yalniz elle acilir; HF ucretsiz kredisini kaldirdi)
+// Anahtar var ama ac bayragi yoksa servis ATLANIR ve bir kez acik uyari yazilir (kapaliYedekUyarilari).
 //
 // Dayaniklilik: istek basina 45 sn bosta / 60 sn toplam zaman asimi; 5xx, 429 ve ag kopmasinda yeniden deneme;
 // ust uste 3 hata veren servis o calisma icin KAPATILIR (her gorselde 2 dakika beklenmez); hatanin nedeni
@@ -42,6 +43,7 @@ const { lisansCoz } = require("./lib/gorsel-lisans.js");
 const OrtakHata = ortak.OrtakHata;
 const env = ad => ortak.envOku(ad);
 const bekle = ms => new Promise(r => setTimeout(r, ms));
+const acikMi = ad => /^(1|true|evet|on)$/i.test(String(env(ad) || "").trim());
 
 const BOSTA_ASIMI_MS = 45000;        // bagimsiz soket zaman asimi
 const TOPLAM_ASIMI_MS = 60000;       // bir istegin toplam suresi (eskiden 120 sn, her gorselde 2 dk bekletiyordu)
@@ -101,7 +103,10 @@ const SERVISLER = [
   {
     ad: "Together",
     anahtarGerekli: true,
-    hazir: () => !!env("TOGETHER_KEY"),
+    acBayragi: "GORSEL_TOGETHER_AC",
+    anahtarVar: () => !!env("TOGETHER_KEY"),
+    neden: "Together'in ucretsiz FLUX modeli 2026'da dogrulanamadi; hesabinda kredi varsa ac",
+    hazir: () => !!env("TOGETHER_KEY") && acikMi("GORSEL_TOGETHER_AC"),
     async uret(istem, en, boy, tohum, c) {
       const r = await c.getir("https://api.together.xyz/v1/images/generations",
         { basliklar: { Authorization: "Bearer " + env("TOGETHER_KEY"), "Content-Type": "application/json" },
@@ -115,15 +120,25 @@ const SERVISLER = [
   {
     ad: "HuggingFace",
     anahtarGerekli: true,
-    hazir: () => !!env("HF_TOKEN"),
+    acBayragi: "GORSEL_HF_AC",
+    anahtarVar: () => !!env("HF_TOKEN"),
+    neden: "Hugging Face ucretsiz cikarim kredisini kaldirdi; ucretli hesabin varsa ac",
+    hazir: () => !!env("HF_TOKEN") && acikMi("GORSEL_HF_AC"),
     async uret(istem, en, boy, tohum, c) {
-      const r = await c.getir("https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+      const r = await c.getir("https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
         { basliklar: { Authorization: "Bearer " + env("HF_TOKEN"), "Content-Type": "application/json" },
           gonder: JSON.stringify({ inputs: istem }) });
       return gorselKontrol(r.govde, "HuggingFace görsel döndürmedi (model yükleniyor olabilir)");
     },
   },
 ];
+
+// Anahtari girilmis ama elle acilmamis (ucretsiz olmadigi icin varsayilan kapali) yedekler icin uyari satirlari.
+function kapaliYedekUyarilari(servisler) {
+  return (servisler || SERVISLER)
+    .filter(s => s.acBayragi && !s.hazir() && s.anahtarVar && s.anahtarVar())
+    .map(s => "  ! " + s.ad + " anahtarı var ama atlandı: " + s.neden + " (.env: " + s.acBayragi + "=1). Sıra: Pollinations → Cloudflare.");
+}
 
 // ---------------------------------------------------------------------------
 // Devre kesici: servis basina ust uste hata sayaci (surec boyunca)
@@ -199,7 +214,7 @@ function istemCesitle(istem, k) {
 }
 
 // ---------------------------------------------------------------------------
-module.exports = { uretBir, istemKur, istemCesitle, SERVISLER, sifirla, durumDe, varsayilanGetir };
+module.exports = { uretBir, istemKur, istemCesitle, SERVISLER, sifirla, durumDe, varsayilanGetir, kapaliYedekUyarilari };
 
 // ---------------------------------------------------------------------------
 // IS MODU: konu.json > sahneKelimeleri
@@ -216,6 +231,7 @@ async function isModu(IS, hepsi, bag) {
     throw new OrtakHata("sahne_kelimesi_yok", "konu.json'da sahneKelimeleri yok.", { cikis: ortak.CIKIS.GIRDI,
       cozum: 'Örnek: "sahneKelimeleri": [["polar bear"], ["uret: a lattice of light, dark background"]]' });
 
+  for (const u of kapaliYedekUyarilari()) log(u);
   ortak.kilitAl(IS, "gorsel-uret");
   ortak.diskKontrol(P.BASE, 1);
   const dikey = !!konu.dikey;
@@ -315,6 +331,7 @@ if (require.main === module) (async () => {
 
   const acik = SERVISLER.filter(s => s.hazir());
   console.log("Açık servisler: " + acik.map(s => s.ad).join(", "));
+  if (bayrak.istem !== undefined) for (const u of kapaliYedekUyarilari()) console.log(u);
 
   // --- tek istem modu ---
   if (bayrak.istem !== undefined) {

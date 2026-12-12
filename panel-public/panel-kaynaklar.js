@@ -20,8 +20,8 @@
     { baslik: "Yapay zekâ görsel üretimi", aciklama: "İsteğe bağlı. Anahtarsız kullanımda Pollinations denenir; aşağıdakilerden biri varsa yedek olarak kullanılır.", anahtarlar: [
       { ad: "CF_ACCOUNT_ID", etiket: "Cloudflare hesap kimliği", acik: false, not: "Cloudflare Workers AI (ücretsiz kademe) için; API jetonuyla birlikte." },
       { ad: "CF_API_TOKEN", etiket: "Cloudflare API jetonu" },
-      { ad: "TOGETHER_KEY", etiket: "Together anahtarı", not: "together.ai · ücretsiz kademe." },
-      { ad: "HF_TOKEN", etiket: "Hugging Face jetonu", not: "huggingface.co/settings/tokens · ücretsiz." }] },
+      { ad: "TOGETHER_KEY", etiket: "Together anahtarı", not: "together.ai · ücretli; yalnız .env'de GORSEL_TOGETHER_AC=1 ise denenir." },
+      { ad: "HF_TOKEN", etiket: "Hugging Face jetonu", not: "huggingface.co/settings/tokens · artık ücretsiz değil; yalnız .env'de GORSEL_HF_AC=1 ise denenir." }] },
     { baslik: "Ses motorları", aciklama: "İsteğe bağlı. Varsayılan Edge sesli okumadır (anahtarsız ama resmî değil). Azure Speech resmî ve ticari kullanıma uygundur; Piper tamamen yerel çalışır.", anahtarlar: [
       { ad: "AZURE_SPEECH_KEY", etiket: "Azure Speech anahtarı", not: "Azure portalında bir Speech kaynağı oluştur." },
       { ad: "AZURE_SPEECH_REGION", etiket: "Azure bölgesi", acik: true, not: "örn. westeurope" },
