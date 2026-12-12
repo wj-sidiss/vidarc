@@ -42,6 +42,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [Se
 - **Windows dışı uyum (#5, Linux'ta denenmedi):** ffmpeg bulunamayınca verilen çözüm artık işletim sistemine göre (Windows: winget + PANEL.bat, Mac: brew + "Mac notu", Linux: apt; eskiden Mac/Linux'ta da winget ve PANEL.bat yazıyordu; `ortak.ffmpegKurCozumu`). MuseTalk Python ortamı bulunamazsa Mac/Linux'ta `python` yerine `python3` denenir, `venv/bin/python` da aranır. Chrome/Edge aramasına (3B sahne ve Ai Infapp PNG/PDF) `google-chrome-stable`, snap Chromium, Linux Edge, Mac Edge ve Chromium yolları eklendi. Testler `test/platform-uyum.test.js`.
 
 ### Bağımlılıklar
+- CI: `actions/checkout` v4 → v7 (Dependabot #12), `actions/setup-node` v4 → v7 (Dependabot #11); `cache: npm` ayarı v7'de de geçerli. CI yalnız GitHub'da koşar, yerelde iş akışı sözdizimi ve testler doğrulandı.
 - `@anthropic-ai/sdk` 0.115.0 → 0.137.0 (yeni alt bağımlılık `@opentelemetry/api`, Apache-2.0), `msedge-tts` 2.1.0 → 2.1.1, `ws` 8.22.0 → 8.22.1 (Dependabot #15; `claudeIste`, Edge sesi ve WebSocket testleri geçti).
 
 ### Belgeler
