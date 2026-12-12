@@ -1,5 +1,5 @@
-// Kısım F — "VI · Hatalar ve hediye" (bölüm 61–74).
-// 61–70: on hata, her biri gazete "DÜZELTME" ilanı + sağda küçük çizim. 71: Sidis'e dönüş. 72: Otopilot hediyesi.
+﻿// Kısım F — "VI · Hatalar ve hediye" (bölüm 61–74).
+// 61–70: on hata, her biri gazete "DÜZELTME" ilanı + sağda küçük çizim. 71: Sidis'e dönüş. 72: Vidarc hediyesi.
 // 73: kendi zevkini kat. 74: sonraki video + yorum + kapanış kartı (delinen son bilet).
 // Bütün ipuçları zaman.json'dan (bölüm, cümle[, cümle içi oran]) ile okunur; sabit saniye yok.
 import React from "react";
@@ -962,7 +962,7 @@ const S71: S = ({ b }) => {
   );
 };
 
-// ================================================================ 72 — hediye: Otopilot
+// ================================================================ 72 — hediye: Vidarc
 const MODULLER = ["senaryo", "ses motorları", "telaffuz paketi", "altyazı", "video birleştirme"];
 const S72: S = ({ b }) => {
   const f = useCurrentFrame();
@@ -981,9 +981,9 @@ const S72: S = ({ b }) => {
       {/* 2-3: depo kartı */}
       <Gir bas={c(b, 2)} x={120} y={230} w={1140}>
         <Pen baslik="" w={1140}>
-          <div style={{ fontFamily: SERIF, fontSize: 170, lineHeight: 1, color: M }}>Otopilot</div>
+          <div style={{ fontFamily: SERIF, fontSize: 170, lineHeight: 1, color: M }}>Vidarc</div>
           <div style={{ height: 50, marginTop: 10 }}>
-            <DaktiloYazi metin="github.com/wj-sidiss/otopilot" ilerleme={ara(f, k(c(b, 3)), k(z(b, 3, 0.5)))} f={f} boy={44} renk={MAV} imlec={f >= k(c(b, 3)) && f < k(cs(b, 3))} />
+            <DaktiloYazi metin="github.com/wj-sidiss/vidarc" ilerleme={ara(f, k(c(b, 3)), k(z(b, 3, 0.5)))} f={f} boy={44} renk={MAV} imlec={f >= k(c(b, 3)) && f < k(cs(b, 3))} />
           </div>
           <div style={{ display: "flex", gap: 24, marginTop: 24, alignItems: "center", opacity: ara(f, k(z(b, 3, 0.4)), k(z(b, 3, 0.4)) + 8) }}>
             <div style={{ border: `4px solid ${MAV}`, borderRadius: 30, padding: "4px 24px 8px", fontFamily: SANS, fontWeight: 600, fontSize: 36, color: MAV }}>açık kaynak</div>
@@ -1017,7 +1017,7 @@ const S72: S = ({ b }) => {
       {/* 6: kendi bilgisayarında */}
       <Gir bas={c(b, 6)} x={1420} y={710}>
         <Bilgisayar w={360}>
-          <span style={{ fontFamily: SERIF, fontSize: 58 }}>Otopilot</span>
+          <span style={{ fontFamily: SERIF, fontSize: 58 }}>Vidarc</span>
         </Bilgisayar>
       </Gir>
       <Gir bas={z(b, 6, 0.3)} x={1050} y={920} aci={-2}>

@@ -1,5 +1,5 @@
-// 3B sahne (ucretsiz, yerel): agiz egrisi, sablon dogrulamasi, kredi harcamama, kur'da cizim entegrasyonu (sahte cizici) ve istege bagli GERCEK cizim.
-// Gercek cizim (Chrome + three.js indirme) yalniz OTOPILOT_3D_TEST=1 ile calisir; varsayilan testler aga/Chrome'a dokunmaz.
+﻿// 3B sahne (ucretsiz, yerel): agiz egrisi, sablon dogrulamasi, kredi harcamama, kur'da cizim entegrasyonu (sahte cizici) ve istege bagli GERCEK cizim.
+// Gercek cizim (Chrome + three.js indirme) yalniz VIDARC_3D_TEST=1 ile calisir; varsayilan testler aga/Chrome'a dokunmaz.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -82,7 +82,7 @@ test("kur: 3B sahneler cizilir (sahte cizici), karakterin agzi anlatim sesinden 
   assert.equal(cizilen.length, 2);                                                                  // onbellek: yeniden cizilmedi
 });
 
-test("GERCEK cizim (OTOPILOT_3D_TEST=1): Chrome + three.js ile karakter sahnesi bir mp4 olur", { skip: process.env.OTOPILOT_3D_TEST !== "1" && "OTOPILOT_3D_TEST=1 ile calisir", timeout: 300000 }, async () => {
+test("GERCEK cizim (VIDARC_3D_TEST=1): Chrome + three.js ile karakter sahnesi bir mp4 olur", { skip: process.env.VIDARC_3D_TEST !== "1" && "VIDARC_3D_TEST=1 ile calisir", timeout: 300000 }, async () => {
   assert.ok(S3.chromeBul(), "Chrome/Edge yok");
   const cikti = path.join(kok, "gercek3d.mp4");
   const r = await S3.ciz({ sablon: "karakter", parametre: { baslik: "Test", onAyar: "ogretmen", agiz: Array.from({ length: 70 }, (_, i) => (i > 10 ? Math.abs(Math.sin(i / 3)) : 0)) }, sure: 2, genislik: 360, yukseklik: 640, fps: 30, cikti, log: () => {} });

@@ -1,8 +1,8 @@
-// ARAYUZ DILI (15 dil) — kaynak metin TURKCEDIR; secili dil Turkce degilse sayfadaki metinler birebir eslesmeyle cevrilir.
+﻿// ARAYUZ DILI (15 dil) — kaynak metin TURKCEDIR; secili dil Turkce degilse sayfadaki metinler birebir eslesmeyle cevrilir.
 // Kaynak kodda sarmalayici gerekmez: metin dugumleri ve placeholder/title/aria-label/alt nitelikleri taranir, sonradan eklenenler
 // MutationObserver ile cevrilir; alert/confirm/prompt metinleri de cevrilir. Ceviri yoksa Turkce kaynak gorunur (bos/bozuk metin olmaz).
-// Sozluk: /diller/<kod>.js dosyasi (window.__OTOPILOT_DIL[kod] = {"Turkce": "ceviri"}), `npm run dil:cikar` ve `npm run dil:birlestir` uretir.
-// Dil secimi: sag alttaki kutu; localStorage "otopilot-dil"; ilk acilista tarayici dili desteklenen 15 dilden biriyse o, degilse Ingilizce.
+// Sozluk: /diller/<kod>.js dosyasi (window.__VIDARC_DIL[kod] = {"Turkce": "ceviri"}), `npm run dil:cikar` ve `npm run dil:birlestir` uretir.
+// Dil secimi: sag alttaki kutu; localStorage "vidarc-dil"; ilk acilista tarayici dili desteklenen 15 dilden biriyse o, degilse Ingilizce.
 // NOT: panel-public/dil.js, video-indirici/public/dil.js ve ai-infapp/public/dil.js BIREBIR AYNI dosyadir (test/dil.test.js denetler).
 (function () {
   "use strict";
@@ -13,14 +13,14 @@
   var KODLAR = DILLER.map(function (d) { return d[0]; });
   var NITELIKLER = ["placeholder", "title", "aria-label", "alt"];
   var ATLA = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1 };
-  var depo = window.__OTOPILOT_DIL = window.__OTOPILOT_DIL || {};
+  var depo = window.__VIDARC_DIL = window.__VIDARC_DIL || {};
   var aktif = "tr";
   var sozluk = null;
   var orijinal = new WeakMap();      // dugum -> {m: Turkce metin} | {nitelik: Turkce}
   var gozlemci = null;
 
-  function oku() { try { return window.localStorage.getItem("otopilot-dil"); } catch (e) { return null; } }
-  function yaz(k) { try { window.localStorage.setItem("otopilot-dil", k); } catch (e) { /* tarayici izin vermiyor */ } }
+  function oku() { try { return window.localStorage.getItem("vidarc-dil"); } catch (e) { return null; } }
+  function yaz(k) { try { window.localStorage.setItem("vidarc-dil", k); } catch (e) { /* tarayici izin vermiyor */ } }
   function normal(d) { var k = String(d || "").trim().toLowerCase().slice(0, 2); return KODLAR.indexOf(k) >= 0 ? k : null; }
   function baslangic() { return normal(oku()) || normal(navigator.language) || "en"; }
 
@@ -50,20 +50,20 @@
     if (m) { c = tam(m[2].trim()); if (c != null) return m[1] + " " + c; }
     return null;
   }
-  // window.otopilotCevir("Turkce metin") — uygulama kodu da kullanabilir (ceviri yoksa metni aynen dondurur)
+  // window.vidarcCevir("Turkce metin") — uygulama kodu da kullanabilir (ceviri yoksa metni aynen dondurur)
   function cevir(metin) {
     var c = sozlukte(metin);
     if (c == null) return metin;
     var s = String(metin), on = /^\s*/.exec(s)[0], son = /\s*$/.exec(s)[0];
     return on + c + son;
   }
-  window.otopilotCevir = cevir;
+  window.vidarcCevir = cevir;
 
   function atlanir(e) {
     for (var x = e; x && x.nodeType === 1; x = x.parentNode) {
       // value'su olmayan <option>: metni ayni zamanda DEGER (select.value); cevrilirse kayit/istek bozulur
       if (x.nodeName === "OPTION" && !(x.hasAttribute && x.hasAttribute("value"))) return true;
-      if (x.id === "otopilot-dil-kutusu" || ATLA[x.nodeName] || x.isContentEditable || (x.hasAttribute && x.hasAttribute("data-dil-yok"))) return true;
+      if (x.id === "vidarc-dil-kutusu" || ATLA[x.nodeName] || x.isContentEditable || (x.hasAttribute && x.hasAttribute("data-dil-yok"))) return true;
     }
     return false;
   }
@@ -102,7 +102,7 @@
     if (!kok) return;
     if (kok.nodeType === 3) return metinDugumu(kok);
     if (kok.nodeType !== 1 && kok.nodeType !== 9 && kok.nodeType !== 11) return;
-    if (kok.nodeType === 1) { if (kok.id === "otopilot-dil-kutusu" || ATLA[kok.nodeName] || (kok.hasAttribute && kok.hasAttribute("data-dil-yok"))) return; nitelikler(kok); }
+    if (kok.nodeType === 1) { if (kok.id === "vidarc-dil-kutusu" || ATLA[kok.nodeName] || (kok.hasAttribute && kok.hasAttribute("data-dil-yok"))) return; nitelikler(kok); }
     var ic = kok.firstChild;
     while (ic) { var sonraki = ic.nextSibling; tara(ic); ic = sonraki; }
   }
@@ -144,15 +144,15 @@
         var bk = document.documentElement.__baslikTr || (document.documentElement.__baslikTr = document.title);
         document.title = kod === "tr" ? bk : bk.split(" — ").map(function (p) { var c = sozlukte(p); return c == null ? p : c; }).join(" — ");
       }
-      var kutu = document.getElementById("otopilot-dil-kutusu");
+      var kutu = document.getElementById("vidarc-dil-kutusu");
       if (kutu && kutu.value !== kod) kutu.value = kod;
     });
   }
 
   function kutuKur() {
-    if (document.getElementById("otopilot-dil-kutusu") || !document.body) return;
+    if (document.getElementById("vidarc-dil-kutusu") || !document.body) return;
     var k = document.createElement("select");
-    k.id = "otopilot-dil-kutusu";
+    k.id = "vidarc-dil-kutusu";
     k.setAttribute("aria-label", "Language");
     k.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:99999;padding:4px 6px;font:12px system-ui,sans-serif;border:1px solid rgba(128,128,128,.5);border-radius:6px;background:rgba(255,255,255,.92);color:#222;opacity:.85;cursor:pointer";
     DILLER.forEach(function (d) { var o = document.createElement("option"); o.value = d[0]; o.textContent = d[1]; k.appendChild(o); });
@@ -176,5 +176,5 @@
     else document.documentElement.setAttribute("lang", "tr");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla); else basla();
-  window.otopilotDil = { diller: DILLER, secili: function () { return aktif; }, sec: function (k) { k = normal(k); if (k) { yaz(k); uygula(k); } } };
+  window.vidarcDil = { diller: DILLER, secili: function () { return aktif; }, sec: function (k) { k = normal(k); if (k) { yaz(k); uygula(k); } } };
 })();

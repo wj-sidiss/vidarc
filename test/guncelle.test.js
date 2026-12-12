@@ -1,4 +1,4 @@
-// lib/guncelle.js (npm run guncelle) — tek komutluk guvenli guncelleme.
+﻿// lib/guncelle.js (npm run guncelle) — tek komutluk guvenli guncelleme.
 // Mantik testleri git/npm cagrilarini SAHTELER; gercek-git testleri gecici yerel depolarla (uzak = yerel bare depo) calisir,
 // internete, GitHub'a ve gercek kopyaya (bu depoya) DOKUNMAZ. git kurulu degilse gercek-git testleri atlanir.
 "use strict";
@@ -31,7 +31,7 @@ function sahteKok(surum, baslik) {
   const kok = gecici("sahte");
   fs.mkdirSync(path.join(kok, ".git"));
   fs.mkdirSync(path.join(kok, "node_modules"));
-  yaz(path.join(kok, "package.json"), JSON.stringify({ name: "otopilot", version: surum || "1.2.0" }));
+  yaz(path.join(kok, "package.json"), JSON.stringify({ name: "vidarc", version: surum || "1.2.0" }));
   yaz(path.join(kok, "CHANGELOG.md"), "# Değişiklik geçmişi\n\n## " + (baslik || "[1.2.0] — 2026-10-15 — Eski") + "\n\nMetin.\n");
   return kok;
 }
@@ -52,7 +52,7 @@ function sahteCalistirici(kok, ayar) {
     if (a === "rev-parse --abbrev-ref HEAD") return tamam("main\n");
     if (a === "rev-parse --abbrev-ref --symbolic-full-name @{u}") return tamam("origin/main\n");
     if (a === "config --get branch.main.remote") return tamam("origin\n");
-    if (a === "remote get-url origin") return tamam((ayar.url || "https://github.com/wj-sidiss/otopilot.git") + "\n");
+    if (a === "remote get-url origin") return tamam((ayar.url || "https://github.com/wj-sidiss/vidarc.git") + "\n");
     if (a === "status --porcelain -z") {
       const d = cekildi && ayar.cekmeSonrasiDurum !== undefined ? ayar.cekmeSonrasiDurum : ayar.durum;
       return tamam(d || "");
@@ -105,7 +105,7 @@ test("durumAyristir: izlenen degisiklik / izlenmeyen yeni dosya / yok sayilan ay
 });
 
 test("hataSatiri: git pull'un fetch/hint gurultusunu atlar, asil fatal/error satirini verir; cakisanDosyalar listeyi cikarir", () => {
-  const err = "From https://github.com/wj-sidiss/otopilot\n   605c21f..ae70cff  main       -> origin/main\nhint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nfatal: Not possible to fast-forward, aborting.\n";
+  const err = "From https://github.com/wj-sidiss/vidarc\n   605c21f..ae70cff  main       -> origin/main\nhint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\nfatal: Not possible to fast-forward, aborting.\n";
   assert.equal(G.hataSatiri(err), "fatal: Not possible to fast-forward, aborting.");
   assert.equal(G.hataSatiri("From x\n   a..b  main -> origin/main\nbir sey ters gitti\n"), "bir sey ters gitti");
   assert.equal(G.hataSatiri(""), "");
@@ -115,13 +115,13 @@ test("hataSatiri: git pull'un fetch/hint gurultusunu atlar, asil fatal/error sat
 });
 
 test("resmiDepoMu / adresTemizle: https, ssh, scp bicimi ve eski ad resmi; fork degil; jeton ekrana yazilmaz", () => {
-  for (const u of ["https://github.com/wj-sidiss/vidarc.git", "git@github.com:wj-sidiss/vidarc.git", "https://github.com/wj-sidiss/otopilot.git", "https://github.com/wj-sidiss/otopilot", "https://github.com/WJ-Sidiss/Otopilot/",
-    "git@github.com:wj-sidiss/otopilot.git", "ssh://git@github.com/wj-sidiss/otopilot.git", "https://kisi:JETON@github.com/wj-sidiss/otopilot.git",
+  for (const u of ["https://github.com/wj-sidiss/vidarc.git", "git@github.com:wj-sidiss/vidarc.git", "https://github.com/wj-sidiss/vidarc.git", "https://github.com/wj-sidiss/vidarc", "https://github.com/WJ-Sidiss/Vidarc/",
+    "git@github.com:wj-sidiss/vidarc.git", "ssh://git@github.com/wj-sidiss/vidarc.git", "https://kisi:JETON@github.com/wj-sidiss/vidarc.git",
     "https://github.com/wj-sidiss/youtube-otomasyon.git"]) assert.equal(G.resmiDepoMu(u), true, u);
-  for (const u of ["https://github.com/baskasi/otopilot.git", "git@github.com:baskasi/otopilot.git", "https://github.com/wj-sidiss/otopilot-kopya.git",
-    "https://evil.example/github.com/wj-sidiss/otopilot.git", "C:/Users/x/uzak.git", ""]) assert.equal(G.resmiDepoMu(u), false, u);
-  assert.equal(G.adresTemizle("https://kisi:ghp_GIZLI@github.com/baskasi/otopilot.git"), "https://github.com/baskasi/otopilot.git");
-  assert.equal(G.adresTemizle("git@github.com:baskasi/otopilot.git"), "git@github.com:baskasi/otopilot.git");
+  for (const u of ["https://github.com/baskasi/vidarc.git", "git@github.com:baskasi/vidarc.git", "https://github.com/wj-sidiss/vidarc-kopya.git",
+    "https://evil.example/github.com/wj-sidiss/vidarc.git", "C:/Users/x/uzak.git", ""]) assert.equal(G.resmiDepoMu(u), false, u);
+  assert.equal(G.adresTemizle("https://kisi:ghp_GIZLI@github.com/baskasi/vidarc.git"), "https://github.com/baskasi/vidarc.git");
+  assert.equal(G.adresTemizle("git@github.com:baskasi/vidarc.git"), "git@github.com:baskasi/vidarc.git");
 });
 
 test("npmCagrisi: npm run altinda npm-cli.js dogrudan node ile; yoksa Windows'ta kabukla sabit komut, digerlerinde dogrudan npm; baska paket yoneticisi yok sayilir", () => {
@@ -150,7 +150,7 @@ test("changelogBasligi: en ustteki '## ' basligini verir; dosya yoksa null; suru
 test("temiz + ileri sarilabilir: yalniz 'git pull --no-rebase --ff-only' calisir (pull.rebase ayari olsa da); surum, commit ve CHANGELOG basligi yazilir; npm ci YOK", () => {
   const kok = sahteKok("1.2.0", "[1.2.0] — eski");
   const f = sahteCalistirici(kok, { cekinceDegistir: k => {
-    yaz(path.join(k, "package.json"), JSON.stringify({ name: "otopilot", version: "1.3.0" }));
+    yaz(path.join(k, "package.json"), JSON.stringify({ name: "vidarc", version: "1.3.0" }));
     yaz(path.join(k, "CHANGELOG.md"), "# Değişiklik geçmişi\n\n## [1.3.0] — 2026-11-01 — Yeni\n\n## [1.2.0] — eski\n");
   } });
   const y = toplayici();
@@ -387,7 +387,7 @@ test("gercekci git ciktisi ('From ...' + hint satirlari once gelir): mesaj asil 
     const kok = sahteKok();
     return hataBekle(() => G.guncelle({ kok, calistir: sahteCalistirici(kok, { cek }), yaz: toplayici() }));
   };
-  const fetch = "From https://github.com/wj-sidiss/otopilot\n   605c21f..ae70cff  main       -> origin/main\n";
+  const fetch = "From https://github.com/wj-sidiss/vidarc\n   605c21f..ae70cff  main       -> origin/main\n";
   const a = dene({ kod: 128, err: fetch + "hint: Diverging branches can't be fast-forwarded\nhint:\nfatal: Not possible to fast-forward, aborting.\n" });
   assert.equal(a.kod, "guncelle_ayrisma");
   assert.equal(a.detay, "fatal: Not possible to fast-forward, aborting.");
@@ -415,7 +415,7 @@ test("yerel dosya yazilamadi ('Permission denied' / 'unable to unlink') -> gunce
   const ssh = dene({ kod: 128, err: "git@github.com: Permission denied (publickey).\nfatal: Could not read from remote repository.\n" });
   assert.equal(ssh.kod, "guncelle_ag");
   assert.equal(ssh.cikis, ortak.CIKIS.SERVIS);
-  const kilit = dene({ kod: 128, err: "fatal: Unable to create 'C:/Users/x/otopilot/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository\n" });
+  const kilit = dene({ kod: 128, err: "fatal: Unable to create 'C:/Users/x/vidarc/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository\n" });
   assert.equal(kilit.kod, "guncelle_kilit");
   assert.equal(kilit.cikis, ortak.CIKIS.KILIT);
   assert.match(kilit.cozum, /index\.lock/);
@@ -450,10 +450,10 @@ test("cekme yarida kaldi (git bir kismini yazdi): 'hicbir dosya degistirilmedi' 
 test("fork'tan guncelleniyorsa uyarir (jeton gizlenir); resmi depoda uyari yok", () => {
   const kok = sahteKok();
   const y = toplayici();
-  const s = G.guncelle({ kok, calistir: sahteCalistirici(kok, { url: "https://kisi:ghp_GIZLIJETON@github.com/baskasi/otopilot.git", sonra: "aaaaaaa1111111" }), yaz: y });
+  const s = G.guncelle({ kok, calistir: sahteCalistirici(kok, { url: "https://kisi:ghp_GIZLIJETON@github.com/baskasi/vidarc.git", sonra: "aaaaaaa1111111" }), yaz: y });
   assert.equal(s.resmiDepo, false);
-  assert.equal(s.uzakAdres, "https://github.com/baskasi/otopilot.git");
-  assert.match(y.metin(), /resmî depodan değil.*github\.com\/baskasi\/otopilot\.git/);
+  assert.equal(s.uzakAdres, "https://github.com/baskasi/vidarc.git");
+  assert.match(y.metin(), /resmî depodan değil.*github\.com\/baskasi\/vidarc\.git/);
   assert.match(y.metin(), /Sync fork/);
   assert.doesNotMatch(y.metin(), /GIZLIJETON|kisi:/);
   const k2 = sahteKok();
@@ -479,7 +479,7 @@ test("gercekCalistir: git soru sormaz ve Ingilizce hata verir (ortam), zaman asi
   assert.equal(r.out.trim(), "0-C");
   const t = G.gercekCalistir("git", ["-c", "alias.bekle=!sleep 2", "bekle"], { cwd: os.tmpdir(), zamanAsimiMs: 300 });
   assert.equal(t.zamanAsimi, true);
-  const y = G.gercekCalistir("otopilot-olmayan-komut-xyz", [], { cwd: os.tmpdir() });
+  const y = G.gercekCalistir("vidarc-olmayan-komut-xyz", [], { cwd: os.tmpdir() });
   assert.equal(y.hata && y.hata.code, "ENOENT");
   assert.equal(y.kod, null);
 });
@@ -504,7 +504,7 @@ function durumBaslat(adim) {
   g(itici, "init", "-b", "main");
   g(itici, "config", "core.autocrlf", "false");
   g(itici, "remote", "add", "origin", uzak);
-  yaz(path.join(itici, "package.json"), JSON.stringify({ name: "otopilot", version: "1.0.0" }) + "\n");
+  yaz(path.join(itici, "package.json"), JSON.stringify({ name: "vidarc", version: "1.0.0" }) + "\n");
   yaz(path.join(itici, "CHANGELOG.md"), "# Değişiklik geçmişi\n\n## [1.0.0] — ilk\n");
   yaz(path.join(itici, ".gitignore"), "uretim/\n.env\n");
   g(itici, "add", "-A");
@@ -513,7 +513,7 @@ function durumBaslat(adim) {
   g(d, "-c", "core.autocrlf=false", "clone", uzak, calisma);          // klonlamadan ONCE kapat: global autocrlf=true ise dosyalar CRLF'e donup 'degismis' gorunur
   g(calisma, "config", "core.autocrlf", "false");
   const yeniSurum = (surum, baslik, dosya) => {
-    yaz(path.join(itici, "package.json"), JSON.stringify({ name: "otopilot", version: surum }) + "\n");
+    yaz(path.join(itici, "package.json"), JSON.stringify({ name: "vidarc", version: surum }) + "\n");
     yaz(path.join(itici, "CHANGELOG.md"), "# Değişiklik geçmişi\n\n## " + baslik + "\n\n## [1.0.0] — ilk\n");
     if (dosya) yaz(path.join(itici, dosya), "x\n");
     g(itici, "add", "-A");
@@ -675,7 +675,7 @@ function kopyaKok() {
   const d = gecici("cli");
   yaz(path.join(d, "lib", "guncelle.js"), fs.readFileSync(path.join(KOK, "lib", "guncelle.js")));
   yaz(path.join(d, "lib", "ortak.js"), fs.readFileSync(path.join(KOK, "lib", "ortak.js")));
-  yaz(path.join(d, "package.json"), JSON.stringify({ name: "otopilot", version: "9.9.9" }));
+  yaz(path.join(d, "package.json"), JSON.stringify({ name: "vidarc", version: "9.9.9" }));
   return d;
 }
 const calistirCli = (d, ...args) => spawnSync(process.execPath, [path.join(d, "lib", "guncelle.js"), ...args], { cwd: d, encoding: "utf8", windowsHide: true, timeout: 60000, env: GIT_ENV });

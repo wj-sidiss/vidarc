@@ -1,4 +1,4 @@
-// test/ses-motor-voxcpm.test.js — VoxCPM2 yerel ses motoru: hazir sesler, ses adi cozumleme, dil varsayilani,
+﻿// test/ses-motor-voxcpm.test.js — VoxCPM2 yerel ses motoru: hazir sesler, ses adi cozumleme, dil varsayilani,
 // komut kurma, metin temizleme (rakam->yazi, tirnak, satir=cumle), kurulu degilken davranis, cikti donusumu,
 // GPU kilidi, ses-uret/seslendir.js entegrasyonu. GERCEK VoxCPM/GPU KULLANILMAZ: Python cagrisi sahtedir
 // (enjekte calistirici ya da test/ses-sahte-voxcpm.js); ses gercek ffmpeg (lavfi) ile sentetiktir.
@@ -471,10 +471,10 @@ test("eski calisma klasorleri: yalniz bizim adla, sahibi olu ve 10 dk'dan eski o
   const taban = path.join(ara, "eski-cikti");
   const eski = Date.now() - 3600000;
   const adlar = {
-    oluEski: "otopilot-2147483000-" + eski + "-abc123",
-    oluYeni: "otopilot-2147483000-" + Date.now() + "-abc123",
-    benim: "otopilot-" + process.pid + "-" + eski + "-abc123",
-    canli: "otopilot-" + (process.ppid || 1) + "-" + eski + "-abc123",
+    oluEski: "vidarc-2147483000-" + eski + "-abc123",
+    oluYeni: "vidarc-2147483000-" + Date.now() + "-abc123",
+    benim: "vidarc-" + process.pid + "-" + eski + "-abc123",
+    canli: "vidarc-" + (process.ppid || 1) + "-" + eski + "-abc123",
     baska: "kullanicinin-okumasi",
   };
   for (const ad of Object.values(adlar)) fs.mkdirSync(path.join(taban, ad, "_motor"), { recursive: true });

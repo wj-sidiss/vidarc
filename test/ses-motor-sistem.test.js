@@ -1,4 +1,4 @@
-// Sistem sesi motoru: komut kurulumu (Windows/macOS/Linux), dil->kultur, hiz adimi, otomatik sirada son motor.
+﻿// Sistem sesi motoru: komut kurulumu (Windows/macOS/Linux), dil->kultur, hiz adimi, otomatik sirada son motor.
 // O dilde ses yoksa varsayilan (yanlis dilde) sesle OKUNMAZ: kalici hata. Windows'ta WinRT (OneCore sesleri) once.
 "use strict";
 const test = require("node:test");
@@ -146,10 +146,10 @@ testF("motorOlustur('sistem'): uyari ses-uret'in uyar kanalina (sonuc listesi), 
   assert.ok(!loglar.some(x => /aynı dilin/.test(x)), "uyari log'a dusmez");
 });
 
-// Gercek isletim sistemi sesi (yalniz istenirse: OTOPILOT_GERCEK_SES=1). Sonuc ya o dilde ses ya da kalici "ses yok";
+// Gercek isletim sistemi sesi (yalniz istenirse: VIDARC_GERCEK_SES=1). Sonuc ya o dilde ses ya da kalici "ses yok";
 // ASLA baska dilde ses degil.
-const gercek = process.env.OTOPILOT_GERCEK_SES === "1" && S.ffmpegVar && sistem.hazirMi().ok;
-test("GERCEK sistem sesi: tr/en/hi ya o dilin sesiyle okunur ya da kalici hata (varsayilan sesle okunmaz)", { skip: !gercek && "OTOPILOT_GERCEK_SES=1 degil" }, async () => {
+const gercek = process.env.VIDARC_GERCEK_SES === "1" && S.ffmpegVar && sistem.hazirMi().ok;
+test("GERCEK sistem sesi: tr/en/hi ya o dilin sesiyle okunur ya da kalici hata (varsayilan sesle okunmaz)", { skip: !gercek && "VIDARC_GERCEK_SES=1 degil" }, async () => {
   for (const dil of ["tr", "en", "hi"]) {
     const loglar = [];
     const m = sistem.olustur({ dil, hiz: "+0%", log: x => loglar.push(x) });

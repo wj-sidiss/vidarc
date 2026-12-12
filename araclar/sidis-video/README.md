@@ -1,4 +1,4 @@
-# W.J. Sidis video şablonu (Remotion)
+﻿# W.J. Sidis video şablonu (Remotion)
 
 "Claude ile kendi video fabrikamı kurdum" videosunun **görüntü kodu**. 1910'ların gazete kâğıdı, daktilo yazısı, kırmızı damgalar ve tramvay biletleri üzerine kurulu bir kimlik. Karakterler W.J. (kasketli, gözlüklü maskot) ve Daktilo (yapay zekâyı temsil eden gözlü daktilo).
 
@@ -42,7 +42,7 @@ npm install
 
 Gereken: Python 3.10+, `pip install faster-whisper soundfile numpy num2words`, ffmpeg.
 
-1. **Cümle cümle seslendir.** Her cümle `assets/sidis-uzun/ses-ham/NN-MM.wav` dosyasına yazılır (NN = satır, MM = cümle). Herhangi bir ses motoru olur. Otopilot'un yerel VoxCPM2 sesleri (`sesler/voxcpm2/`, örn. `tok_anlatici`) bu videoda kullanıldı.
+1. **Cümle cümle seslendir.** Her cümle `assets/sidis-uzun/ses-ham/NN-MM.wav` dosyasına yazılır (NN = satır, MM = cümle). Herhangi bir ses motoru olur. Vidarc'un yerel VoxCPM2 sesleri (`sesler/voxcpm2/`, örn. `tok_anlatici`) bu videoda kullanıldı.
 2. **Denetle:** `python scripts/ses-denetle.py assets/sidis-uzun 0.8`. Whisper her cümleyi yazıya döker ve metinle karşılaştırır.
 3. **Bozuk cümleleri seç:** `python scripts/sidis-kotu.py`. Rakamları yazıya çevirip yeniden puanlar ve bozuk cümle listesini `kotu.txt` dosyasına yazar. Bunları başka bir tohumla `ses-alt/` klasörüne yeniden üret, sonra `python scripts/ses-sec.py assets/sidis-uzun` iyi olanı seçer.
 4. **Zaman ve tek ses dosyası:** `python scripts/zaman-yap.py assets/sidis-uzun --ses` → `zaman.json` + `anlatim.wav`.

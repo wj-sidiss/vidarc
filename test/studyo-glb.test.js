@@ -1,4 +1,4 @@
-// Studyo 3B urun sahnesinde kendi GLB modelin: dogrulama, kur'da yol aktarimi + onbellek anahtari, panel yukleme guvenligi. Sahte cizici; gercek cizim OTOPILOT_3D_TEST=1 ile.
+﻿// Studyo 3B urun sahnesinde kendi GLB modelin: dogrulama, kur'da yol aktarimi + onbellek anahtari, panel yukleme guvenligi. Sahte cizici; gercek cizim VIDARC_3D_TEST=1 ile.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -62,7 +62,7 @@ test("kur: GLB yolu cizici'ye gecer; model degisince yeniden cizilir; dosya yoks
   await assert.rejects(S.kur("glb2", { sesnormalsiz: true }, enj), /GLB model bulunamadı/);
 });
 
-test("GERCEK cizim (OTOPILOT_3D_TEST=1): kendi GLB modeli urun sahnesinde cizilir", { skip: process.env.OTOPILOT_3D_TEST !== "1" && "OTOPILOT_3D_TEST=1 ile calisir", timeout: 300000 }, async () => {
+test("GERCEK cizim (VIDARC_3D_TEST=1): kendi GLB modeli urun sahnesinde cizilir", { skip: process.env.VIDARC_3D_TEST !== "1" && "VIDARC_3D_TEST=1 ile calisir", timeout: 300000 }, async () => {
   assert.ok(S3.chromeBul(), "Chrome/Edge yok");
   const model = path.join(kok, "gercek.glb"); fs.writeFileSync(model, ucgenGlb());
   const cikti = path.join(kok, "gercek-glb.mp4");
