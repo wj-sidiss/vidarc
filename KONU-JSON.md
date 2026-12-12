@@ -42,6 +42,7 @@ Panel her yazmadan önce `konu.json.bak` yedeği alır. Bilinmeyen alanlar korun
 | `altyaziStil` | `cumle` · `kelime` | yatay `cumle`, dikey `kelime` | Cümle cümle ya da 2–4 kelimelik parçalar. |
 | `kancaYazi` | true/false ya da metin (≤80) | false | Anlatımın ilk 3 saniyesinde üstte büyük kanca yazısı. `true` → ilk cümle (en çok 7 kelime); metin verilirse o yazılır. |
 | `kapakVaryant` | 0 · 2 · 3 | 0 | Ana kapağa ek olarak `Videos/<is>-kapak-A/B/C.jpg` (farklı görsel/yazı düzeni; C kancayı yazar). YouTube Studio → Test & Compare'e yükle. Elle: `node kapak-yap.js <is> --ab 3`. |
+| `yuzTakip` | true/false | false | Shorts keserken (shorts-kes.cjs) yuz takibi ile dikey krop: MediaPipe yuz konumlarini tarar, ffmpeg piecewise-linear crop ifadesiyle yuzu takip eder. pip install mediapipe opencv-python gerekir; kurulu degilse sessizce merkez kropa duser. |
 | `altyaziVurgu` | true/false | false | `true` → videoya gömülen altyazıda okunan kelime `vurguRenk` renginde yanar (kelime kelime). Kullanıcıya giden SRT düz kalır. |
 | `cesitlilik` | true/false | true | `gecis`/`efekt`/`renk`/`muzikRuhu` **verilmemişse** iş adından türetilen bir rotasyonla çeşitlendirir (tekrarlayan şablon izlenimini azaltır). Seçimler `render-sonuc.json`'a yazılır. |
 

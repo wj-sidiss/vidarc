@@ -19,7 +19,8 @@ const ortak = require('./lib/ortak');
 const SHORTS_MAX_SN = 180;      // Ekim 2024'te 45 -> 180 sn (ortak.formatSiniri('short').teknikMaxSn)
 
 async function main() {
-  const { konum } = ortak.argumanCoz(process.argv.slice(2), { deger: [] });
+  const { konum, bayrak } = ortak.argumanCoz(process.argv.slice(2), { deger: ['yuz-takip'] });
+  const yuzTakipIste = !!bayrak['yuz-takip'];
   const [JOB, KESIT_DOSYA] = konum;
   if (!JOB || !KESIT_DOSYA)
     throw new ortak.OrtakHata('girdi', 'Kullanım: node shorts-kes.cjs <iş> <kesitler.json>', { cikis: ortak.CIKIS.GIRDI,
@@ -39,15 +40,37 @@ async function main() {
   fs.mkdirSync(CIKTI, { recursive: true });
   ortak.partTemizle(CIKTI);
   const F = require('./lib/render-ffmpeg');
+  const YK = require('./lib/yuz-krop');
   const kaynakBilgi = F.bilgi(KAYNAK);
   const kaynakSn = kaynakBilgi.sure || 0;
   const sesVar = kaynakBilgi.sesVar;
 
-  const FILTRE =
-    '[0:v]split=2[bg][fg];' +
-    '[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12,eq=brightness=-0.18:saturation=0.85[bgb];' +
-    '[fg]scale=1080:-2[fgs];' +
-    '[bgb][fgs]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]';
+  const konu = ortak.konuEtkin(JOB) || {};
+  const yuzTakipAc = yuzTakipIste || !!konu.yuzTakip;
+  const srcW = kaynakBilgi.genislik || 1920;
+  const srcH = kaynakBilgi.yukseklik || 1080;
+  function kesitiFiltrele(bas, sure) {
+    let td = null;
+    if (yuzTakipAc) {
+      td = YK.takipCalistir(KAYNAK, bas, sure);
+      if (!td) {
+        if (yuzTakipIste) ortak.uyari('yuz takibi atlandi (mediapipe kurulu degil: pip install mediapipe opencv-python)');
+      } else { console.log('  yuz takibi: ' + td.merkezler.length + ' kare taranidi'); }
+    }
+    if (td && td.merkezler.length > 1) {
+      const cW = Math.round(srcH * 9 / 16);
+      const xExpr = YK.cropXFiltre(td.merkezler, srcW, srcH, cW);
+      return '[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,setsar=1[s];' +
+        '[s]split=2[bg][fg];' +
+        '[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12,eq=brightness=-0.18:saturation=0.85[bgb];' +
+        '[fg]crop=' + cW + ':' + srcH + ':' + xExpr + ':0,scale=1080:1920[fgs];' +
+        '[bgb][fgs]overlay=0:(H-h)/2,format=yuv420p[v]';
+    }
+    return '[0:v]split=2[bg][fg];' +
+      '[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12,eq=brightness=-0.18:saturation=0.85[bgb];' +
+      '[fg]scale=1080:-2[fgs];' +
+      '[bgb][fgs]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]';
+  }
 
   let uretilen = 0; const basarisiz = [];
   for (let i = 0; i < kesitler.length; i++) {
@@ -67,7 +90,7 @@ async function main() {
       console.log('[' + (i + 1) + '/' + kesitler.length + '] ' + ad + ' (' + bas + 's + ' + sure + 's) kesiliyor...');
       await F.uret(hedef, (K) => {
         const a = ['-ss', String(bas), '-t', String(sure), '-i', KAYNAK,
-          '-filter_complex', FILTRE + `;[v]fade=t=in:st=0:d=${Math.min(0.3, fade).toFixed(2)},fade=t=out:st=${sonSt}:d=${fade.toFixed(2)}[vo]`,
+          '-filter_complex', kesitiFiltrele(bas, sure) + `;[v]fade=t=in:st=0:d=${Math.min(0.3, fade).toFixed(2)},fade=t=out:st=${sonSt}:d=${fade.toFixed(2)}[vo]`,
           '-map', '[vo]'];
         if (sesVar) a.push('-map', '0:a', '-af', `afade=t=in:st=0:d=${Math.min(0.3, fade).toFixed(2)},afade=t=out:st=${sonSt}:d=${fade.toFixed(2)}`);
         a.push(...K.ara, '-r', '30', '-pix_fmt', 'yuv420p');
