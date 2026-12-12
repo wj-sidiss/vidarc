@@ -1,12 +1,14 @@
-# Otopilot — konudan bitmiş videoya
+# Vidarc — konudan bitmiş videoya
 
-[![CI](https://github.com/wj-sidiss/otopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/wj-sidiss/otopilot/actions/workflows/ci.yml)
+[![CI](https://github.com/wj-sidiss/vidarc/actions/workflows/ci.yml/badge.svg)](https://github.com/wj-sidiss/vidarc/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Node 22+](https://img.shields.io/badge/node-22%2B-brightgreen)
 ![15 languages](https://img.shields.io/badge/UI-15%20languages-blue)
 ![No API key needed](https://img.shields.io/badge/API%20key-not%20required-lightgrey)
 
-<p align="center"><img src="docs/demo.gif" alt="Otopilot demo: one topic in, a finished vertical Short out" width="216"></p>
+<p align="center"><sub>Türkçe · <a href="#english-quick-start">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ar.md">العربية</a></sub></p>
+
+<p align="center"><img src="docs/demo.gif" alt="Vidarc demo: one topic in, a finished vertical Short out" width="216"></p>
 <p align="center"><sub>One sentence in → this Short out (script, museum art, voice-over, subtitles). Images: Rijksmuseum / The Met (CC0) and Wikimedia Commons, credits in <a href="docs/demo-credits.txt">docs/demo-credits.txt</a>.</sub></p>
 
 > **No account, no tracking, no key required: it runs on your own computer.** Hand the repo to Claude Code or Codex and ask for a video. / **Hesap yok, izleme yok, anahtar şart değil: kendi bilgisayarında çalışır.** Depoyu Claude Code ya da Codex'e ver, video iste. · MIT
@@ -16,22 +18,22 @@
 
 ## English (quick start)
 
-**Otopilot** turns a topic into a finished video: script → free stock images / museum art (CC0) / stock video → voice-over → edit → MP4 + subtitles + thumbnail + a YouTube publishing pack. It also builds short **series with characters, dialogue and AI clips** (`film.js`) and an AI-influencer studio (Ai Infapp). Everything runs **locally** (panel on `localhost` only); no account needed for the free path. The interface speaks **15 languages** (language box at the bottom right); command-line messages, this README's detailed sections and the training PDFs are Turkish, and your AI agent can translate them for you.
+**Vidarc** turns a topic into a finished video: script → free stock images / museum art (CC0) / stock video → voice-over → edit → MP4 + subtitles + thumbnail + a YouTube publishing pack. It also builds short **series with characters, dialogue and AI clips** (`film.js`) and an AI-influencer studio (Ai Infapp). Everything runs **locally** (panel on `localhost` only); no account needed for the free path. The interface speaks **15 languages** (language box at the bottom right); command-line messages, this README's detailed sections and the training PDFs are Turkish, and your AI agent can translate them for you.
 
 ```bash
 node -v                      # Node 22+ required
 npm ci --ignore-scripts      # install
-node ff-yol.js               # checks ffmpeg (install: winget install Gyan.FFmpeg | brew install ffmpeg | apt install ffmpeg)
+node ff-yol.js               # checks ffmpeg (install: winget install Gyan.FFmpeg | brew install ffmpeg | apt install ffmpeg; macOS: see "Mac notu" below)
 node panel.js                # panel at http://localhost:4173   (or hand the repo to Claude Code / Codex: see AGENTS.md)
 ```
 
 Free path (no keys): Wikimedia, Openverse, NASA and museum images · Edge voice (unofficial, may break) with an automatic fallback to your OS voice (`--motor sistem`) · ffmpeg. Optional keys: Pexels/Pixabay/Unsplash/Smithsonian/Europeana (more images, stock video), Azure/Piper/VoxCPM2 (voices), vidIQ (paid AI clips via `vidiq-klip.js`, and the **AI Studio** `studyo.js`: turn your own photos/videos into cartoon, anime, 3D or claymation shorts; dry-run by default), fal.ai (lip-sync in `film.js kur --dudak`). `node kaynak-dene.js` live-tests every image source. Details below (Turkish).
 
-> ⚠️ **Sıradan bir sohbet penceresi yetmez.** ChatGPT'ye / Claude sohbetine depo bağlantısı yapıştırınca "Otopilot yerel bir araç, burada çalıştıramam" cevabı gelir; haklıdır, çünkü komut çalıştıramaz. **Komut çalıştıran bir ajan** gerekir (Claude Code, Codex uygulaması/komut satırı). Kurulum ve sık sorunlar: [`docs/CODEX.md`](docs/CODEX.md); her şeyi tek komutla denetle: `node araclar/doktor.js`. / A plain chat window cannot run Otopilot; you need an agent that can run commands (Claude Code, Codex app/CLI). See `docs/CODEX.md`.
+> ⚠️ **Sıradan bir sohbet penceresi yetmez.** ChatGPT'ye / Claude sohbetine depo bağlantısı yapıştırınca "Vidarc yerel bir araç, burada çalıştıramam" cevabı gelir; haklıdır, çünkü komut çalıştıramaz. **Komut çalıştıran bir ajan** gerekir (Claude Code, Codex uygulaması/komut satırı). Kurulum ve sık sorunlar: [`docs/CODEX.md`](docs/CODEX.md); her şeyi tek komutla denetle: `node araclar/doktor.js`. / A plain chat window cannot run Vidarc; you need an agent that can run commands (Claude Code, Codex app/CLI). See `docs/CODEX.md`.
 
 > **Claude Code ya da Codex ile kullanacaksan:** depoyu klasör olarak aç, ajanı başlat, isteğini yaz ("şu konuda 40 saniyelik Shorts yap", "bir fitness influencer yarat ve 3 foto üret"). [`AGENTS.md`](AGENTS.md) (Claude Code için `CLAUDE.md` üzerinden) kendiliğinden okunur; ajan kurulumu, komutları ve akışı oradan bilir, sana tekrar sormaz.
 
-> **Bu bir hizmet değil / This is not a service.** Otopilot, kendi bilgisayarında çalıştırdığın açık kaynaklı bir araçtır; burada video yapılmaz ve sipariş alınmaz (issue'lar yalnızca hata bildirimi ve özellik isteği içindir). Kendi videonu üretmek için depoyu Claude Code ya da Codex'e ver. / Otopilot is an open-source tool you run on your own computer. Videos are not made or ordered here (issues are for bug reports and feature requests only). To make your own video, give the repo to Claude Code or Codex.
+> **Bu bir hizmet değil / This is not a service.** Vidarc, kendi bilgisayarında çalıştırdığın açık kaynaklı bir araçtır; burada video yapılmaz ve sipariş alınmaz (issue'lar yalnızca hata bildirimi ve özellik isteği içindir). Kendi videonu üretmek için depoyu Claude Code ya da Codex'e ver. / Vidarc is an open-source tool you run on your own computer. Videos are not made or ordered here (issues are for bug reports and feature requests only). To make your own video, give the repo to Claude Code or Codex.
 
 Bir konu yaz, başlık yaz, **ÜRET**'e bas. Senaryoyu yazar, görselleri bulur, seslendirir, videoyu kurar. Bitmiş MP4, altyazı, kapak resmi ve YouTube yayın paketi çıkar.
 
@@ -42,12 +44,36 @@ konu + başlık (+ isteğe bağlı: kaynak metni, kişisel katkın)
    ↓
 senaryo yazımı      → Claude (Anthropic) ya da vidIQ   ·  ya da kendin yaz
    ↓  ⏸ onay durağı: senaryoyu oku, düzenle, ONAYLA (varsayılan açık)
-görsel bulma        → Wikimedia · Openverse · NASA · müzeler (Met, Art Institute of Chicago, Cleveland, Rijksmuseum: CC0) · Pexels · Pixabay · Unsplash · Smithsonian · Europeana   (+ stok video, isteğe bağlı AI görsel)
+görsel bulma        → Wikimedia · Openverse · NASA · müzeler (Met, Art Institute of Chicago, Cleveland, Rijksmuseum, Wellcome Collection: CC0 / kamu malı) · Pexels · Pixabay · Unsplash · Smithsonian · Europeana   (+ stok video, isteğe bağlı AI görsel)
 seslendirme         → Edge sesli okuma (ücretsiz, resmî değil) · Azure Speech · Piper (yerel) · VoxCPM2 (yerel, 14 hazır doğal ses) · işletim sistemi sesi (son çare)
 video kurulumu      → ffmpeg
    ↓
 bitmiş MP4 + SRT + kapak (JPG) + YAYIN-PAKETI.md (başlık, açıklama, bölümler, atıflar)
 ```
+
+---
+
+## How Vidarc compares
+
+| Feature | **Vidarc** | OpusClip / Klap | HeyGen / Synthesia | Descript | CapCut AI |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Runs fully local (no cloud upload) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| No account needed | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Free tier (no credit card) | ✅ | limited | ❌ | limited | limited |
+| Open source (MIT) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Full pipeline: script → voice → edit → MP4 | ✅ | ❌ | partial | partial | partial |
+| Auto-select best moments from long video | ✅ `--ilgi` | ✅ | ❌ | ❌ | ✅ |
+| Face-tracking vertical crop | ✅ | ✅ | N/A | ❌ | ✅ |
+| Word-by-word highlighted captions | ✅ | ✅ | ✅ | ✅ | ✅ |
+| A/B thumbnail variants | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Hook overlay (first-3-s text) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Scheduled YouTube upload | ✅ | ❌ | ✅ | ❌ | ❌ |
+| AI influencer studio | ✅ Ai Infapp | ❌ | ✅ (paid) | ❌ | ❌ |
+| AI clip generation (Seedance/Veo/Kling) | ✅ via vidIQ | ❌ | ✅ (paid) | ❌ | ✅ |
+| 15 UI languages | ✅ | ❌ | partial | ❌ | partial |
+| Agent-ready (Claude Code / Codex) | ✅ | ❌ | ❌ | ❌ | ❌ |
+
+> Comparison is best-effort; SaaS offerings change frequently. Vidarc is a local tool, not a service.
 
 ---
 
@@ -73,26 +99,37 @@ bitmiş MP4 + SRT + kapak (JPG) + YAYIN-PAKETI.md (başlık, açıklama, bölüm
 **Windows:** depoyu indir, **PANEL.bat**'a çift tıkla. Node.js (en az 22), ffmpeg ve paketler eksikse kurulur — **sistem yazılımı kurmadan önce sana sorar** (E/H). Panel aynı pencerede çalışır; beklenmedik kapanırsa 3 sn sonra kendini yeniden başlatır. Tarayıcı, sunucu gerçekten cevap verince bir kez açılır.
 
 ```bash
-git clone https://github.com/wj-sidiss/otopilot.git
+git clone https://github.com/wj-sidiss/vidarc.git
 ```
 
 **Mac / Linux (deneysel):** kod `process.platform`'a göre font ve klasör açma komutunu seçer, ama Windows dışında yeterince denenmedi.
 
 ```bash
-cd otopilot
+cd vidarc
 npm ci --ignore-scripts
 node panel.js
 ```
 
 ffmpeg gerekir: `brew install ffmpeg` veya `sudo apt install ffmpeg`.
 
+**Mac notu (drawtext):** Homebrew'un çekirdek `ffmpeg` paketinde videoya yazı basan `drawtext` filtresi olmayabilir; o zaman başlık/altyazı yakan adımlar ve ilgili testler düşer (`No such filter: 'drawtext'`). Kontrol: `ffmpeg -hide_banner -filters | grep drawtext` (çıktı boşsa yok). Çözüm, freetype ile derlenen `homebrew-ffmpeg` deposu:
+
+```bash
+brew uninstall ffmpeg                          # çekirdek paketi kaldır (iki ffmpeg çakışır)
+brew tap homebrew-ffmpeg/ffmpeg
+brew install homebrew-ffmpeg/ffmpeg/ffmpeg
+ffmpeg -hide_banner -filters | grep drawtext    # artık "drawtext" satırı görünmeli
+```
+
+*macOS note:* Homebrew's core `ffmpeg` may lack the `drawtext` filter (titles/subtitles fail, about 46 tests fail). Use the `homebrew-ffmpeg/ffmpeg` tap as above.
+
 Paketler `package-lock.json` ile sabitlenmiştir (`npm ci` herkese aynı sürümleri kurar).
 
-**Güncelleme / Update:** `npm run guncelle` (git ile klonladıysan; yerel değişikliğin varsa durur, hiçbir şeyi silmez, paket listesi değiştiyse paketleri yeniden kurar). Ajan kullanıyorsan ona "Otopilot'u güncelle" demen yeter. ZIP ile indirdiysen yeni ZIP'i indirip `uretim/` klasörünü ve `.env` dosyasını taşı.
+**Güncelleme / Update:** `npm run guncelle` (git ile klonladıysan; yerel değişikliğin varsa durur, hiçbir şeyi silmez, paket listesi değiştiyse paketleri yeniden kurar). Ajan kullanıyorsan ona "Vidarc'ı güncelle" demen yeter. ZIP ile indirdiysen yeni ZIP'i indirip `uretim/` klasörünü ve `.env` dosyasını taşı.
 
 ## Eğitim PDF'leri
 
-`egitim/` klasöründe dört eğitim PDF'i var: YouTube içerik üretimi (seri 1), Instagram büyüme yol haritası, TikTok algoritması rehberi ve büyüme haritası, TikTok AI influencer rehberi. Panel terminalde ilk kez açılınca bunları masaüstünde **Otopilot Eğitim** klasörüne kendisi kopyalar (var olan dosyaya dokunmaz). Elle: `npm run egitim`.
+`egitim/` klasöründe dört eğitim PDF'i var: YouTube içerik üretimi (seri 1), Instagram büyüme yol haritası, TikTok algoritması rehberi ve büyüme haritası, TikTok AI influencer rehberi. Panel terminalde ilk kez açılınca bunları masaüstünde **Vidarc Eğitim** klasörüne kendisi kopyalar (var olan dosyaya dokunmaz). Elle: `npm run egitim`.
 
 ## Anahtarlar
 
@@ -101,12 +138,13 @@ Panelin **Kaynaklar** sekmesinden girilir (kaydedince otomatik test edilir, sili
 | Anahtar | Ne için | Zorunlu mu |
 |---|---|---|
 | **`ANTHROPIC_API_KEY`** (Claude) | senaryo yazımı (daha iyi kalite); `ANTHROPIC_MODEL` ile model seçilir | Senaryo için **ikisinden en az biri** — ya da senaryoyu kendin yaz |
+| `OLLAMA_MODEL`, `GROQ_API_KEY`+`GROQ_MODEL`, `OPENROUTER_API_KEY`+`OPENROUTER_MODEL` (`:free`), `CF_METIN_MODEL`, `MISTRAL_API_KEY`+`MISTRAL_MODEL`, `GEMINI_API_KEY`+`GEMINI_MODEL` | Claude anahtarı yokken `senaryo-claude.js` ve `altyazi-cevir.js` (betikle ya da panelden) için ücretsiz yedek (`lib/metin-saglayici.js`); yerel Ollama anahtarsızdır; panelde Kaynaklar → «Ücretsiz metin sağlayıcıları» | hayır |
 | **`VIDIQ_KEY`** | senaryo yazımı (yedek motor), başlık puanlama, trend/viral analiz, performans; `vidiq-klip.js` ile AI video klibi (**kredi harcar**: kuru çalışma, `--butce` ve `--onay` korumalı) | |
 | `PEXELS_KEY`, `PIXABAY_KEY` | görsel kalitesini ve isabetini artırır; ayrıca `video-bul.js` ile **stok video** (ücretsiz) | hayır |
 | `UNSPLASH_KEY`, `SMITHSONIAN_KEY`, `EUROPEANA_KEY` | ek görsel kaynakları (ücretsiz kayıt); Smithsonian ve Europeana yalnız sanat/tarih sahnelerinde, yalnız CC0/açık lisanslı eserler | hayır |
 | `FAL_KEY` | `film.js kur --dudak`: bulutta dudak senkronu (fal.ai LatentSync, **ücretli**) | hayır |
 | `MUSETALK_KOK`, `DUDAK_KOMUT` | yerel dudak senkronu (MuseTalk) ya da kendi komut şablonun | hayır |
-| `CF_ACCOUNT_ID`+`CF_API_TOKEN`, `TOGETHER_KEY`, `HF_TOKEN` | AI görsel üretimi (hiçbiri yoksa Pollinations) | hayır |
+| `CF_ACCOUNT_ID`+`CF_API_TOKEN`, `TOGETHER_KEY`, `HF_TOKEN` | AI görsel üretimi (sıra: Pollinations → Cloudflare; Together ve Hugging Face artık ücretsiz değil, yalnız `GORSEL_TOGETHER_AC=1` / `GORSEL_HF_AC=1` ile denenir) | hayır |
 | `AZURE_SPEECH_KEY`+`AZURE_SPEECH_REGION` | resmî Azure Speech sesi (Edge sesi başarısız olursa yedek) | hayır |
 | `PIPER_YOL`+`PIPER_MODEL` | yerel, internetsiz ses (Piper) | hayır |
 | `VOXCPM_KOK` (isteğe bağlı `VOXCPM_PYTHON`) | yerel VoxCPM2 sesi: `sesler/voxcpm2/` içindeki 14 hazır yapay ses (7 Türkçe + İngilizce, Almanca, İspanyolca, Fransızca, Japonca, Rusça, Çince anlatıcı). NVIDIA ekran kartı (≥4 GB) ister; kurulum ve lisans: [`sesler/voxcpm2/README.md`](sesler/voxcpm2/README.md) | hayır |
@@ -311,7 +349,7 @@ ffmpeg kurulu değilse ffmpeg gerektiren testler atlanır (yt-dlp yoksa gerçek-
 
 ## Sorumluluk reddi / Disclaimer
 
-Otopilot **"olduğu gibi"** sunulur (MIT lisansı, garanti yoktur). Ürettiğin içerikten; kullandığın yüz, ses, görsel ve müziğin izninden; telif hakkı, YouTube/TikTok/Instagram kuralları ve yasalardan **sen sorumlusun**. Depo sahipleri ve katkıcılar hiçbir sorumluluk kabul etmez. `araclar/klon-video/` yalnızca **kendi yüzün/sesin ya da yazılı izin verilen kişi** içindir; başkasını izinsiz taklit etmek yasaktır ve hukuki sorumluluk doğurabilir. Yayında "değiştirilmiş/sentetik içerik" kutusunu işaretle. / Provided "as is" under the MIT license, without warranty. You alone are responsible for the content you create and for having the rights and consent for any face, voice, image or music you use; the maintainers and contributors accept no liability. The tools in `araclar/klon-video/` are for your own face/voice or people who gave you written permission only.
+Vidarc **"olduğu gibi"** sunulur (MIT lisansı, garanti yoktur). Ürettiğin içerikten; kullandığın yüz, ses, görsel ve müziğin izninden; telif hakkı, YouTube/TikTok/Instagram kuralları ve yasalardan **sen sorumlusun**. Depo sahipleri ve katkıcılar hiçbir sorumluluk kabul etmez. `araclar/klon-video/` yalnızca **kendi yüzün/sesin ya da yazılı izin verilen kişi** içindir; başkasını izinsiz taklit etmek yasaktır ve hukuki sorumluluk doğurabilir. Yayında "değiştirilmiş/sentetik içerik" kutusunu işaretle. / Provided "as is" under the MIT license, without warranty. You alone are responsible for the content you create and for having the rights and consent for any face, voice, image or music you use; the maintainers and contributors accept no liability. The tools in `araclar/klon-video/` are for your own face/voice or people who gave you written permission only.
 
 ## Lisans
 
