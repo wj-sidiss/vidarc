@@ -20,6 +20,7 @@
 // cesitlendirilir (yalniz tohum degisince kompozisyonlar birbirine cok benziyordu).
 //
 // Servisler (sirayla denenir, ilk calisan kullanilir):
+//   0. ComfyUI          — kendi bilgisayarindaki ComfyUI (COMFYUI_URL + COMFYUI_MODEL ya da COMFYUI_IS_AKISI); acikken en basta
 //   1. Pollinations     — anahtar GEREKMEZ, varsayilan
 //   2. Cloudflare       — CF_ACCOUNT_ID + CF_API_TOKEN  (ucretsiz kademe)
 //   3. Together         — TOGETHER_KEY + GORSEL_TOGETHER_AC=1  (yalniz elle acilir; ucretsiz FLUX modeli 2026'da dogrulanamadi)
@@ -69,7 +70,17 @@ function gorselKontrol(b, ipucu) {
 // SERVISLER
 // Her biri {ad, hazir(), uret(istem, en, boy, tohum, {getir})} -> Buffer
 // ---------------------------------------------------------------------------
+const comfyui = require("./lib/comfyui.js");
 const SERVISLER = [
+  {
+    ad: "ComfyUI",
+    anahtarGerekli: false,
+    hazir: () => comfyui.hazirMi(env),
+    async uret(istem, en, boy, tohum) {
+      // yerel servis: ag.istemciYap (dis adres korumali) yerine dogrudan fetch; bkz. lib/comfyui.js adresCoz
+      return gorselKontrol(await comfyui.uret(istem, en, boy, tohum, { env }), "ComfyUI görsel döndürmedi");
+    },
+  },
   {
     ad: "Pollinations",
     anahtarGerekli: false,

@@ -1,4 +1,4 @@
-﻿// Sistem sesi motoru: komut kurulumu (Windows/macOS/Linux), dil->kultur, hiz adimi, otomatik sirada son motor.
+// Sistem sesi motoru: komut kurulumu (Windows/macOS/Linux), dil->kultur, hiz adimi, otomatik sirada son motor.
 // O dilde ses yoksa varsayilan (yanlis dilde) sesle OKUNMAZ: kalici hata. Windows'ta WinRT (OneCore sesleri) once.
 "use strict";
 const test = require("node:test");

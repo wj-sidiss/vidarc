@@ -42,4 +42,5 @@ async function main() {
   await YT.yukle(is, ayar);
 }
 
-main().catch(ortak.bitir);
+if (require.main === module) main().catch(ortak.bitir);
+module.exports = { main };

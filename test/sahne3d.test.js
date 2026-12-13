@@ -1,4 +1,4 @@
-﻿// 3B sahne (ucretsiz, yerel): agiz egrisi, sablon dogrulamasi, kredi harcamama, kur'da cizim entegrasyonu (sahte cizici) ve istege bagli GERCEK cizim.
+// 3B sahne (ucretsiz, yerel): agiz egrisi, sablon dogrulamasi, kredi harcamama, kur'da cizim entegrasyonu (sahte cizici) ve istege bagli GERCEK cizim.
 // Gercek cizim (Chrome + three.js indirme) yalniz VIDARC_3D_TEST=1 ile calisir; varsayilan testler aga/Chrome'a dokunmaz.
 "use strict";
 const test = require("node:test");

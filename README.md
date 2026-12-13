@@ -45,8 +45,8 @@ konu + başlık (+ isteğe bağlı: kaynak metni, kişisel katkın)
 senaryo yazımı      → Claude (Anthropic) ya da vidIQ   ·  ya da kendin yaz
    ↓  ⏸ onay durağı: senaryoyu oku, düzenle, ONAYLA (varsayılan açık)
 görsel bulma        → Wikimedia · Openverse · NASA · müzeler (Met, Art Institute of Chicago, Cleveland, Rijksmuseum, Wellcome Collection: CC0 / kamu malı) · Pexels · Pixabay · Unsplash · Smithsonian · Europeana   (+ stok video, isteğe bağlı AI görsel)
-seslendirme         → Edge sesli okuma (ücretsiz, resmî değil) · Azure Speech · Piper (yerel) · VoxCPM2 (yerel, 14 hazır doğal ses) · işletim sistemi sesi (son çare)
-video kurulumu      → ffmpeg
+seslendirme         → Edge sesli okuma (ücretsiz, resmî değil) · Azure Speech · Piper (yerel) · VoxCPM2 (yerel, 14 hazır doğal ses) · Chatterbox (yerel, Türkçe dahil 23 dil) · işletim sistemi sesi (son çare)
+video kurulumu      → ffmpeg   (+ 3B modelden dönen tanıtım klibi: Blender, `model-video.js`)
    ↓
 bitmiş MP4 + SRT + kapak (JPG) + YAYIN-PAKETI.md (başlık, açıklama, bölümler, atıflar)
 ```
@@ -144,6 +144,9 @@ Panelin **Kaynaklar** sekmesinden girilir (kaydedince otomatik test edilir, sili
 | `UNSPLASH_KEY`, `SMITHSONIAN_KEY`, `EUROPEANA_KEY` | ek görsel kaynakları (ücretsiz kayıt); Smithsonian ve Europeana yalnız sanat/tarih sahnelerinde, yalnız CC0/açık lisanslı eserler | hayır |
 | `FAL_KEY` | `film.js kur --dudak`: bulutta dudak senkronu (fal.ai LatentSync, **ücretli**) | hayır |
 | `MUSETALK_KOK`, `DUDAK_KOMUT` | yerel dudak senkronu (MuseTalk) ya da kendi komut şablonun | hayır |
+| `COMFYUI_URL`+`COMFYUI_MODEL` (ya da `COMFYUI_IS_AKISI`) | kendi bilgisayarındaki ComfyUI ile sınırsız AI görsel (GPU); açıksa ilk denenir, yalnız yerel adres | hayır |
+| `CHATTERBOX_PYTHON` | yerel Chatterbox sesi (Türkçe dahil 23 dil, duygu ayarı, GPU önerilir): `--motor chatterbox` | hayır |
+| `BLENDER_YOL` | 3B modelden tanıtım videosu (`node model-video.js model.glb`); boşsa Blender kendiliğinden bulunur | hayır |
 | `CF_ACCOUNT_ID`+`CF_API_TOKEN`, `TOGETHER_KEY`, `HF_TOKEN` | AI görsel üretimi (sıra: Pollinations → Cloudflare; Together ve Hugging Face artık ücretsiz değil, yalnız `GORSEL_TOGETHER_AC=1` / `GORSEL_HF_AC=1` ile denenir) | hayır |
 | `AZURE_SPEECH_KEY`+`AZURE_SPEECH_REGION` | resmî Azure Speech sesi (Edge sesi başarısız olursa yedek) | hayır |
 | `PIPER_YOL`+`PIPER_MODEL` | yerel, internetsiz ses (Piper) | hayır |

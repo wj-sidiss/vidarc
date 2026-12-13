@@ -32,6 +32,8 @@
     "test:indirici": "node --test \"video-indirici/test/**/*.test.js\"",
     "test:aiinfapp": "node --test \"ai-infapp/test/**/*.test.js\"",
     "kapi": "node kapi.js",
+    "model-video": "node model-video.js",
+    "tasarim-denetle": "npx -y impeccable detect panel-public ai-infapp/public",
     "surum": "node surum.js",
     "cinecode-guncelle": "node araclar/cinecode-esitle.js",
     "egitim": "node lib/egitim.js",

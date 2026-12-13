@@ -83,6 +83,30 @@ async function main(argv) {
     if (!WIN && !MAC) { const e = surum("espeak-ng", ["--version"]) || surum("espeak", ["--version"]); say(rapor.istege, "espeak-ng (Edge sesi kapanırsa yedek ses)", !!e, e || "", KURULUM.espeak); }
     const gpu = surum("nvidia-smi", ["--query-gpu=name,memory.total", "--format=csv,noheader"]);
     say(rapor.istege, "NVIDIA ekran kartı (VoxCPM2, MuseTalk, ACE-Step)", !!gpu, gpu || "", "gerekmez; yalnız yerel yapay zekâ modelleri için");
+    // Yerel yaratici araclar (AGENTS.md "Yerel yaratici araclar")
+    let envOku = () => ""; try { envOku = require(path.join(KOK, "lib", "ortak.js")).envOku; } catch (e) { /* yok */ }
+    try {
+      const bl = require(path.join(KOK, "lib", "blender.js"));
+      const yol = bl.blenderBul(envOku);
+      say(rapor.istege, "Blender (3B modelden video: model-video.js)", !!yol, yol || "", bl.kurulumCozumu());
+    } catch (e) { say(rapor.istege, "Blender (3B modelden video)", false, e.message); }
+    try {
+      const cb = require(path.join(KOK, "lib", "ses-motor-chatterbox.js")).kurulumDenetle(envOku);
+      say(rapor.istege, "Chatterbox sesi (Türkçe, yerel GPU: --motor chatterbox)", cb.ok, cb.ok ? String(envOku("CHATTERBOX_PYTHON")) : cb.neden,
+        "lib/ses-motor-chatterbox.js başındaki kurulum adımları (.env: CHATTERBOX_PYTHON)");
+    } catch (e) { /* yok */ }
+    try {
+      const cf = require(path.join(KOK, "lib", "comfyui.js"));
+      const a = cf.ayarOku(envOku);
+      let ok = false, ek = a.taban ? "" : "COMFYUI_URL boş";
+      if (a.taban) {
+        try { const r = await fetch(a.taban + "/system_stats", { signal: AbortSignal.timeout(2500) }); ok = r.ok && cf.hazirMi(envOku); ek = r.ok ? (cf.hazirMi(envOku) ? a.taban : "açık ama COMFYUI_MODEL / COMFYUI_IS_AKISI boş") : "HTTP " + r.status; }
+        catch (e) { ek = a.taban + " kapalı (ComfyUI'yi başlat)"; }
+      }
+      say(rapor.istege, "ComfyUI (yerel AI görsel, gorsel-uret.js)", ok, ek, cf.kurulumCozumu());
+    } catch (e) { /* yok */ }
+    const uv = surum("uvx", ["--version"]);
+    say(rapor.istege, "uv / uvx (Blender MCP sunucusu, .mcp.json)", !!uv, uv || "", WIN ? "winget install astral-sh.uv" : MAC ? "brew install uv" : "curl -LsSf https://astral.sh/uv/install.sh | sh");
     say(rapor.istege, ".env dosyası (anahtarlar)", fs.existsSync(path.join(KOK, ".env")), "", "anahtar gerekmez; isteğe bağlı: .env.ornek dosyasını .env olarak kopyala");
   }
 

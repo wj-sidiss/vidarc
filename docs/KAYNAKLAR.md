@@ -18,6 +18,12 @@ Kural: Vidarc MIT'tir. **MIT, Apache-2.0, BSD ve benzeri serbest lisanslı** kod
 |---|---|---|---|
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | MIT, 14,5 bin ★, bugün güncel | Yerel, ücretsiz müzik üretimi (intro, arka plan müziği) | 8 GB'de topluluk raporları var; kurulum GB'larca model indirir. Vidiq müziğine ve elle sentezlenen müziğe alternatif |
 | [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) | MIT | **Türkçe dahil** çok dilli, sıfırdan ses klonlama (10 sn örnek) | Her çıktıya PerTh filigranı gömülür (kapatılamaz); yayında yapay zekâ sesi belirt. Model kartından lisansı doğrula |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) | MIT | Yerel TTS, Türkçe dahil 23 dil, duygu ayarı; `--motor chatterbox` (Vidarc'ta entegre) | GPU önerilir; referans sesle taklit yalnız izinli sesle |
+| [Blender](https://github.com/blender/blender) | GPL-3.0 (ayrı program) | `model-video.js`: 3B modelden dönen tanıtım videosu; yalnız komut satırından çağrılır, kodu kopyalanmaz | Blender kurulu olmalı |
+| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | MIT | `.mcp.json` → ajan Blender'ı canlı yönetir | Blender'da eklenti açılıp sunucu başlatılmalı |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Apache-2.0 | `.mcp.json` → ajan sahneyi/paneli Chrome'da denetler | Node 22+ |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | GPL-3.0 (ayrı program) | `gorsel-uret.js` yerel HTTP API ile (`lib/comfyui.js`) | GPU; kullanıcı kendisi başlatır |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | `npm run tasarim-denetle`: arayüzde yapay zekâ kalıbı taraması | npx ile indirilir, depoya girmez |
 | [Kokoro](https://github.com/nazdridoy/kokoro-tts) / Kokoro-82M | Apache-2.0 / MIT sarmalayıcı | Küçük, hızlı, CPU'da çalışan yerel TTS (İngilizce ağırlıklı); Edge sesine çevrimdışı alternatif | Türkçe desteği zayıf; İngilizce kanallar için |
 | [LTX-Video](https://github.com/Lightricks/LTX-Video) / [LTX-2](https://github.com/Lightricks/LTX-2) | Apache-2.0, 11 bin ★ | Yerel resimden videoya; vidIQ kredisi harcamaz | 8 GB için GGUF/Q4 gerekir; 5 sn klip dakikalar sürer; ağırlık lisansını doğrula |
 | [Wan 2.1 / 2.2](https://github.com/Wan-Video/Wan2.2) | Apache-2.0, 18 bin ★ | Yerel video üretimi (küçük model 8 GB'ye sığar, tam kalite 24 GB+) | LTX'e göre daha ağır |

@@ -1,4 +1,4 @@
-﻿# W.J. Sidis video şablonu (Remotion)
+# W.J. Sidis video şablonu (Remotion)
 
 "Claude ile kendi video fabrikamı kurdum" videosunun **görüntü kodu**. 1910'ların gazete kâğıdı, daktilo yazısı, kırmızı damgalar ve tramvay biletleri üzerine kurulu bir kimlik. Karakterler W.J. (kasketli, gözlüklü maskot) ve Daktilo (yapay zekâyı temsil eden gözlü daktilo).
 

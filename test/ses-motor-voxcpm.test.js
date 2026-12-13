@@ -1,4 +1,4 @@
-﻿// test/ses-motor-voxcpm.test.js — VoxCPM2 yerel ses motoru: hazir sesler, ses adi cozumleme, dil varsayilani,
+// test/ses-motor-voxcpm.test.js — VoxCPM2 yerel ses motoru: hazir sesler, ses adi cozumleme, dil varsayilani,
 // komut kurma, metin temizleme (rakam->yazi, tirnak, satir=cumle), kurulu degilken davranis, cikti donusumu,
 // GPU kilidi, ses-uret/seslendir.js entegrasyonu. GERCEK VoxCPM/GPU KULLANILMAZ: Python cagrisi sahtedir
 // (enjekte calistirici ya da test/ses-sahte-voxcpm.js); ses gercek ffmpeg (lavfi) ile sentetiktir.

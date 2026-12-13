@@ -1,4 +1,4 @@
-﻿// Kısım F — "VI · Hatalar ve hediye" (bölüm 61–74).
+// Kısım F — "VI · Hatalar ve hediye" (bölüm 61–74).
 // 61–70: on hata, her biri gazete "DÜZELTME" ilanı + sağda küçük çizim. 71: Sidis'e dönüş. 72: Vidarc hediyesi.
 // 73: kendi zevkini kat. 74: sonraki video + yorum + kapanış kartı (delinen son bilet).
 // Bütün ipuçları zaman.json'dan (bölüm, cümle[, cümle içi oran]) ile okunur; sabit saniye yok.

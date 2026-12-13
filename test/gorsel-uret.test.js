@@ -41,9 +41,9 @@ test("uretBir: gecici hatada (429/yukleniyor) bir kez daha dener ve basarir; gec
   const urller = [];
   const html = (url) => { urller.push(url); return { govde: yardim.htmlSayfasi() }; };
   const getirHtml = Object.assign(async (u) => html(u), {});
-  await assert.rejects(() => uretici.uretBir("a b", 1280, 720, 7, true, { servisler: [uretici.SERVISLER[0]], getir: getirHtml, bekleMs: 0, log: () => {} }), /görsel döndürmedi|görsel değil/);
+  await assert.rejects(() => uretici.uretBir("a b", 1280, 720, 7, true, { servisler: [uretici.SERVISLER.find(s => s.ad === "Pollinations")], getir: getirHtml, bekleMs: 0, log: () => {} }), /görsel döndürmedi|görsel değil/);
   const getirTamam = async (u) => { urller.push(u); return { govde: jpg() }; };
-  const r2 = await uretici.uretBir("a b", 1280, 720, 7, true, { servisler: [uretici.SERVISLER[0]], getir: getirTamam, bekleMs: 0, log: () => {} });
+  const r2 = await uretici.uretBir("a b", 1280, 720, 7, true, { servisler: [uretici.SERVISLER.find(s => s.ad === "Pollinations")], getir: getirTamam, bekleMs: 0, log: () => {} });
   assert.equal(r2.servis, "Pollinations");
   const son = urller[urller.length - 1];
   assert.match(son, /^https:\/\/image\.pollinations\.ai\/prompt\/a%20b\?width=1280&height=720&nologo=true&seed=7$/);
@@ -119,7 +119,8 @@ test("HF ve Together yalniz elle acilir: anahtar tek basina servisi acmaz, acik 
   const eski = {}; for (const a of adlar) { eski[a] = process.env[a]; delete process.env[a]; }
   try {
     const bul = ad => uretici.SERVISLER.find(s => s.ad === ad);
-    assert.deepEqual(uretici.SERVISLER.map(s => s.ad).slice(0, 2), ["Pollinations", "Cloudflare"]);
+    assert.deepEqual(uretici.SERVISLER.map(s => s.ad).slice(0, 3), ["ComfyUI", "Pollinations", "Cloudflare"]);
+    assert.equal(bul("ComfyUI").hazir(), !!(process.env.COMFYUI_URL && (process.env.COMFYUI_MODEL || process.env.COMFYUI_IS_AKISI)), "ComfyUI yalniz COMFYUI_URL + model ile acilir");
     assert.deepEqual(uretici.kapaliYedekUyarilari(), [], "anahtar yokken uyari yok");
     process.env.HF_TOKEN = "hf_sahte"; process.env.TOGETHER_KEY = "tg_sahte";
     assert.equal(bul("HuggingFace").hazir(), false, "HF_TOKEN tek basina acmaz");

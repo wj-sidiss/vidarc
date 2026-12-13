@@ -1,4 +1,4 @@
-﻿// Arayuz dili (15 dil): kaynak cikarma, ceviri dogrulama, dagitim ve uc uygulamanin ayni dil.js'i kullanmasi.
+// Arayuz dili (15 dil): kaynak cikarma, ceviri dogrulama, dagitim ve uc uygulamanin ayni dil.js'i kullanmasi.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");

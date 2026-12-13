@@ -1,4 +1,4 @@
-﻿// lib/guncelle.js (npm run guncelle) — tek komutluk guvenli guncelleme.
+// lib/guncelle.js (npm run guncelle) — tek komutluk guvenli guncelleme.
 // Mantik testleri git/npm cagrilarini SAHTELER; gercek-git testleri gecici yerel depolarla (uzak = yerel bare depo) calisir,
 // internete, GitHub'a ve gercek kopyaya (bu depoya) DOKUNMAZ. git kurulu degilse gercek-git testleri atlanir.
 "use strict";

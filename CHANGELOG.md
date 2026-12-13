@@ -1,10 +1,21 @@
-﻿# Değişiklik geçmişi
+# Değişiklik geçmişi
 
 Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [SemVer](https://semver.org/lang/tr/).
 
 ## [Yayınlanmamış]
 
 ### Eklenenler
+- **Chatterbox ses motoru (`--motor chatterbox`, MIT):** yerel, anahtarsız, **Türkçe dahil 23 dil**, duygu/vurgu ayarlı (`CHATTERBOX_VURGU`). `lib/ses-motor-chatterbox.js` + `lib/chatterbox_synth.py`; uzun metni ≤280 karakterlik cümle parçalarına bölüp 180 ms sessizlikle birleştirir. `CHATTERBOX_REFERANS_WAV` ile ton taklidi (yalnız kendi ya da izinli ses). Otomatik sıraya girmez, açıkça seçilir. RTX 5060'ta torch 2.7.1+cu128 ile Türkçe denendi: 7,8 sn ses, ilk çağrıda model indirme/yükleme dahil 2,5 dk; Whisper metni doğru geri okudu.
+- **3B modelden tanıtım videosu (`model-video.js`, Blender):** `.glb .gltf .obj .fbx .stl .ply` modeli ortalar, ölçekler, 3 ışıklı stüdyo + zemin gölgesi kurar, kamerayı etrafında döndürüp H.264 MP4 basar (dikey/yatay/kare, EEVEE ya da Cycles GPU). Blender yalnız komut satırından çağrılır (`lib/blender.js`, `lib/blender_sahne.py`); `BLENDER_YOL` boşsa kendiliğinden bulunur. Blender 5.3 ile denendi: 3 sn dikey 72 kare ≈ 1 dk.
+- **ComfyUI görsel servisi:** `gorsel-uret.js` `COMFYUI_URL` (yalnız yerel adres) + `COMFYUI_MODEL` ya da kendi iş akışı (`COMFYUI_IS_AKISI`, `{{prompt}}` vb.) varsa önce kullanıcının kendi ComfyUI'sini dener, olmazsa Pollinations'a düşer (`lib/comfyui.js`).
+- **Ajan araçları (`.mcp.json`):** Chrome DevTools MCP (sahne/panel denetimi: konsol, ağ, ekran görüntüsü) ve MCP for Blender (Blender'ı canlı yönetme). Claude Code depoyu açınca onay ister.
+- **Tasarım denetimi:** `npm run tasarim-denetle` (Impeccable) panel ve Ai Infapp arayüzünde yapay zekâ kalıplarını listeler; ilk taramada Ai Infapp'te 6 uyarı.
+- **Doktor:** `node araclar/doktor.js` Blender, Chatterbox, ComfyUI ve uv durumunu ve kurulum komutunu gösterir.
+
+### Düzeltmeler (yerel araçlar)
+- **CI yeniden yeşil:** "Otopilot → Vidarc" ad değişikliği 60 dosyaya UTF-8 BOM eklemişti (dil dosyaları, testler, sidis-video); `duman.test.js` 4 testten düşüyordu. BOM'lar silindi, 4 betiğin kullanım satırı "Kullanım" oldu, `youtube-yukle.js` içe alınınca artık çıkış yapmıyor (`require.main` koruması).
+- **Kokoro motoru hiç çalışmıyordu:** `olustur()` `{sentezle}` döndürüyordu, ses katmanı `motor.sentez()` çağırdığı için `--motor kokoro` her seferinde düşüyordu. Artık ortak arayüzü verir (WAV → MP3, `{buf, kelimeler}`); Edge ses adı Kokoro'ya gönderilmez.
+
 - **Ücretsiz metin sağlayıcı katmanı (`lib/metin-saglayici.js`):** `senaryo-claude.js` ve `altyazi-cevir.js` artık Claude anahtarı yokken de çalışır. Sıra: Claude (anahtar varsa) → yerel Ollama (anahtarsız; `OLLAMA_MODEL` boşsa kurulu ilk model) → Groq → OpenRouter (yalnız `:free` model) → Cloudflare Workers AI → Mistral → Gemini; hepsi OpenAI uyumlu tek istemciden geçer, hata veren sağlayıcıdan sonrakine geçilir. Model adları ve sınırlar koda gömülmedi: `.env` (`*_MODEL`, `<AD>_MAKS_TOKEN`, `METIN_SIRA`, `METIN_ZAMAN_ASIMI_SN`); modeli yazılmamış sağlayıcı nedeni yazılarak atlanır. Maliyet sınırı yalnız Claude ilk sıradayken denetlenir, ücretsiz sağlayıcı kullanımı `kullanim.json`'a $0 ve sağlayıcı adıyla yazılır. Hiçbiri yoksa eskisi gibi `anahtar_yok` (çıkış 2), çözümde ücretsiz yollar yazar. Testler yerel Ollama'ya kendiliğinden gitmez (`NODE_TEST_CONTEXT`); `test/metin-saglayici.test.js`. Gerçek yerel Ollama ile denendi (qwen2.5-coder:7b, kısa çeviri 2 sn). Kodlama/gömme modelleri (…coder, …embed) metin yoluna kendiliğinden seçilmez.
 - **YouTube yukleme (istege bagli, OAuth2):** youtube-yukle.js ile bitirmis bir isi direkt YouTube'a yukler. Baslik, aciklama, etiket ve kapak (.mp4 yanindaki -kapak.jpg). Zamanlanmis yayin: --tarih 2026-12-25T12:00:00Z. googleapis paketi gerekmez; Node.js yerlesik https ile calisir. OAuth izni almak icin: node araclar/youtube-izin.js (tek seferlik; refresh token .env dosyasina yazilir). Anahtarsiz akis bozulmaz.
 - **Yuz takibi ile dikey krop (istege bagli):** Shorts keserken konu.json 'yuzTakip': true ya da --yuz-takip bayragi ile Python + MediaPipe kuruluysa (pip install mediapipe opencv-python) her kesit icin yuz konumu kare kare taranir, ffmpeg piecewise-linear crop ifadesiyle yuz takip edilerek 9:16ya kirpilir. MediaPipe yoksa uyari verilip sessizce merkez kropa duser. Yeni modul: araclar/yuz-takip.py, lib/yuz-krop.js.

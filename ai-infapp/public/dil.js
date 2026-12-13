@@ -1,4 +1,4 @@
-﻿// ARAYUZ DILI (15 dil) — kaynak metin TURKCEDIR; secili dil Turkce degilse sayfadaki metinler birebir eslesmeyle cevrilir.
+// ARAYUZ DILI (15 dil) — kaynak metin TURKCEDIR; secili dil Turkce degilse sayfadaki metinler birebir eslesmeyle cevrilir.
 // Kaynak kodda sarmalayici gerekmez: metin dugumleri ve placeholder/title/aria-label/alt nitelikleri taranir, sonradan eklenenler
 // MutationObserver ile cevrilir; alert/confirm/prompt metinleri de cevrilir. Ceviri yoksa Turkce kaynak gorunur (bos/bozuk metin olmaz).
 // Sozluk: /diller/<kod>.js dosyasi (window.__VIDARC_DIL[kod] = {"Turkce": "ceviri"}), `npm run dil:cikar` ve `npm run dil:birlestir` uretir.

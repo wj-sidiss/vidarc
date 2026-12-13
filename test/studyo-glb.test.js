@@ -1,4 +1,4 @@
-﻿// Studyo 3B urun sahnesinde kendi GLB modelin: dogrulama, kur'da yol aktarimi + onbellek anahtari, panel yukleme guvenligi. Sahte cizici; gercek cizim VIDARC_3D_TEST=1 ile.
+// Studyo 3B urun sahnesinde kendi GLB modelin: dogrulama, kur'da yol aktarimi + onbellek anahtari, panel yukleme guvenligi. Sahte cizici; gercek cizim VIDARC_3D_TEST=1 ile.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
