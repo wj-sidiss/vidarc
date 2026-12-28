@@ -49,7 +49,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
     "msedge-tts": "^2.1.1",
-    "ws": "8.22.1"
+    "ws": "8.23.2"
   },
   "engines": {
     "node": ">=22"
