@@ -5,6 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/). Sürümler [Se
 ## [Yayınlanmamış]
 
 ### Eklenenler
+- **Hızlı demo (`npm run demo`):** `araclar/hizli-demo.js` yeni kullanıcı için örnek iş oluşturur (Roman aqueducts, 45 sn İngilizce Shorts). `yeni-is.js` çağırır, sonraki adımları yazar. Anahtarsız yol.
 - **Chatterbox ses motoru (`--motor chatterbox`, MIT):** yerel, anahtarsız, **Türkçe dahil 23 dil**, duygu/vurgu ayarlı (`CHATTERBOX_VURGU`). `lib/ses-motor-chatterbox.js` + `lib/chatterbox_synth.py`; uzun metni ≤280 karakterlik cümle parçalarına bölüp 180 ms sessizlikle birleştirir. `CHATTERBOX_REFERANS_WAV` ile ton taklidi (yalnız kendi ya da izinli ses). Otomatik sıraya girmez, açıkça seçilir. RTX 5060'ta torch 2.7.1+cu128 ile Türkçe denendi: 7,8 sn ses, ilk çağrıda model indirme/yükleme dahil 2,5 dk; Whisper metni doğru geri okudu.
 - **3B modelden tanıtım videosu (`model-video.js`, Blender):** `.glb .gltf .obj .fbx .stl .ply` modeli ortalar, ölçekler, 3 ışıklı stüdyo + zemin gölgesi kurar, kamerayı etrafında döndürüp H.264 MP4 basar (dikey/yatay/kare, EEVEE ya da Cycles GPU). Blender yalnız komut satırından çağrılır (`lib/blender.js`, `lib/blender_sahne.py`); `BLENDER_YOL` boşsa kendiliğinden bulunur. Blender 5.3 ile denendi: 3 sn dikey 72 kare ≈ 1 dk.
 - **ComfyUI görsel servisi:** `gorsel-uret.js` `COMFYUI_URL` (yalnız yerel adres) + `COMFYUI_MODEL` ya da kendi iş akışı (`COMFYUI_IS_AKISI`, `{{prompt}}` vb.) varsa önce kullanıcının kendi ComfyUI'sini dener, olmazsa Pollinations'a düşer (`lib/comfyui.js`).
