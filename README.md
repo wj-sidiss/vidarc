@@ -25,6 +25,7 @@ node -v                      # Node 22+ required
 npm ci --ignore-scripts      # install
 node ff-yol.js               # checks ffmpeg (install: winget install Gyan.FFmpeg | brew install ffmpeg | apt install ffmpeg; macOS: see "Mac notu" below)
 node panel.js                # panel at http://localhost:4173   (or hand the repo to Claude Code / Codex: see AGENTS.md)
+npm run demo                 # creates a sample job (45s English Short about Roman aqueducts)
 ```
 
 Free path (no keys): Wikimedia, Openverse, NASA and museum images · Edge voice (unofficial, may break) with an automatic fallback to your OS voice (`--motor sistem`) · ffmpeg. Optional keys: Pexels/Pixabay/Unsplash/Smithsonian/Europeana (more images, stock video), Azure (voice, paid above a monthly free quota), Piper/VoxCPM2 (free local voices), vidIQ (paid AI clips via `vidiq-klip.js`, and the **AI Studio** `studyo.js`: turn your own photos/videos into cartoon, anime, 3D or claymation shorts; dry-run by default), fal.ai (paid lip-sync in `film.js kur --dudak`). `node kaynak-dene.js` live-tests every image source. Details below (Turkish).
